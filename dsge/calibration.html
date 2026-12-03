@@ -144,8 +144,8 @@
       <div class="segmented-field" data-control="growth">
         <span class="segmented-label" id="growth-label">Trend growth</span>
         <div class="segmented" role="group" aria-labelledby="growth-label">
-          <button type="button" data-value="gx" aria-pressed="true">\(g_X\) (TFP trend)</button>
-          <button type="button" data-value="gy" aria-pressed="false">Per-capita output growth</button>
+          <button type="button" data-value="gy" aria-pressed="true">Per-capita output growth</button>
+          <button type="button" data-value="gx" aria-pressed="false">TFP trend</button>
         </div>
       </div>
     </div>
@@ -172,7 +172,7 @@
         <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
       </summary>
       <div class="ribbon-content">
-        <p>On the balanced growth path of the canonical RBC model (King and Rebelo, 1999), output, consumption, investment and capital per person grow at the rate \(g_X\) of labour-augmenting technology, and hours per person are constant. Per-capita output growth in the data therefore measures \(g_X\); the model pages instead estimate \(g_X\) from the trend of TFP, \(g_X = g_{\mathrm{TFP}}/(1-\alpha)\), about 1.6 percent a year, against 2.0 percent for output per person since 1950; the switch above the table of implied parameters compares the two. The steady state of the detrended economy gives four relations between parameters and targets, each read in one direction to calibrate:</p>
+        <p>On the balanced growth path of the canonical RBC model (King and Rebelo, 1999), output, consumption, investment and capital per person grow at the rate \(g_X\) of labour-augmenting technology, and hours per person are constant. Per-capita output growth in the data therefore measures \(g_X\): the model pages use it, about 2.0 percent a year since 1950, as King and Rebelo (1999, p. 954) did (1.6 percent a year over the postwar years to 1996). The trend of TFP gives an alternative, \(g_X = g_{\mathrm{TFP}}/(1-\alpha)\), about 1.6 percent a year; the difference changes the calibration very little, and the switch above the table of implied parameters compares the two. The steady state of the detrended economy gives four relations between parameters and targets, each read in one direction to calibrate:</p>
         <div class="math-display">\[ \frac{1+g_X}{\beta} = 1 + r , \qquad \frac{I}{K} = g_X + \delta , \qquad r + \delta = \alpha\,\frac{Y}{K} , \qquad \theta\,\frac{C}{1-h} = (1-\alpha)\,\frac{Y}{h} . \]</div>
         <ul>
           <li><strong>Discount factor:</strong> the Euler equation with logarithmic utility, \(\beta = (1+g_X)/(1+r)\), with \(r\) the quarterly real return on capital.</li>
@@ -190,7 +190,7 @@
         <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
       </summary>
       <div class="ribbon-content">
-        <p>In the RBC model there is one return: capital, a bond and a share in the firm all pay \(r\). The data have several. King and Rebelo (1999) target a real return on capital of about 6.5 percent a year, close to the average real return on stocks; with per-capita growth, it implies a discount factor near their 0.984. The average real return on Treasury bills, about 1 percent a year, implies a discount factor above one: with growth, households would have to value the future more than the present to accept such a low return. This is the risk-free rate puzzle (Weil, 1989), the counterpart of the equity premium puzzle (Mehra and Prescott, 1985): models without risk premia cannot match both returns, and must choose which one \(r\) stands for. The RBC models of this site use the stock return: in them, a share is a claim on the capital stock, so the return on shares is the return on capital. Their discount factor is therefore not set by hand but computed at each update from this target and each model’s own Euler equation (with log utility, \(\beta = (1+g_X)/(1+r)\), at the trend growth of the default technology series); the weight of leisure is then set so that hours take 20 percent of available time. A model with a different Euler equation, for example with an exit rate of firms, implies a different \(\beta\) for the same target.</p>
+        <p>In the RBC model there is one return: capital, a bond and a share in the firm all pay \(r\). The data have several. King and Rebelo (1999, p. 953) target a real return on capital of 6.5 percent a year, the average return on the S&amp;P 500 over 1948–1986; with their trend growth of 1.6 percent a year it implies a discount factor of 0.988 (their Table 2 prints 0.984, the value without growth). The average real return on Treasury bills, about 1 percent a year, implies a discount factor above one: with growth, households would have to value the future more than the present to accept such a low return. This is the risk-free rate puzzle (Weil, 1989), the counterpart of the equity premium puzzle (Mehra and Prescott, 1985): models without risk premia cannot match both returns, and must choose which one \(r\) stands for. The RBC models of this site use the stock return: in them, a share is a claim on the capital stock, so the return on shares is the return on capital. Their discount factor is therefore not set by hand but computed at each update from this target and each model’s own Euler equation (with log utility, \(\beta = (1+g_X)/(1+r)\), with \(g_X\) the average growth of real GDP per person), from the same data and sample as the targets on this page; the weight of leisure is then set so that hours take 20 percent of available time. A model with a different Euler equation, for example with an exit rate of firms, implies a different \(\beta\) for the same target.</p>
       </div>
     </details>
 

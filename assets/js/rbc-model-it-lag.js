@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-20 12:57 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-03 14:07 UTC (Claude, economics chat) */
 /* =========================================================
    rbc-model-it-lag.js: /economics/rbc-model-it-lag.html
    The RBC model with firm-owned capital and an investment
@@ -142,7 +142,7 @@
       <caption class="visually-hidden">Calibration of the model</caption>
       <thead><tr><th scope="col" class="component-head">Parameter</th><th scope="col">Symbol</th>${head}</tr></thead>
       <tbody>${rows.map(([n, s, v]) => `<tr><th scope="row">${esc(n)}</th><td class="symbol-cell">${s}</td>${v}</tr>`).join('')}</tbody></table></div>`);
-    setHTML(el.calibrationNote, 'The preferences, technology and trend growth are calibrated as for the <a class="text-link" href="/economics/rbc-model.html#calibration">canonical RBC model</a>: King and Rebelo (1999, Table 2), with the discount factor and the weight of leisure implied by the average real return on the S&P 500 and by hours of 20 percent of available time (see the <a class="text-link" href="/dsge/calibration.html">Calibration</a> page), and the trend, persistence and size of the technology shocks estimated from the technology series selected above. The parameters of the speed of installation are the author’s estimates, provisional.');
+    setHTML(el.calibrationNote, 'The preferences, technology and trend growth are calibrated as for the <a class="text-link" href="/economics/rbc-model.html#calibration">canonical RBC model</a>: King and Rebelo (1999, Table 2), trend growth equal to the average growth of real GDP per person (as King and Rebelo), the discount factor and the weight of leisure implied by the average real return on the S&P 500 and by hours of 20 percent of available time (see the <a class="text-link" href="/dsge/calibration.html">Calibration</a> page), and the persistence and size of the technology shocks estimated from the technology series selected above. The parameters of the speed of installation are the author’s estimates, provisional.');
   }
 
   function renderSteady() {

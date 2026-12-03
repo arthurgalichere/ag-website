@@ -191,7 +191,7 @@
   <p class="loading-message" data-role="page-status" role="status">Loading data…</p>
 
     <h3 class="subsection-title is-first" id="calibration">Calibration</h3>
-    <p class="section-introduction">To simulate the model, each of its parameters must be given a value. The calibration follows King and Rebelo (1999), updated to current empirical targets.</p>
+    <p class="section-introduction">To simulate the model, each of its parameters must be given a value. The calibration follows King and Rebelo (1999): the same targets, measured with the closest data still published, on up-to-date samples. The last column gives their values (Table 2), and the great ratios their calibration implies.</p>
     <div class="shares" data-role="calibration-table"></div>
     <p class="chart-note" data-role="calibration-note"></p>
 
@@ -459,7 +459,7 @@
         <div class="math-display">\[ \tilde{c}_t + (1+g_X)\, \tilde{k}_{t+1} = A_t\, \tilde{k}_t^{\alpha} h_t^{1-\alpha} + (1-\delta)\, \tilde{k}_t , \]</div>
         <div class="math-display">\[ \frac{\theta\, \tilde{c}_t}{1-h_t} = (1-\alpha)\, \frac{\tilde{y}_t}{h_t} , \qquad \frac{1}{\tilde{c}_t} = \frac{\beta}{1+g_X}\, \mathbb{E}_t \left[ \frac{1}{\tilde{c}_{t+1}} \left( \alpha\, \frac{\tilde{y}_{t+1}}{\tilde{k}_{t+1}} + 1 - \delta \right) \right] . \]</div>
         <p>In the steady state of the stationary economy, the marginal product of capital is \(\alpha\, \tilde{y}/\tilde{k} = (1+g_X)/\beta - 1 + \delta\): faster growth raises the interest rate and lowers the capital–output ratio. The model’s series are percent deviations from the balanced growth path, so that, in logarithms, \(\ln Y_t = \ln \tilde{y} + \ln X_t + \hat{y}_t\): a constant, a linear trend and the cycle. The HP filter removes a linear trend exactly, so trend growth affects the model’s cycles only through the steady state and the dynamics, not through the trend itself.</p>
-        <p><strong>Technology.</strong> With Hicks-neutral technology, \(A_t\) is total factor productivity, as in King and Rebelo. With Harrod-neutral technology, \(Y_t = K_t^{\alpha} (Z_t X_t h_t)^{1-\alpha}\), so that \(A_t = Z_t^{1-\alpha}\). In both cases the trend of technology estimated in the data fixes \(g_X\): the trend growth of TFP is \(1-\alpha\) times the growth of \(X_t\).</p>
+        <p><strong>Technology.</strong> With Hicks-neutral technology, \(A_t\) is total factor productivity, as in King and Rebelo. With Harrod-neutral technology, \(Y_t = K_t^{\alpha} (Z_t X_t h_t)^{1-\alpha}\), so that \(A_t = Z_t^{1-\alpha}\). On the balanced growth path the trend growth of TFP is \(1-\alpha\) times the growth of \(X_t\), and output per person grows at \(g_X\). The calibration measures \(g_X\) by the average growth of real GDP per person, as King and Rebelo (1999, p. 954) do; the trend of TFP divided by \(1-\alpha\) is the alternative (see the <a class="text-link" href="/dsge/calibration.html">Calibration</a> page).</p>
       </div>
     </details>
 

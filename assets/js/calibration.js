@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-27 14:10 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-03 14:07 UTC (Claude, economics chat) */
 /* =========================================================
    calibration.js: /dsge/calibration.html
    Renders calibration.json (built by the private calibration.py):
@@ -6,7 +6,8 @@
    targets (total or per capita) with the steady-state values of the model
    pages, and the parameters implied by the targets. Page switches: model
    (all, or one model) and measure (total, per capita); in the implied
-   table, trend growth g_X (default) or per-capita output growth. Each row
+   table, trend growth g_X = per-capita output growth (default, since
+   3 Dec 2026) or the TFP trend. Each row
    also shows its values in the literature and its role in each model's
    calibration (calibration.json literature, roles; feedback W42-W44), and
    the literature view lists every value by row, filterable by model type
@@ -23,7 +24,7 @@
 
   const role = name => body.querySelector(`[data-role="${name}"]`);
   const esc = text => S.escapeHTML(String(text == null ? '' : text));
-  const state = { model: 'all', measure: 'total', growth: 'gx', payload: null };
+  const state = { model: 'all', measure: 'total', growth: 'gy', payload: null };
   /* Short names of the models, for the model tags in the tables. */
   const SHORT = { rbc: 'RBC', lag: 'Installation lag', stock: 'RBC stock market', nk: 'New Keynesian', smd: 'Stock-market dynamics', bbr: 'Banks and bubbles' };
   const ROLE = { targeted: 'targeted', check: 'check', known_miss: 'known miss', untargeted: 'untargeted', external: 'external target', set: 'set', implied: 'implied' };
@@ -59,7 +60,14 @@
   /* Literature and roles under the source text of a row (W42, W44). */
   const literature = item => {
     const lit = (item.literature || []).map(e => `${esc(e.paper)}: ${esc(fv(e.value))}${e.freq && e.freq !== '-' ? ` (${e.freq === 'A' ? 'annual' : 'quarterly'})` : ''}, ${esc(HOW[e.how_set] || e.how_set)}${e.where ? `, ${esc(e.where)}` : ''}`);
-    const roles = Object.entries(item.roles || {}).map(([m, r]) => `${esc(SHORT[m] || m)}: ${esc(ROLE[r.role] || r.role)}${r.weight != null ? ` (weight ${esc(r.weight)})` : ''}`);
+    /* Models with the same role and note are listed together. */
+    const groups = [];
+    Object.entries(item.roles || {}).forEach(([m, r]) => {
+      const key = `${r.role}|${r.note || ''}|${r.weight ?? ''}`;
+      const g = groups.find(x => x.key === key);
+      if (g) g.models.push(m); else groups.push({ key, models: [m], r });
+    });
+    const roles = groups.map(({ models, r }) => `${models.map(m => esc(SHORT[m] || m)).join(', ')}: ${esc(ROLE[r.role] || r.role)}${r.weight != null ? ` (weight ${esc(r.weight)})` : ''}${r.note ? ` (${esc(r.note)})` : ''}`);
     return (lit.length ? ` <span class="source-note literature-note">In the literature: ${lit.join('; ')}. <a class="text-link" href="#lit-${esc(item.id)}">Compare</a>.</span>` : '')
       + (roles.length ? ` <span class="source-note">Role: ${roles.join('; ')}.</span>` : '');
   };
@@ -135,8 +143,8 @@
     const params = Object.fromEntries(state.payload.parameters.map(p => [p.id, p]));
     const calibrated = { beta_ret: params.beta, beta_r_bill: params.beta, delta: params.delta, alpha: params.alpha };
     const head = '<tr><th scope="col" class="component-head">Parameter</th><th scope="col">Relation</th><th scope="col">Implied value</th><th scope="col">Calibrated value</th></tr>';
-    /* Implied values with trend growth measured by the models' g_X (default)
-       or by per-capita output growth; older files have one list. */
+    /* Implied values with trend growth measured by per-capita output growth
+       (the models' g_X, default) or by the TFP trend; older files have one list. */
     const byBasis = Array.isArray(state.payload.implied) ? { gy: state.payload.implied } : state.payload.implied;
     const basis = byBasis[state.growth] ? state.growth : Object.keys(byBasis)[0];
     const info = (state.payload.growth_bases || {})[basis];
@@ -232,7 +240,7 @@
   }
 
   D.segmented(body.querySelector('[data-control="measure"]'), value => { state.measure = value; renderTargets(); }).select('total', false);
-  D.segmented(body.querySelector('[data-control="growth"]'), value => { state.growth = value; if (state.payload) renderImplied(); }).select('gx', false);
+  D.segmented(body.querySelector('[data-control="growth"]'), value => { state.growth = value; if (state.payload) renderImplied(); }).select('gy', false);
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     const id = link && link.getAttribute('href').slice(1);

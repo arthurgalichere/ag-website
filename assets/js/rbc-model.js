@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-20 12:57 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-03 14:07 UTC (Claude, economics chat) */
 /* =========================================================
    rbc-model.js: /economics/rbc-model.html
    Loads the generated rbc-model JSON for the selected country and
@@ -300,10 +300,10 @@
     setHTML(el.corrTable, corrTable());
     const dates = state.payload.dates;
     const tech = state.form === 'harrod' ? 'labour-augmenting technology' : 'total factor productivity';
-    let note = `Note: United States, ${sampleText(dates)}. All variables are in logarithms, except the real interest rate, and are HP filtered (λ = 1600). Y is real output per capita, C real consumption per capita, I real investment per capita, K capital input per capita, H hours worked per capita, w real hourly compensation and Y/H output per hour, both in the nonfarm business sector, r the ex-post real three-month Treasury-bill rate (percentage points a year), and A ${tech} (Aᵘ utilization-adjusted). The model’s statistics are computed on its simulated series over the same quarters as the data.`;
+    let note = `Note: United States, ${sampleText(dates)}. All variables are in logarithms, except the real interest rate, and are HP filtered (λ = 1600). Y is real output per capita, C real consumption per capita, I real investment per capita, K capital input per capita, H hours worked per capita, w real hourly compensation and Y/H output per hour, both in the nonfarm business sector, r the ex-post real three-month Treasury-bill rate (percentage points a year), and A ${tech} (Aᵘ utilization-adjusted). The model’s statistics are sample moments of one simulation: the model is fed with the technology shocks measured in the data, quarter by quarter, and its series are compared with the data over the same quarters.`;
     if (state.form === 'harrod') note = note.replace('and A labour-augmenting technology (Aᵘ utilization-adjusted)', 'and Z labour-augmenting technology (Zᵘ utilization-adjusted)');
     if (state.showKR) {
-      note += ' King and Rebelo’s (1999, Table 3) statistics are population moments of their model, with technology shocks estimated on 1947–96; their real interest rate is per quarter, so its standard deviation is about a quarter of an annual rate’s.';
+      note += ' King and Rebelo’s (1999, Table 3) statistics are different in kind: population moments of their model, the exact moments of the HP-filtered model over an infinitely long sample, with their calibration and technology shocks estimated on 1947–96 (Stock and Watson’s data). They are not the moments of a simulation over the quarters of the data, so the two are not directly comparable, even with the same calibration. Their table does not state the units of the real interest rate (its standard deviation, 0.30 in their US data, is far below the 1.7 percentage points of an annual rate here); their data use an expected real rate, the bill rate minus a forecast of inflation.';
     }
     el.statsNote.textContent = note;
   }
@@ -326,7 +326,7 @@
     const { measures, head, same, each } = measureColumns();
     const shockSymbol = state.form === 'harrod' ? '\\(\\sigma_{\\varepsilon^Z}\\)' : '\\(\\sigma_{\\varepsilon^A}\\)';
     const rows = [
-      ['Discount factor', '\\(\\beta\\)', same(fmt(cal.beta, 4)), '0.984'],
+      ['Discount factor', '\\(\\beta\\)', same(fmt(cal.beta, 4)), '0.984<br><span class="unit-label">0.988 consistent</span>'],
       ['Capital’s share of income', '\\(\\alpha\\)', same(fmt(cal.alpha, 3)), '0.333'],
       ['Depreciation rate (per quarter)', '\\(\\delta\\)', same(fmt(cal.delta, 3)), '0.025'],
       ['Weight of leisure in utility', '\\(\\theta\\)', same(fmt(cal.xi, 2)), '3.48'],
@@ -334,9 +334,9 @@
       ['Persistence of technology', '\\(\\rho\\)', each(r => fmt(r.rho, 3)), '0.979'],
       ['Standard deviation of the shocks (percent)', shockSymbol, each((r, t) => fmt(t.sigma, 2)), state.form === 'harrod' ? '–' : '0.72'],
       ['Hours worked (share of time)', '\\(h\\)', each(r => fmt(r.steady_state.hours, 3)), '0.20'],
-      ['Capital–output ratio (years)', '\\(K/Y\\)', each(r => fmt(r.steady_state.k_y_annual, 2)), '–'],
-      ['Investment share of output', '\\(I/Y\\)', each(r => fmt(r.steady_state.i_y, 3)), '–'],
-      ['Consumption share of output', '\\(C/Y\\)', each(r => fmt(r.steady_state.c_y, 3)), '–'],
+      ['Capital–output ratio (years)', '\\(K/Y\\)', each(r => fmt(r.steady_state.k_y_annual, 2)), '2.02<br><span class="unit-label">implied</span>'],
+      ['Investment share of output', '\\(I/Y\\)', each(r => fmt(r.steady_state.i_y, 3)), '0.234<br><span class="unit-label">implied</span>'],
+      ['Consumption share of output', '\\(C/Y\\)', each(r => fmt(r.steady_state.c_y, 3)), '0.766<br><span class="unit-label">implied</span>'],
       ['Real interest rate (percent a year)', '\\(r\\)', each(r => fmt(r.steady_state.r_annual, 2)), '6.5'],
     ];
     const table = (caption, list) => `<div class="table-scroll"><table class="data-table shares-table bc-table calibration-table">
@@ -372,7 +372,12 @@
     const targets = state.payload.model.calibration_targets;
     const ret = targets && targets.return_annual;
     const retText = ret ? `, ${fmt(ret.value, 2)} percent a year over ${esc(ret.sample)}` : '';
-    setHTML(el.calibrationNote, `Capital’s share and the depreciation rate are those of King and Rebelo (1999, Table 2), and utility is logarithmic in consumption and leisure. The discount factor and the weight of leisure are implied by two data targets, given the model: \\(\\beta\\) makes the steady-state real interest rate, \\(r = (1+g_X)/\\beta - 1\\), equal to the average real return on the S&P 500${retText} (in this model the return on capital is also the return on shares), and \\(\\theta\\) makes hours take 20 percent of available time, as in King and Rebelo. Both use the trend growth of the default technology series (Hicks-neutral, measured TFP), so they do not change with the series selected, and the steady-state rate of the other series differs slightly; see the <a class="text-link" href="/dsge/calibration.html">Calibration</a> page. Trend growth, persistence and the size of the shocks are estimated from the technology series selected above: the trend growth of \\(X\\) is the trend growth of TFP divided by labour’s share, \\(1-\\alpha\\), close to King and Rebelo’s 1.6 percent a year.${harrod}`);
+    const growth = targets && targets.growth;
+    const growthText = growth && growth.annual_log != null
+      ? `the average growth of real GDP per person, ${fmt(growth.annual_log, 2)} percent a year over ${esc(growth.sample)}`
+      : 'the average growth of real GDP per person';
+    const tfpText = growth && growth.annual_log_tfp != null ? ` (${fmt(growth.annual_log_tfp, 2)} percent a year for the default series)` : '';
+    setHTML(el.calibrationNote, `The calibration follows King and Rebelo (1999, section 4.2): the same targets, measured with the closest data still published, on up-to-date samples. Capital’s share and the depreciation rate are theirs (Table 2; their α of 0.667 is labour’s share), and utility is logarithmic in consumption and leisure. Trend growth \\(g_X\\) is ${growthText}, as King and Rebelo set it (1.6 percent a year, p. 954): on the balanced growth path output per person grows at \\(g_X\\); it is the same for every technology series. The trend of TFP divided by labour’s share, King and Rebelo’s section 4.1 method, is the alternative${tfpText}; the difference has a very small effect on the calibration. The discount factor and the weight of leisure are implied by two data targets, given the model and \\(g_X\\): \\(\\beta\\) makes the steady-state real interest rate, \\(r = (1+g_X)/\\beta - 1\\), equal to the average real return on the S&P 500${retText} (in this model the return on capital is also the return on shares; King and Rebelo use 6.5 percent a year over 1948–1986), and \\(\\theta\\) makes hours take 20 percent of available time, as in King and Rebelo. Persistence and the size of the shocks are estimated from the technology series selected above. King and Rebelo’s Table 2 prints \\(\\beta = 0.984\\), but their return and trend growth imply 0.988, the value consistent with their \\(\\theta = 3.48\\) and with the great ratios shown in their column (implied by their calibration). See the <a class="text-link" href="/dsge/calibration.html">Calibration</a> page for every target and its source.${harrod}`);
     setHTML(el.solution, solutionTable());
     setHTML(el.solutionNote, 'The model is log-linearised around its steady state and solved by the method of Blanchard and Kahn (1980); see <a class="text-link" href="#method-solution" data-open-ribbon>Solving and simulating the model</a>. One eigenvalue lies outside the unit circle, one for the single jump variable, consumption, as the Blanchard–Kahn condition requires; the other two are the persistence of technology and the speed at which capital returns to its steady state. Consumption follows the rule \\(\\hat{c}_t = g_A \\hat{A}_t + g_K \\hat{k}_t\\). The starting values are the percent deviations of technology and capital per capita from trend in the first quarter of the data, measured in the same way as the shocks that follow.');
   }
