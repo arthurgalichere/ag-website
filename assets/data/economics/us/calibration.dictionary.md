@@ -1,6 +1,6 @@
 # Data dictionary: calibration.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/calibration.json (generated 2026-12-04T01:00:34+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/calibration.json (generated 2026-12-04T01:11:09+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -15,7 +15,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 |---|---|
 | dashboard | str: calibration |
 | country | values: code = US, name = United States |
-| generated_at_utc | str: 2026-12-04T01:00:34+00:00 |
+| generated_at_utc | str: 2026-12-04T01:11:09+00:00 |
 | data_generated_at_utc | str: 2026-12-04T00:56:34+00:00 |
 | models | table of 6 rows; fields: id, name, url |
 | parameters | table of 34 rows; fields: id, group, symbol, name, models, digits, source, value, unit_code, freq, literature, roles |

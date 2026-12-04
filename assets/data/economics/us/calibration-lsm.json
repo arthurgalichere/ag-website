@@ -5,7 +5,7 @@
     "based_on": "Arthur Galichère, RBC and Labor Market Frictions (tex and MATLAB code, Models and Codes); DMP search and matching after Blanchard and Galí (2010) in the RBC model with growth",
     "frequency": "quarterly"
   },
-  "generated_at_utc": "2026-12-04T00:58:36+00:00",
+  "generated_at_utc": "2026-12-04T01:09:20+00:00",
   "about": "Per-model calibration file (feedback W56). Shared parameters from the RBC models (decided 3 Dec 2026). Targets: the site's values on four samples, with the roles decided on 3 Dec 2026 22:55 (D1: CPS worker flows; D2: hours per worker; D3: UI benefit only; D4: Hosios; D5: p^J from data, value open, L5; D6: ω from the literature and the regression). The steady state is the proposal computed from these data; the calibration chat chooses the final numbers from them (D7, L15).",
   "shared": {
     "beta": 0.9836378036,
@@ -14,7 +14,7 @@
     "g_x": 0.005014977763,
     "rho_a": 0.976122,
     "sigma_a": 0.886379,
-    "generated_at_utc": "2026-12-04T00:56:34+00:00"
+    "generated_at_utc": "2026-12-04T01:09:07+00:00"
   },
   "targets": [
     {

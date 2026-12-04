@@ -1,6 +1,6 @@
 # Data dictionary: labour-market.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (generated 2026-12-04T00:58:36+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (generated 2026-12-04T01:09:20+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -96,7 +96,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | path | content |
 |---|---|
 | dashboard | str: labour-market |
-| generated_at_utc | str: 2026-12-04T00:58:36+00:00 |
+| generated_at_utc | str: 2026-12-04T01:09:20+00:00 |
 | country | values: code = US, name = United States |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | variables.unrate | values: label = Unemployment rate, units = Percent, digits = 2, source = U.S. Bureau of Labor Statistics, Current Population Survey (UNRATE) via FRED (Federal Reserve Bank of St. Louis), fred_id = UNRATE |
@@ -211,7 +211,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | moments.tables.hp1e5|full | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
 | moments.tables.hp1e5|1951–2019 | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
 | moments.tables.hp1e5|1985–2019 | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
-| lsm.shared | values: beta = 0.9836378036, alpha = 0.3333333333, delta = 0.025, g_x = 0.005014977763, rho_a = 0.976122, sigma_a = 0.886379, generated_at_utc = 2026-12-04T00:56:34+00:00 |
+| lsm.shared | values: beta = 0.9836378036, alpha = 0.3333333333, delta = 0.025, g_x = 0.005014977763, rho_a = 0.976122, sigma_a = 0.886379, generated_at_utc = 2026-12-04T01:09:07+00:00 |
 | lsm.original.tex | values: I_Y = 0.2, h = 0.2, U = 0.06, b_over_wh = 0.47, kappa_over_wh = 0.2, labour_share = 0.6, beta = 0.984, theta = 3.48, alpha = 0.3333333333333333, delta = 0.025, s = 0.12, m = 0.66, omega = 0.72, varsig = 0.72, g_x = 0.005, mu = 0.0 |
 | lsm.original.code | values: h = 0.25, U = 0.06, beta = 0.984, theta = 2.3, b = 0.1, kappa = 0.06, s = 0.12, m = 0.66, omega = 0.72, varsig = 0.45, g_x = 0.005, mu = 0.0, rho_a = 0.986 |
 | lsm.open_for_debate | table of 10 rows; fields: item, status |

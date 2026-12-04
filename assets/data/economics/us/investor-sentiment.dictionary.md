@@ -1,6 +1,6 @@
 # Data dictionary: investor-sentiment.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/investor-sentiment.json (generated 2026-11-27T16:11:11+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/investor-sentiment.json (generated 2026-12-04T01:08:12+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -48,7 +48,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | path | content |
 |---|---|
 | dashboard | str: investor-sentiment |
-| generated_at_utc | str: 2026-11-27T16:11:11+00:00 |
+| generated_at_utc | str: 2026-12-04T01:08:12+00:00 |
 | country | values: code = US, name = United States |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | source | values: url = https://pages.stern.nyu.edu/~jwurgler/data/SENTIMENT.xlsx, from_cache = False, updated = March, 2026, last_month = 2025-12 |
@@ -82,5 +82,5 @@ Values shown for the first version when a block repeats (placeholders as above).
 | quarterly.cycle_stats.rows | table of 8 rows; fields: key, sd, ar1, rel_sd, start, end, n, corr, peak_lag |
 | targets | table of 7 rows; fields: key, label, value, digits, units, sample, note |
 | downloads | values: ipo_csv = downloads/economics/us/us-investor-sentiment-ipo-annual.csv, quarterly_csv = downloads/economics/us/us-investor-sentiment-quarterly.csv, monthly_csv = downloads/economics/us/us-investor-sentiment-monthly.csv, mat = downloads/economics/us/us-investor-sentiment.mat |
-| annual.source.dates | values: table_1 = July 13, 2026, table_1a = March 17, 2026, document = November 5, 2026 |
+| annual.source.dates | values: table_1 = Nov. 30, 2026, table_1a = November 30, 2026, document = December 2, 2026 |
 | entry_value | table of 5 rows; fields: key, data_key, label, symbol, annual, quarterly, value, subperiods, sample, units, digits, formula |

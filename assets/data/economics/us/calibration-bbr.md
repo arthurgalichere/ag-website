@@ -1,6 +1,6 @@
 # Calibration file: bbr — When Banks Ride the Bubble: Financial Stability and Real Activity (working title)
 
-Generated 2026-11-27T16:11:21+00:00 (UTC). Based on Aoki, K. and K. Nikolov (2015), Bubbles, banks and financial stability, Journal of Monetary Economics 74, 33–51. Annual model without growth. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-bbr.json. Data page: https://arthurgalichere.com/economics/banks-credit.html.
+Generated 2026-12-04T01:08:24+00:00 (UTC). Based on Aoki, K. and K. Nikolov (2015), Bubbles, banks and financial stability, Journal of Monetary Economics 74, 33–51. Annual model without growth. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-bbr.json. Data page: https://arthurgalichere.com/economics/banks-credit.html.
 
 Per-model calibration file (feedback W37). Parameters: AN Table 2 plus π and ξ of the draft, not yet re-calibrated for bbr. Targets: AN's value and the site's value on each sample; role as decided on 27 Nov 2026 (D6, W48): spread and D/N targeted, ROE a check, the rest reported or external. 'decided' fields are filled by the calibration chat as Arthur decides. Default sample: up to date (W47); 1959–2012 for replication only.
 

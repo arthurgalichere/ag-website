@@ -1,6 +1,6 @@
 # Data dictionary: financial-banking.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/financial-banking.json (generated 2026-11-27T16:09:02+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {filter} = hp, hamilton or cf (the filter). First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/financial-banking.json (generated 2026-12-04T01:05:52+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {filter} = hp, hamilton or cf (the filter). First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -22,11 +22,11 @@ File: https://arthurgalichere.com/assets/data/economics/us/financial-banking.jso
 | indicators.sloos_ci_small.observations.value | Net percentage of banks tightening standards for C&I loans to small firms | Net percentage of banks | level as published | 1990-04-01 | 2026-10-01 | 147 |
 | indicators.sloos_cards.observations.value | Net percentage of banks tightening standards for credit card loans | Net percentage of banks | level as published | 1996-01-01 | 2026-10-01 | 124 |
 | indicators.sloos_demand_ci.observations.value | Net percentage of banks reporting stronger demand for C&I loans from large and middle-market firms | Net percentage of banks | level as published | 1991-10-01 | 2026-10-01 | 141 |
-| indicators.delinquency_all.observations.value | Delinquency rate | Percentage points | level as published | 1985-01-01 | 2026-04-01 | 166 |
-| indicators.chargeoff_all.observations.value | Charge-off rate | Percentage points | level as published | 1985-01-01 | 2026-04-01 | 166 |
-| indicators.delinquency_business.observations.value | Delinquency rate on business loans | Percent of loans | level as published | 1987-01-01 | 2026-04-01 | 158 |
-| indicators.delinquency_mortgage.observations.value | Delinquency rate on single-family residential mortgages | Percent of loans | level as published | 1991-01-01 | 2026-04-01 | 142 |
-| indicators.delinquency_cards.observations.value | Delinquency rate on credit card loans | Percent of loans | level as published | 1991-01-01 | 2026-04-01 | 142 |
+| indicators.delinquency_all.observations.value | Delinquency rate | Percentage points | level as published | 1985-01-01 | 2026-07-01 | 167 |
+| indicators.chargeoff_all.observations.value | Charge-off rate | Percentage points | level as published | 1985-01-01 | 2026-07-01 | 167 |
+| indicators.delinquency_business.observations.value | Delinquency rate on business loans | Percent of loans | level as published | 1987-01-01 | 2026-07-01 | 159 |
+| indicators.delinquency_mortgage.observations.value | Delinquency rate on single-family residential mortgages | Percent of loans | level as published | 1991-01-01 | 2026-07-01 | 143 |
+| indicators.delinquency_cards.observations.value | Delinquency rate on credit card loans | Percent of loans | level as published | 1991-01-01 | 2026-07-01 | 143 |
 | cycles.{filter}.y | Output (real GDP) | Percent deviation from trend | cycle of 100 × log (percent deviation from trend); cycle by {filter} | 1950-01-01 | 2026-07-01 | 307 |
 | cycles.{filter}.bank_credit_real | Bank credit | Percent deviation from trend | cycle of 100 × log (percent deviation from trend); cycle by {filter} | 1950-01-01 | 2026-07-01 | 307 |
 | cycles.{filter}.bank_loans_real | Loans and leases | Percent deviation from trend | cycle of 100 × log (percent deviation from trend); cycle by {filter} | 1950-01-01 | 2026-07-01 | 307 |
@@ -38,8 +38,8 @@ File: https://arthurgalichere.com/assets/data/economics/us/financial-banking.jso
 | cycles.{filter}.bank_leverage | Bank leverage | Percentage points | cycle of the level (deviation from trend, in the units shown); cycle by {filter} | 1973-01-01 (varies) | 2026-07-01 | 204–215 |
 | cycles.{filter}.prime_spread | Prime-rate spread | Percentage points | cycle of the level (deviation from trend, in the units shown); cycle by {filter} | 1954-07-01 (varies) | 2026-07-01 | 278–289 |
 | cycles.{filter}.sloos_ci_large | Tightening of C&I standards | Percentage points | cycle of the level (deviation from trend, in the units shown); cycle by {filter} | 1990-04-01 (varies) | 2026-10-01 | 136–147 |
-| cycles.{filter}.delinquency_all | Delinquency rate | Percentage points | cycle of the level (deviation from trend, in the units shown); cycle by {filter} | 1985-01-01 (varies) | 2026-04-01 | 155–166 |
-| cycles.{filter}.chargeoff_all | Charge-off rate | Percentage points | cycle of the level (deviation from trend, in the units shown); cycle by {filter} | 1985-01-01 (varies) | 2026-04-01 | 155–166 |
+| cycles.{filter}.delinquency_all | Delinquency rate | Percentage points | cycle of the level (deviation from trend, in the units shown); cycle by {filter} | 1985-01-01 (varies) | 2026-07-01 | 156–167 |
+| cycles.{filter}.chargeoff_all | Charge-off rate | Percentage points | cycle of the level (deviation from trend, in the units shown); cycle by {filter} | 1985-01-01 (varies) | 2026-07-01 | 156–167 |
 
 ## Other blocks (statistics, tables, settings)
 
@@ -50,7 +50,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | dashboard | str: financial-banking |
 | title | str: Banks and Credit Supply |
 | country | values: code = US, name = United States |
-| generated_at_utc | str: 2026-11-27T16:09:02+00:00 |
+| generated_at_utc | str: 2026-12-04T01:05:52+00:00 |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | indicators.bank_credit_real.estimates | table of 1 rows; fields: series_id, date, value, method, reason |
 | indicators.bank_loans_real.estimates | table of 1 rows; fields: series_id, date, value, method, reason |

@@ -45,4 +45,4 @@ Machine-readable index of pages and files: https://arthurgalichere.com/assets/da
 
 Every source the site downloads is also kept privately as last read; if a source stops publishing or removes data, the site keeps the data it had and says so here.
 
-Latest data update: 2026-12-04T01:00:34+00:00 (UTC).
+Latest data update: 2026-12-04T01:11:09+00:00 (UTC).

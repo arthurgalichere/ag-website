@@ -1,6 +1,6 @@
 # Data dictionary: banks-credit.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/banks-credit.json (generated 2026-11-27T16:11:21+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/banks-credit.json (generated 2026-12-04T01:08:24+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -59,7 +59,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | path | content |
 |---|---|
 | dashboard | str: banks-credit |
-| generated_at_utc | str: 2026-11-27T16:11:21+00:00 |
+| generated_at_utc | str: 2026-12-04T01:08:24+00:00 |
 | country | values: code = US, name = United States |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | variables.prime | values: label = Bank prime loan rate, units = Percent a year, digits = 2, source = FRB H.15 (MPRIME) via FRED (Federal Reserve Bank of St. Louis), method = quarterly average of monthly data |

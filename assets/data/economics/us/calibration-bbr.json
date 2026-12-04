@@ -6,7 +6,7 @@
     "frequency": "annual",
     "growth": "none in the model; data rates are measured minus growth"
   },
-  "generated_at_utc": "2026-11-27T16:11:21+00:00",
+  "generated_at_utc": "2026-12-04T01:08:24+00:00",
   "about": "Per-model calibration file (feedback W37). Parameters: AN Table 2 plus π and ξ of the draft, not yet re-calibrated for bbr. Targets: AN's value and the site's value on each sample; role as decided on 27 Nov 2026 (D6, W48): spread and D/N targeted, ROE a check, the rest reported or external. 'decided' fields are filled by the calibration chat as Arthur decides. Default sample: up to date (W47); 1959–2012 for replication only.",
   "parameters": [
     {
@@ -688,9 +688,9 @@
       "data_key": "bank_lev_h8",
       "an_value": 10.0,
       "an_gross": null,
-      "site_value_full": 11.02567594,
+      "site_value_full": 11.02563255,
       "site_value_replication": 11.85326236,
-      "difference_full_vs_an": 1.02568,
+      "difference_full_vs_an": 1.02563,
       "samples": {
         "replication": {
           "value": 11.85326236,
@@ -699,7 +699,7 @@
           "n": 160
         },
         "full": {
-          "value": 11.02567594,
+          "value": 11.02563255,
           "first": "1973 Q1",
           "last": "2026 Q3",
           "n": 215
@@ -711,7 +711,7 @@
           "n": 140
         },
         "2000–latest": {
-          "value": 8.783874179,
+          "value": 8.783787001,
           "first": "2000 Q1",
           "last": "2026 Q3",
           "n": 107
