@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-27T16:12:10+00:00",
+  "generated_at_utc": "2026-12-04T01:00:34+00:00",
   "site": "https://arthurgalichere.com",
   "files": {
     "banks-credit": {
@@ -49,7 +49,7 @@
           "url": "/downloads/economics/us/us-business-cycles-clean.mat"
         }
       ],
-      "generated_at_utc": "2026-11-24T16:53:35+00:00"
+      "generated_at_utc": "2026-12-04T00:56:34+00:00"
     },
     "business-dynamics": {
       "json": "/assets/data/economics/us/business-dynamics.json",
@@ -79,7 +79,7 @@
     },
     "calibration": {
       "json": "/assets/data/economics/us/calibration.json",
-      "json_kb": 66,
+      "json_kb": 115,
       "sample": "",
       "dictionary": "/assets/data/economics/us/calibration.dictionary.md",
       "summaries": [
@@ -93,7 +93,7 @@
         }
       ],
       "downloads": [],
-      "generated_at_utc": "2026-11-27T16:12:10+00:00"
+      "generated_at_utc": "2026-12-04T01:00:34+00:00"
     },
     "financial-banking": {
       "json": "/assets/data/economics/us/financial-banking.json",
@@ -227,6 +227,37 @@
       ],
       "generated_at_utc": "2026-11-27T16:11:11+00:00"
     },
+    "labour-market": {
+      "json": "/assets/data/economics/us/labour-market.json",
+      "json_kb": 266,
+      "sample": "1948 Q1–2026 Q3",
+      "dictionary": "/assets/data/economics/us/labour-market.dictionary.md",
+      "summaries": [
+        {
+          "label": "Calibration file of lsm (Markdown)",
+          "url": "/assets/data/economics/us/calibration-lsm.md"
+        },
+        {
+          "label": "Calibration file of lsm (JSON)",
+          "url": "/assets/data/economics/us/calibration-lsm.json"
+        }
+      ],
+      "downloads": [
+        {
+          "label": "Monthly (CSV)",
+          "url": "/downloads/economics/us/us-labour-market-monthly.csv"
+        },
+        {
+          "label": "Quarterly (CSV)",
+          "url": "/downloads/economics/us/us-labour-market-quarterly.csv"
+        },
+        {
+          "label": "MATLAB .mat",
+          "url": "/downloads/economics/us/us-labour-market.mat"
+        }
+      ],
+      "generated_at_utc": "2026-12-04T00:58:36+00:00"
+    },
     "main-indicators": {
       "json": "/assets/data/economics/us/main-indicators.json",
       "json_kb": 537,
@@ -251,7 +282,7 @@
           "url": "/downloads/economics/us/us-capital-stock-quarterly.csv"
         }
       ],
-      "generated_at_utc": "2026-11-24T16:53:35+00:00"
+      "generated_at_utc": "2026-12-04T00:56:34+00:00"
     },
     "nk-model": {
       "json": "/assets/data/economics/us/nk-model.json",
@@ -312,7 +343,7 @@
           "url": "/downloads/economics/us/us-rbc-technology-shocks-hp-filtered.mat"
         }
       ],
-      "generated_at_utc": "2026-11-24T16:53:35+00:00"
+      "generated_at_utc": "2026-12-04T00:56:34+00:00"
     },
     "rbc-model-it-lag": {
       "json": "/assets/data/economics/us/rbc-model-it-lag.json",
@@ -321,7 +352,7 @@
       "dictionary": "/assets/data/economics/us/rbc-model-it-lag.dictionary.md",
       "summaries": [],
       "downloads": [],
-      "generated_at_utc": "2026-11-24T16:53:35+00:00"
+      "generated_at_utc": "2026-12-04T00:56:34+00:00"
     },
     "rbc-model-stock-market": {
       "json": "/assets/data/economics/us/rbc-model-stock-market.json",
@@ -339,7 +370,7 @@
           "url": "/downloads/economics/us/us-rbc-stock-market.mat"
         }
       ],
-      "generated_at_utc": "2026-11-27T16:12:09+00:00"
+      "generated_at_utc": "2026-12-04T00:58:35+00:00"
     }
   },
   "sources_from_kept_copy": {},
@@ -433,6 +464,15 @@
       ],
       "listed": false,
       "about": "Data behind the calibration of Aoki-Nikolov (2015) banks-and-bubbles models (paper bbr): real deposit and loan rates minus growth, bank leverage (H.8, FDIC), ROE, intermediation costs, M2/GDP, corporate leverage (Z.1); targets on four samples; per-model file calibration-bbr.md."
+    },
+    {
+      "url": "/economics/labour-market.html",
+      "title": "Labour Market Indicators",
+      "files": [
+        "labour-market"
+      ],
+      "listed": false,
+      "about": "US labour market (BLS CPS, CES, JOLTS, Productivity and Costs; BEA; CBO; OECD via FRED; Barnichon help-wanted index): unemployment and the natural rate, participation by sex, wages and the gender earnings gap, Shimer (2012) worker flows and model-quarter probabilities, vacancies, Beveridge curve, vacancy-filling rates, hours, UI replacement ratio, labour share; cyclical moments (HP 1600 and 1e5); matching-function regressions; data and steady state of the RBC model with labour search (lsm), per-model file calibration-lsm.md."
     },
     {
       "url": "/dsge/calibration.html",
