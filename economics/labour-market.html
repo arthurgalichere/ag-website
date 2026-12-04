@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labour Market Indicators</title>
+  <meta name="description" content="The US labour market over time and over the business cycle: unemployment and the natural rate, participation by sex, wages and the gender earnings gap, worker flows, vacancies, the Beveridge curve, hours, unemployment benefits and the labour share, with the data and steady state of an RBC model with search frictions." />
+
+  
+
+  <link rel="icon" type="image/png" href="/assets/images/favicon_transparant.png" />
+
+  <!-- Fonts are hosted with the site (assets/fonts, declared in fonts.css). -->
+  <link rel="preload" href="/assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/bitter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+
+  
+  <noscript><style>.is-loading .reveal { animation-play-state: running; }</style></noscript>
+  
+
+  
+  <link rel="stylesheet" href="/assets/css/dashboards.css" />
+  
+</head>
+<body id="top" class="is-loading">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <main id="main-content" class="page">
+    <article class="card">
+      
+<nav class="index-nav" aria-label="Academic Directory">
+  <a href="/"
+     class="index-card"
+     >
+    <span class="idx-label">
+      <i class="fas fa-user" aria-hidden="true"></i>
+      Profile
+    </span>
+  </a>
+
+  <a href="/cv.html"
+     class="index-card"
+     >
+    <span class="idx-label">
+      <i class="fas fa-file" aria-hidden="true"></i>
+      CV
+    </span>
+  </a>
+
+  <a href="/research.html"
+     class="index-card"
+     >
+    <span class="idx-label">
+      <i class="fas fa-chart-line" aria-hidden="true"></i>
+      Research
+    </span>
+  </a>
+
+  <a href="/teaching.html"
+     class="index-card"
+     >
+    <span class="idx-label">
+      <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+      Teaching
+    </span>
+  </a>
+
+  <a href="/economics.html"
+     class="index-card is-current"
+     aria-current="page">
+    <span class="idx-label">
+      <i class="fas fa-chart-pie" aria-hidden="true"></i>
+      Economics
+    </span>
+  </a>
+</nav>
+
+      <section
+  class="page-body dashboard-body"
+  data-dashboard="labour-market"
+  data-data-url="/assets/data/economics/{country}/labour-market.json"
+  data-site-base="/"
+>
+  <div class="page-toolbar reveal delay-40">
+  <a href="/economics.html" class="back-link">
+    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    Back to Economics
+  </a>
+</div>
+
+  <header class="reveal delay-80">
+    <p class="eyebrow">Economics · Data and Economic Analysis</p>
+    <h1 class="page-title">Labour Market Indicators</h1>
+    <p class="lead">How the US labour market moves over time and over the business cycle: unemployment and its natural rate, participation by sex, wages and the gender earnings gap, the flows of workers into and out of jobs, vacancies and the Beveridge curve, hours, unemployment benefits and the labour share. The last sections bring together the moments of the labour market over the cycle and the data of an RBC model with search frictions, with the steady state they imply.</p>
+  </header>
+
+  <div class="dashboard-controls downloads-only reveal delay-120">
+    <div class="dashboard-downloads" data-role="downloads" hidden>
+      <span class="segmented-label">Download data</span>
+      <div class="download-row">
+        <a class="button-link" data-download="quarterly_csv" href="#" download>
+          <i class="fas fa-file-csv" aria-hidden="true"></i> Quarterly (CSV)
+        </a>
+        <a class="button-link" data-download="monthly_csv" href="#" download>
+          <i class="fas fa-file-csv" aria-hidden="true"></i> Monthly (CSV)
+        </a>
+        <a class="button-link" data-download="mat" href="#" download>
+          <i class="fas fa-file-code" aria-hidden="true"></i> MATLAB (.mat)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout is-quiet dashboard-note">
+    <i class="fas fa-circle-info" aria-hidden="true"></i>
+    <ul class="callout-list">
+      <li>United States, quarterly: averages of monthly data within each quarter (two months where a month was not published, as October 2025); JOLTS flows are summed over the quarter.</li>
+      <li>Cycles: Hodrick–Prescott filter (λ = 1600) on 100 × log of the series; dashed line: real GDP.</li>
+      <li>Shaded bands mark US recessions (USRECQ).</li>
+    </ul>
+  </div>
+
+  <p class="loading-message" data-role="page-status" role="status">Loading data…</p>
+
+  
+  <section class="content-section reveal delay-160" aria-labelledby="unemployment-title">
+    <h2 id="unemployment-title" class="section-title">Unemployment</h2>
+    <p class="section-introduction">The unemployment rate is highly countercyclical and highly persistent: it rises quickly in recessions and comes down slowly afterwards. Its long-run level, the natural rate of unemployment, moves slowly; the Congressional Budget Office measures it as the noncyclical rate, the rate that arises from all sources except fluctuations in aggregate demand. Unemployment is persistently higher in some European countries than in the United States, and rose quickly there in the 1970s and early 1980s.</p>
+    
+    <dl class="key-terms">
+      <div class="key-term"><dt>Employed</dt><dd>people who did any work for pay or profit during the survey week, or were temporarily absent from their job.</dd></div>
+      <div class="key-term"><dt>Unemployed</dt><dd>people without a job who actively looked for work in the past four weeks and are available to start immediately.</dd></div>
+      <div class="key-term"><dt>Labour force</dt><dd>the employed plus the unemployed: the people active in the labour market. Discouraged workers, students and retirees are outside it.</dd></div>
+      <div class="key-term"><dt>Unemployment rate</dt><dd>the unemployed over the labour force. It falls if unemployed people stop looking for work.</dd></div>
+      <div class="key-term"><dt>Natural rate (NAIRU)</dt><dd>the long-run trend of unemployment, also called the non-accelerating inflation rate of unemployment; here the CBO noncyclical rate.</dd></div>
+      
+    </dl>
+    
+    <p class="more-link"><a class="text-link" href="#data-ribbon" data-open-ribbon>More on the data and their sources <i class="fas fa-arrow-down" aria-hidden="true"></i></a></p>
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="unrate,u_mean_full" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Unemployment rate</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">Dashed line: the mean since 1951.</p>
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="unrate,nrou" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Unemployment rate and the natural rate of unemployment</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">Natural rate: the noncyclical rate of unemployment estimated by the Congressional Budget Office, shown to the latest quarter of data (CBO projections beyond it are left out).</p>
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="u_gap" data-zero-line="true">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Unemployment gap: the unemployment rate minus the natural rate</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="un_us,un_gb,un_jp,un_fr" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Unemployment rates across countries</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">OECD harmonised unemployment rates, people aged 15 and over; quarterly averages of monthly values.</p>
+      </figure>
+      
+    </div>
+    
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="participation-title">
+    <h2 id="participation-title" class="section-title">Participation and employment</h2>
+    <p class="section-introduction">The participation rate rose for half a century until 2000, driven by women entering the labour force, and has trended down since, as women’s entry slowed and the population aged. Over the business cycle, participation is mildly procyclical, if not acyclical, and much less volatile than output.</p>
+    
+    <dl class="key-terms">
+      <div class="key-term"><dt>Participation rate</dt><dd>the labour force over the civilian population aged 16 and over (not in institutions or the armed forces).</dd></div>
+      <div class="key-term"><dt>Employment rate</dt><dd>the employed over the same population (employment–population ratio). The employment and unemployment rates do not sum to one: they have different denominators.</dd></div>
+      
+    </dl>
+    
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="lfpr,lfpr_women,lfpr_men" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Labour force participation rate, total and by sex</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="emratio" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Employment–population ratio</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="lfpr" data-zero-line="false" data-cycles="true">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Participation over the business cycle</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">Cyclical components of the participation rate and of real GDP (dashed), percent deviations from trend.</p>
+      </figure>
+      
+    </div>
+    
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="cycle-title">
+    <h2 id="cycle-title" class="section-title">Unemployment and wages over the business cycle</h2>
+    <p class="section-introduction">Over the cycle, unemployment moves against output, and its cycle, in percent deviations from trend, is about eight times as large as that of output. Real wages are close to acyclical and less volatile than output: a fact that models of the labour market must reproduce, and that the canonical RBC model, in which the real wage moves with productivity, does not. The table compares the facts presented in the lecture with their up-to-date values.</p>
+    
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="unrate" data-zero-line="false" data-cycles="true">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Unemployment over the business cycle</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">Cycles of 100 × log of the unemployment rate (a 10 percent cycle is about 0.6 percentage point at a rate of 6 percent) and of real GDP (dashed).</p>
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="real_comp_hour" data-zero-line="false" data-cycles="true">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Real wages over the business cycle</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">Real hourly compensation of all workers in the nonfarm business sector (BLS), and real GDP (dashed).</p>
+      </figure>
+      
+    </div>
+    
+    <h3 class="subsection-title">Facts about the labour market, up to date</h3>
+    <div class="shares" data-table="lm-facts"><p class="loading-message">Loading…</p></div>
+    
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="wages-title">
+    <h2 id="wages-title" class="section-title">Wages and the gender earnings gap</h2>
+    <p class="section-introduction">Real wages grow on average, more slowly since the 1970s. Median weekly earnings of women have converged partly towards those of men, but the gap remains large. The median gap compares all women with all men working full time; for workers with similar characteristics, Kolesnikova and Liu (2011) estimate a gap closer to 5 percent than to the 18 percent of the raw medians in 2011. Sorting of women into lower-paying firms explains between 15 and 25 percent of the gap (Card, Cardoso and Kline, 2016); Olivetti and Petrongolo (2016) survey the evidence across countries.</p>
+    
+    <dl class="key-terms">
+      <div class="key-term"><dt>Real hourly compensation</dt><dd>wages, salaries and supplements (employer contributions to pensions and insurance) per hour worked in the nonfarm business sector, deflated by consumer prices (BLS).</dd></div>
+      <div class="key-term"><dt>Median usual weekly earnings</dt><dd>earnings before taxes of the median full-time wage and salary worker, in 1982–84 dollars (Current Population Survey).</dd></div>
+      
+    </dl>
+    
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="real_comp_hour" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Real hourly compensation, all workers</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="earn_all,earn_women,earn_men" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Median weekly real earnings, all workers, women and men</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="earn_ratio" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Women’s median weekly earnings relative to men’s</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">100 minus this ratio is the raw gender earnings gap.</p>
+      </figure>
+      
+    </div>
+    
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="flows-title">
+    <h2 id="flows-title" class="section-title">Worker flows: finding and losing jobs</h2>
+    <p class="section-introduction">Unemployment is a stock fed by flows. Following Shimer (2012), the probability that an unemployed worker finds a job within a month is measured from the number of unemployed and the number unemployed for less than five weeks, and the probability that a worker loses a job from the change in unemployment. Since 1990 the Bureau of Labor Statistics also publishes the gross flows between employment, unemployment and non-participation, shown for comparison. Job finding is strongly procyclical; separations rise in recessions.</p>
+    
+    <dl class="key-terms">
+      <div class="key-term"><dt>Job-finding probability</dt><dd>the share of the unemployed in a month who are employed the next month, without counting those who become unemployed again within the month (Shimer method).</dd></div>
+      <div class="key-term"><dt>Model quarter</dt><dd>the probability that a searcher at the start of a quarter is employed at its end, \(p^H\), and the separation probability \(s\), built from the monthly rates as the RBC model with search frictions defines them.</dd></div>
+      
+    </dl>
+    
+    <p class="more-link"><a class="text-link" href="#flows-ribbon" data-open-ribbon>How the flows are measured <i class="fas fa-arrow-down" aria-hidden="true"></i></a></p>
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="F_month,flow_ue" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Monthly job-finding probability: Shimer method and BLS gross flows</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="X_month,flow_eu" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Monthly separation probability: Shimer method and BLS gross flows</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="pH_q,s_q" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Job-finding and separation probabilities over the model’s quarter</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="flow_en,flow_un,flow_ne,flow_nu" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Flows to and from outside the labour force (BLS gross flows)</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+    </div>
+    
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="vacancies-title">
+    <h2 id="vacancies-title" class="section-title">Vacancies, matching and the Beveridge curve</h2>
+    <p class="section-introduction">Job openings move with the cycle, against unemployment: the Beveridge curve. Shifts of the curve signal changes in the efficiency with which the unemployed and vacancies are matched. Vacancies are measured by the Job Openings and Labor Turnover Survey since December 2000; before, by the composite help-wanted index of Barnichon (2010), scaled to the JOLTS openings. Labour-market tightness, vacancies per unemployed worker, is the central variable of search models.</p>
+    
+    <dl class="key-terms">
+      <div class="key-term"><dt>Vacancy rate</dt><dd>job openings over the labour force, in percent.</dd></div>
+      <div class="key-term"><dt>Tightness</dt><dd>vacancies over unemployed workers, \(v/U\); in the model, over searchers at the start of the quarter, \(v/u\).</dd></div>
+      <div class="key-term"><dt>Vacancy-filling probability</dt><dd>the probability that a vacancy is filled within a quarter, \(p^J\), from the daily filling rate of Davis, Faberman and Haltiwanger (2013) or the mean duration of vacancies.</dd></div>
+      
+    </dl>
+    
+    <p class="more-link"><a class="text-link" href="#vacancies-ribbon" data-open-ribbon>How vacancies and the filling rate are measured <i class="fas fa-arrow-down" aria-hidden="true"></i></a></p>
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-chart="beveridge">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">The Beveridge curve: vacancy rate against the unemployment rate</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="v_rate" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Vacancy rate</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="tight_vU" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Labour-market tightness, vacancies per unemployed worker</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="jolts_hires_q,jolts_seps_q,jolts_quits_q,jolts_layoffs_q" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Hires, separations, quits and layoffs (JOLTS)</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">Sums of the monthly rates over the quarter, percent of employment.</p>
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="pJ_dfh,pJ_dhi_78,pJ_dhi_65" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Probability that a vacancy is filled within a quarter</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">From the daily filling rate (Davis, Faberman and Haltiwanger method, 78 working days a quarter) and from the DHI-DFH mean vacancy duration (78 or 65 working days), which stops in April 2018.</p>
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="vac_yield" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Vacancy yield: hires per job opening</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">Hires during the month over openings at the end of the previous month (JOLTS), averaged within the quarter.</p>
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="z_m" data-zero-line="true">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Matching efficiency</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        <p class="chart-note">Residual of the matching-function regression below (baseline): movements in job finding not explained by tightness and output.</p>
+      </figure>
+      
+    </div>
+    
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="hours-title">
+    <h2 id="hours-title" class="section-title">Hours, unemployment benefits and the labour share</h2>
+    <p class="section-introduction">Three ratios discipline a search model beyond flows: the time spent working by those employed, the unemployment benefit relative to the wage, and the share of income paid to labour. Hours per worker have drifted down; the effective replacement ratio, benefits actually paid per unemployed person relative to average compensation, is far below statutory replacement rates because not every unemployed person receives benefits; it jumped in 2020 with the pandemic programmes.</p>
+    
+    <dl class="key-terms">
+      <div class="key-term"><dt>Hours share</dt><dd>average weekly hours per worker over discretionary time, 112 hours a week (16 hours a day, 7 days).</dd></div>
+      <div class="key-term"><dt>Effective replacement ratio</dt><dd>unemployment insurance benefits per unemployed person over compensation per employee.</dd></div>
+      <div class="key-term"><dt>Labour share</dt><dd>compensation of employees over gross value added of nonfinancial corporations (BEA); the BLS index for the nonfarm business sector is shown with productivity.</dd></div>
+      
+    </dl>
+    
+    <p class="more-link"><a class="text-link" href="#hours-ribbon" data-open-ribbon>Definitions of the ratios <i class="fas fa-arrow-down" aria-hidden="true"></i></a></p>
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="h_share_112,h_share_all_112" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Hours per worker as a share of discretionary time</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="repl_ratio_eff" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Effective unemployment-insurance replacement ratio</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="labour_share_nfc" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Labour share of nonfinancial corporations</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+      <figure class="chart-card" data-block="quarterly" data-keys="prod_hour,prod_worker,labshare_index" data-zero-line="false">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Productivity per hour and per worker, and the labour share (nonfarm business)</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source" data-role="chart-source"></p>
+        
+      </figure>
+      
+    </div>
+    
+  </section>
+  
+
+  <section class="content-section reveal delay-180" aria-labelledby="moments-title">
+    <h2 id="moments-title" class="section-title">The labour market over the business cycle: moments</h2>
+    <p class="section-introduction">Volatility, persistence and co-movement of the labour market, in the format of Shimer (2005) and Hornstein, Krusell and Violante (2005): unemployment and vacancies are about eight times as volatile as output, and tightness about twice as volatile again. The canonical search model, with productivity shocks and Nash bargaining, produces only a small fraction of this volatility (the Shimer puzzle). Choose the filter and the sample: Shimer filters with λ = 10<sup>5</sup>, which leaves more of the low-frequency movements in the cycle.</p>
+    <div class="shares" data-table="lm-moments"><p class="loading-message">Loading…</p></div>
+  </section>
+
+  <section class="content-section reveal delay-180" aria-labelledby="calibration-title">
+    <h2 id="calibration-title" class="section-title">Data for an RBC model with search frictions</h2>
+    <p class="section-introduction">The RBC model with labour search frictions (model lsm, exploratory) adds Diamond–Mortensen–Pissarides search and matching to the RBC model with growth, after Blanchard and Galí (2010): firms post vacancies at a cost, the unemployed and vacancies meet through a matching function, wages and hours are bargained. Its steady state is calibrated to the job-finding probability and unemployment measured from worker flows, the hours of those employed and the unemployment benefit, with the RBC models’ discount factor, growth rate, capital share and depreciation. The values below are computed at each update from the data on this page; the final calibration is chosen from them. The model’s file is <a class="text-link" href="/assets/data/economics/us/calibration-lsm.md">calibration-lsm.md</a> (<a class="text-link" href="/assets/data/economics/us/calibration-lsm.json">JSON</a>); its rows are also on the <a class="text-link" href="/dsge/calibration.html">Calibration</a> page. <a class="text-link" href="#calibration-ribbon" data-open-ribbon>How the targets relate to the model</a>.</p>
+    <div class="shares" data-table="lm-targets"><p class="loading-message">Loading…</p></div>
+
+    <h3 class="subsection-title">The matching function</h3>
+    <p class="section-introduction">In the model, matches are \(M = m\,u^{\omega} v^{1-\omega}\), so the job-finding probability is \(p^H = m\,x^{1-\omega}\), with \(x = v/u\) the tightness. Regressing the log job-finding probability on log tightness estimates \(1-\omega\); the coefficient on detrended output, \(\mu\), measures how matching efficiency moves with the cycle, as in the model, \(m_t = m\,e^{\mu \hat Y_t} z^m_t\).</p>
+    <div class="shares" data-table="lm-matching"><p class="loading-message">Loading…</p></div>
+
+    <h3 class="subsection-title">Shock processes measured in the data</h3>
+    <div class="shares" data-table="lm-shocks"><p class="loading-message">Loading…</p></div>
+
+    <h3 class="subsection-title">The steady state implied by the data</h3>
+    <p class="section-introduction">Given the targets, the steady state gives the parameters of the labour block: the leisure weight \(\theta\) from hours, the separation rate \(s\) from the flow identity \(U = s(1-p^H)/(s(1-p^H)+p^H)\), the matching scale \(m\) from \(p^H\) and the filling probability \(p^J\), the benefit \(b\) from the replacement ratio, the vacancy cost \(\kappa\) from free entry, and the worker’s bargaining share \(\varsigma\) set at the Hosios value \(\varsigma = \omega\). The checks report whether the outside option of workers, benefits plus the value of leisure, stays below the wage, and what the calibration implies for hiring costs and the labour share.</p>
+    <div class="shares" data-table="lm-steady"><p class="loading-message">Loading…</p></div>
+
+    <h3 class="subsection-title">Open for debate</h3>
+    <div class="callout is-quiet" data-table="lm-debate"><p class="loading-message">Loading…</p></div>
+  </section>
+
+  <noscript>
+    <p class="render-error">The charts and tables on this page need JavaScript. The data of the model are also in plain text in <a href="/assets/data/economics/us/calibration-lsm.md">calibration-lsm.md</a>.</p>
+  </noscript>
+
+  <section class="content-section reveal delay-220" aria-labelledby="methods-title">
+    <h2 id="methods-title" class="section-title">Definitions and methods</h2>
+
+    <details class="ribbon" id="data-ribbon">
+      <summary>
+        <span class="ribbon-title">Data and sources</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <p><strong>Household survey.</strong> Unemployment, the labour force, participation by sex, the employment–population ratio, short-term unemployment, the gross flows between labour-market states and median weekly earnings come from the Current Population Survey of the Bureau of Labor Statistics, a monthly survey of about 60,000 households. The October 2025 survey was not conducted; quarters with two published months are kept.</p>
+        <p><strong>Establishments and national accounts.</strong> Payroll employment and average weekly hours come from the Current Employment Statistics; openings, hires and separations from JOLTS; productivity, hours and compensation of the nonfarm business sector from the BLS Productivity and Costs programme; real GDP, compensation of employees, unemployment insurance benefits and the accounts of nonfinancial corporations from the Bureau of Economic Analysis. International rates are the OECD harmonised unemployment rates, which follow the ILO definitions and are comparable across countries. All are read from FRED, Federal Reserve Bank of St. Louis.</p>
+        <p><strong>The natural rate.</strong> The CBO noncyclical rate of unemployment is an estimate, revised with each CBO forecast; only its values up to the latest quarter of data are shown.</p>
+      </div>
+    </details>
+
+    <details class="ribbon" id="flows-ribbon">
+      <summary>
+        <span class="ribbon-title">Worker flows and the model’s probabilities</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <p><strong>Shimer (2012).</strong> With \(u_t\) the unemployed and \(u^s_{t+1}\) those unemployed for less than five weeks in the next month, the monthly job-finding probability is \(F_t = 1 - (u_{t+1} - u^s_{t+1})/u_t\) and the hazard \(f_t = -\ln(1-F_t)\). The separation hazard \(x_t\) solves \(u_{t+1} = (1 - e^{-f_t - x_t})\,\frac{x_t}{f_t + x_t}\,l_t + e^{-f_t - x_t} u_t\), with \(l_t\) the labour force: workers who lose a job and find another within the month are counted, which the change in unemployment alone would miss. The redesign of the survey in January 1994 lowered measured short-term unemployment; as in the literature after Shimer (2012), short-term unemployment is multiplied by 1.1 from February 1994.</p>
+        <p><strong>The model’s quarter.</strong> In the RBC model with search frictions, a share \(s\) of matches ends at the start of each quarter and the searchers find a job within the quarter with probability \(p^H\); measured unemployment is that at the end of the quarter. From quarterly averages of the monthly hazards, the three-month transition probabilities of a worker between employment and unemployment are \(P_{UE} = \frac{f}{f+x}(1 - e^{-3(f+x)})\) and \(P_{EU} = \frac{x}{f+x}(1 - e^{-3(f+x)})\). Then \(p^H = P_{UE}\) and \(s = P_{EU}/(1 - p^H)\), since in the model a worker employed at the start of the quarter ends it unemployed with probability \(s(1-p^H)\). The model’s steady-state unemployment then equals that of the monthly flows, which the flow check confirms.</p>
+        <p><strong>Gross flows.</strong> The BLS flows count the people who change state between two consecutive months, from the matched household records; each rate here is the flow in a month over the stock of origin in the previous month. They include moves from and to non-participation, which the model, with full participation, does not have; they would serve a version with a participation margin.</p>
+      </div>
+    </details>
+
+    <details class="ribbon" id="vacancies-ribbon">
+      <summary>
+        <span class="ribbon-title">Vacancies and the vacancy-filling rate</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <p><strong>Vacancies since 1951.</strong> Barnichon (2010) combines the Conference Board’s print help-wanted index with its online index into a composite index, monthly from 1951. The index is scaled to the JOLTS openings per member of the labour force over 2001–2007, before the online index and JOLTS diverge (Cajner and Ratner, 2016), and used to 2000; JOLTS openings from 2001, the convention Barnichon himself adopted in 2017. The level of vacancies before 2001 depends on that scaling, so vacancies are best used for their movements; the filling probability pins their level in the model.</p>
+        <p><strong>The daily filling rate.</strong> Davis, Faberman and Haltiwanger (2013) model each month as 26 working days: every day, a share \(f\) of open vacancies is filled, a share \(\delta\) lapses (set at the layoff rate) and new vacancies are posted at a constant flow. Given the openings at the end of the previous month and of the month, and the month’s hires, the two unknowns, \(f\) and the flow, are solved for each month. The quarterly filling probability is \(p^J = 1 - (1 - \bar f)^{78}\). They report a daily rate of about 5 percent; Kirsanova, Masst and Nolan (2024) use 0.05, a quarterly probability of 0.991 over 91 days.</p>
+        <p><strong>Vacancy duration.</strong> The DHI-DFH Mean Vacancy Duration Measure, built on the same method from JOLTS and online job-board data, gives the average number of working days to fill a vacancy, from 2001 to April 2018. With a constant daily hazard \(1/D\), \(p^J = 1 - (1 - 1/D)^W\), shown for 78 working days (Monday to Saturday, as in the 26 days of Davis, Faberman and Haltiwanger) and 65 (Monday to Friday).</p>
+      </div>
+    </details>
+
+    <details class="ribbon" id="hours-ribbon">
+      <summary>
+        <span class="ribbon-title">Hours, the replacement ratio and the labour share</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <p><strong>Hours per worker.</strong> Average weekly hours paid to production and nonsupervisory employees of private industries (Current Employment Statistics, from 1964), and to all private employees (from 2006), over 112 hours, 16 hours a day for 7 days. With 96 hours (16 hours for 6 days, as Kirsanova, Masst and Nolan) the share is one sixth higher. Since in the model every member of the labour force is either employed or searching, \(h\) is hours per worker; total hours per person of the labour force are \(n\,h\), against the 0.2 of the canonical RBC model, which measures total hours per person.</p>
+        <p><strong>Effective replacement ratio.</strong> Unemployment insurance benefits (NIPA, at an annual rate) divided by the number of unemployed, over compensation of employees divided by payroll employment. It measures the benefit actually received per unemployed person, take-up included, relative to the average cost of an employee; in the model it is \(b/(wh)\), the benefit alone, since the value of leisure is already part of the outside option.</p>
+        <p><strong>Labour share.</strong> Compensation of employees over gross value added of nonfinancial corporations, a sector without proprietors’ income, whose split between labour and capital is uncertain. The model’s labour share is income of workers over output; with \(\alpha = 1/3\) it is close to 0.65.</p>
+      </div>
+    </details>
+
+    <details class="ribbon" id="calibration-ribbon">
+      <summary>
+        <span class="ribbon-title">Calibration: what each target disciplines</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <p><strong>Targets.</strong> Unemployment gives employment, \(n = 1 - U\); the job-finding probability \(p^H\) and the flow identity give the separation rate; hours per worker give the leisure weight; the replacement ratio gives the benefit. The filling probability \(p^J\) only changes tightness and the matching scale; the hiring cost per hire, \(\kappa/p^J\), does not depend on it. With Nash bargaining, the worker’s share is set at the Hosios (1990) value, \(\varsigma = \omega\), at which the search equilibrium is efficient; the matching elasticity \(\omega\) comes from the literature (Shimer, 2005: 0.72) and is compared with the regression on this page.</p>
+        <p><strong>Feasibility.</strong> The outside option of a worker, \(z\), is the benefit plus the value of the leisure lost by working. With log utility and bargained hours, leisure alone is worth more than half of the marginal product of a worker, so the benefit must be small for the wage to exceed the outside option: the targets of the model’s first draft, a replacement ratio of 0.47 and a labour share of 0.6, are not feasible together. The fundamental surplus, \((MPL - z)/MPL\), governs how much unemployment responds to productivity (Ljungqvist and Sargent, 2017).</p>
+        <p><strong>Comparisons.</strong> Shimer (2005) calibrates a benefit of 0.4 of labour productivity, which includes the value of leisure; Hagedorn and Manovskii (2008) a much higher outside option, 0.95, with a small bargaining share, to match the volatility of unemployment; Chodorow-Reich and Karabarbounis (2016) find the opportunity cost of employment procyclical, which limits that amplification.</p>
+      </div>
+    </details>
+
+    <details class="ribbon">
+      <summary>
+        <span class="ribbon-title">References</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <ul class="reference-list">
+          <li>Barnichon, R. (2010). “Building a Composite Help-Wanted Index.” <em>Economics Letters</em> 109(3): 175–178. Data: Federal Reserve Bank of San Francisco.</li>
+          <li>Blanchard, O. and J. Galí (2010). “Labor Markets and Monetary Policy: A New Keynesian Model with Unemployment.” <em>American Economic Journal: Macroeconomics</em> 2(2): 1–30.</li>
+          <li>Cajner, T. and D. Ratner (2016). “A Cautionary Note on the Help Wanted Online Data.” <em>FEDS Notes</em>, Board of Governors of the Federal Reserve System, 23 June.</li>
+          <li>Card, D., A. R. Cardoso and P. Kline (2016). “Bargaining, Sorting, and the Gender Wage Gap: Quantifying the Impact of Firms on the Relative Pay of Women.” <em>Quarterly Journal of Economics</em> 131(2): 633–686.</li>
+          <li>Chodorow-Reich, G. and L. Karabarbounis (2016). “The Cyclicality of the Opportunity Cost of Employment.” <em>Journal of Political Economy</em> 124(6): 1563–1618.</li>
+          <li>Davis, S. J., R. J. Faberman and J. C. Haltiwanger (2013). “The Establishment-Level Behavior of Vacancies and Hiring.” <em>Quarterly Journal of Economics</em> 128(2): 581–622.</li>
+          <li>Hagedorn, M. and I. Manovskii (2008). “The Cyclical Behavior of Equilibrium Unemployment and Vacancies Revisited.” <em>American Economic Review</em> 98(4): 1692–1706.</li>
+          <li>Hornstein, A., P. Krusell and G. L. Violante (2005). “Unemployment and Vacancy Fluctuations in the Matching Model: Inspecting the Mechanism.” <em>Federal Reserve Bank of Richmond Economic Quarterly</em> 91(3).</li>
+          <li>Hosios, A. J. (1990). “On the Efficiency of Matching and Related Models of Search and Unemployment.” <em>Review of Economic Studies</em> 57(2): 279–298.</li>
+          <li>Kirsanova, T., Masst and C. Nolan (2024). “Searching for flexibility.” Draft, not yet published.</li>
+          <li>Kolesnikova, N. and Y. Liu (2011). “Gender Wage Gap May Be Much Smaller Than Most Think.” <em>The Regional Economist</em>, Federal Reserve Bank of St. Louis, 19(4): 14–15.</li>
+          <li>Ljungqvist, L. and T. J. Sargent (2017). “The Fundamental Surplus.” <em>American Economic Review</em> 107(9): 2630–2665.</li>
+          <li>Olivetti, C. and B. Petrongolo (2016). “The Evolution of Gender Gaps in Industrialized Countries.” <em>Annual Review of Economics</em> 8: 405–434.</li>
+          <li>Petrongolo, B. and C. A. Pissarides (2001). “Looking into the Black Box: A Survey of the Matching Function.” <em>Journal of Economic Literature</em> 39(2): 390–431.</li>
+          <li>Shimer, R. (2005). “The Cyclical Behavior of Equilibrium Unemployment and Vacancies.” <em>American Economic Review</em> 95(1): 25–49.</li>
+          <li>Shimer, R. (2012). “Reassessing the Ins and Outs of Unemployment.” <em>Review of Economic Dynamics</em> 15(2): 127–148.</li>
+          <li>Williamson, S. D. (2018). <em>Macroeconomics</em>, 6th global edition. Pearson.</li>
+          <li>U.S. Bureau of Labor Statistics (Current Population Survey, Current Employment Statistics, JOLTS, Productivity and Costs); U.S. Bureau of Economic Analysis (National Income and Product Accounts); Congressional Budget Office; OECD; DHI Hiring Indicators. Via FRED, Federal Reserve Bank of St. Louis.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  
+<p class="update-note page-dates"><span class="page-created">Page created on 03/12/2026<span class="visually-hidden">. </span></span><span class="data-updated" data-role="update-note" hidden></span></p>
+
+
+  
+
+  <div class="page-note reveal delay-280">
+    <p><strong>© Arthur Galichère.</strong></p>
+    <ul>
+      <li><strong>Errors:</strong> Every effort has been made to ensure the data and calculations are accurate; any remaining errors are mine. If you believe you have found a mistake, or have a comment or suggestion, please <a class="text-link" href="mailto:arthur.galichere@warwick.ac.uk">let me know</a>.</li>
+      <li><strong>Reuse and citation:</strong> Labour-market data from the Bureau of Labor Statistics, national accounts from the Bureau of Economic Analysis, the natural rate from the Congressional Budget Office, international rates from the OECD, via FRED; vacancies before 2001 from Barnichon (2010) (please cite them). The worker flows, probabilities, ratios, moments, regressions, steady state, charts and text are the author’s. When reusing these figures, please cite the original data providers and this website: <strong>Arthur Galichère, <em>Labour Market Indicators</em></strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<script src="/assets/js/dashboards.js" defer></script>
+
+
+      <footer class="foot reveal delay-340">
+  <div class="socials">
+    <a href="mailto:arthur.galichere@warwick.ac.uk" aria-label="Email Arthur Galichère">
+      <i class="fas fa-envelope" aria-hidden="true"></i>
+    </a>
+
+    <a href="https://www.dropbox.com/scl/fi/6gfp5hvfgt76ic6liye70/CV_Arthur_Galichere.pdf?rlkey=g47ostrw9cvmxjdm8t6j2sgbq&amp;st=hik4skpl&amp;dl=1" aria-label="Download Arthur Galichère's CV">
+      <i class="fas fa-file-pdf" aria-hidden="true"></i>
+    </a>
+
+    <a href="https://warwick.ac.uk/fac/soc/economics/staff/agalichere/" target="_blank" rel="noreferrer" aria-label="University profile">
+      <i class="fas fa-university" aria-hidden="true"></i>
+    </a>
+
+    <a href="https://www.linkedin.com/in/arthurgalichere/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+      <i class="fab fa-linkedin" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <a href="#top" class="back-to-top" aria-label="Back to the top of the page" title="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </a>
+
+  <span class="foot-loc">University of Warwick · Coventry, UK</span>
+</footer>
+
+    </article>
+  </main>
+
+  <script src="/assets/js/site.js" defer></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" defer></script>
+  
+  
+  <script src="/assets/js/business-dynamics.js" defer></script>
+  
+</body>
+</html>

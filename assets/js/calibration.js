@@ -1,4 +1,4 @@
-/* Last edited: 2026-12-03 14:07 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-03 23:45 UTC (Claude, economics chat) */
 /* =========================================================
    calibration.js: /dsge/calibration.html
    Renders calibration.json (built by the private calibration.py):
@@ -26,7 +26,7 @@
   const esc = text => S.escapeHTML(String(text == null ? '' : text));
   const state = { model: 'all', measure: 'total', growth: 'gy', payload: null };
   /* Short names of the models, for the model tags in the tables. */
-  const SHORT = { rbc: 'RBC', lag: 'Installation lag', stock: 'RBC stock market', nk: 'New Keynesian', smd: 'Stock-market dynamics', bbr: 'Banks and bubbles' };
+  const SHORT = { rbc: 'RBC', lag: 'Installation lag', stock: 'RBC stock market', nk: 'New Keynesian', smd: 'Stock-market dynamics', bbr: 'Banks and bubbles', lsm: 'Labour search' };
   const ROLE = { targeted: 'targeted', check: 'check', known_miss: 'known miss', untargeted: 'untargeted', external: 'external target', set: 'set', implied: 'implied' };
   const HOW = { targeted: 'targeted', calibrated: 'calibrated jointly', estimated: 'estimated', set: 'set', implied: 'implied', from_literature: 'from the literature', from_data: 'from data', check: 'check' };
   const litState = { type: 'all', freq: 'all' };
@@ -41,6 +41,8 @@
     pd: [['stock', 'pd_annual', 1]],
     dp: [['stock', 'dp_annual', 1]],
     d_y: [['stock', 'd_y', 100]],
+    s_q: [['lsm', 's', 1]],
+    labour_share_nfc: [['lsm', 'labour_share', 1]],
   };
 
   function setHTML(element, html) {
@@ -153,11 +155,11 @@
     const rows = byBasis[basis].filter(keep).map(i => `<tr ${rowId('', i.id)}>
       <th scope="row">${esc(i.name)}${usedBy(i)}</th>
       <td class="symbol-cell">\\(${i.formula}\\)</td>
-      <td>${fmt(i.value, i.digits ?? 3)}${i.valid === false ? '<br><span class="unit-label">outside \\(s < \\kappa < 1\\)</span>' : ''}</td>
+      <td>${fmt(i.value, i.digits ?? 3)}${i.valid === false ? (i.kind === 'lsm' ? '<br><span class="unit-label">steady state not feasible</span>' : '<br><span class="unit-label">outside \\(s < \\kappa < 1\\)</span>') : ''}</td>
       <td>${calibrated[i.id] ? fmt(calibrated[i.id].value, i.digits ?? 3) : '–'}</td></tr>`).join('');
     setHTML(role('implied'), `<div class="table-scroll"><table class="data-table shares-table bc-table calibration-table">
       <caption class="visually-hidden">Parameters implied by the targets</caption><thead>${head}</thead><tbody>${rows}</tbody></table></div>
-      <p class="table-note">Trend growth \\(g_X\\): ${info ? `${esc(info.text)}, ${fmt(info.annual, 2)} percent a year` : 'per-capita output growth'}. Quarterly rates: \\(r\\) and \\(g_X\\) are the annual rates divided by 400, \\(I/Y\\) the investment share and \\(K/Y\\) the capital–output ratio (all private fixed assets) times four. The implied capital share uses the real stock return; \\(\\theta\\) and the implied \\(\\delta\\) are for the RBC models without firm exit.${byBasis[basis].some(i => i.models && keep(i)) ? ' Relative cohort value \\(\\kappa\\) and relative firm value \\(m\\) (stock-market dynamics): \\(s\\) is the quarterly survival rate of firms, \\(\\varepsilon = I_0/p^A\\) the value of entrants over market value per quarter (each measure in the targets), \\(d/p^A\\) the quarterly dividend yield, \\(\\beta\\) that of the RBC models; see the ribbon on stock-market dynamics.' : ''}</p>`);
+      <p class="table-note">Trend growth \\(g_X\\): ${info ? `${esc(info.text)}, ${fmt(info.annual, 2)} percent a year` : 'per-capita output growth'}. Quarterly rates: \\(r\\) and \\(g_X\\) are the annual rates divided by 400, \\(I/Y\\) the investment share and \\(K/Y\\) the capital–output ratio (all private fixed assets) times four. The implied capital share uses the real stock return; \\(\\theta\\) and the implied \\(\\delta\\) are for the RBC models without firm exit.${byBasis[basis].some(i => i.models && keep(i)) ? ' Relative cohort value \\(\\kappa\\) and relative firm value \\(m\\) (stock-market dynamics): \\(s\\) is the quarterly survival rate of firms, \\(\\varepsilon = I_0/p^A\\) the value of entrants over market value per quarter (each measure in the targets), \\(d/p^A\\) the quarterly dividend yield, \\(\\beta\\) that of the RBC models; see the ribbon on stock-market dynamics.' : ''}${byBasis[basis].some(i => i.kind === 'lsm' && keep(i)) ? ' Labour search: the steady state computed from the labour-market targets with the RBC models’ \\(\\beta\\), \\(g_X\\), \\(\\alpha\\) and \\(\\delta\\) (the same under both growth measures); its parameters are those of the first table; see the ribbon on the model with labour search.' : ''}</p>`);
   }
 
   /* Literature view (W43): every value by row, across papers. */

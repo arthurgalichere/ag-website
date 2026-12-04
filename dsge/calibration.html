@@ -225,13 +225,24 @@
       </div>
     </details>
 
+    <details class="ribbon" id="lsm-ribbon">
+      <summary>
+        <span class="ribbon-title">The RBC model with labour search frictions</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <p>The RBC model with labour search frictions (exploratory, model “Labour search”) adds Diamond–Mortensen–Pissarides search and matching to the RBC model with growth, after Blanchard and Galí (2010): at the start of each quarter a share \(s\) of matches ends, searchers and vacancies meet through a matching function \(M = m\,u^{\omega} v^{1-\omega}\), firms post vacancies at a cost \(\kappa\), and wages and hours are bargained, the worker receiving a share \(\varsigma\) of the surplus. It shares \(\beta\), \(g_X\), \(\alpha\), \(\delta\), \(\sigma\) and the technology process with the RBC models.</p>
+        <p><strong>From targets to parameters.</strong> Unemployment gives employment, \(n = 1 - U\); the job-finding probability over a quarter, \(p^H\), measured from the Current Population Survey as in Shimer (2012), gives the separation rate through the flow identity \(U = s(1-p^H)/(s(1-p^H)+p^H)\); the vacancy-filling probability \(p^J\) gives tightness \(x = p^H/p^J\) and the matching scale \(m = p^H x^{\omega - 1}\); hours per worker give the leisure weight \(\theta\); the effective replacement ratio gives the benefit \(b\); free entry of vacancies gives \(\kappa\); and the bargaining share is set at the Hosios (1990) value, \(\varsigma = \omega = 0.72\) (Shimer, 2005). The parameters of the model shown in the first table are this steady state, recomputed at each update from the data of <a class="text-link" href="/economics/labour-market.html">Labour Market Indicators</a>, where the choices still open (the measure of \(p^J\), the matching elasticity) are compared; the implied rows report the checks: hiring costs, the model’s labour share, and the outside option of workers, \(z = b + \) the value of leisure, which must stay below the wage. With log utility and bargained hours, leisure alone is worth more than half of the marginal product of a worker, so the benefit must be small; the fundamental surplus \((MPL - z)/MPL\) governs the volatility of unemployment (Ljungqvist and Sargent, 2017).</p>
+      </div>
+    </details>
+
     <details class="ribbon">
       <summary>
         <span class="ribbon-title">Data and samples</span>
         <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
       </summary>
       <div class="ribbon-content">
-        <p>The targets are computed from the data of the site: great ratios and growth rates from <a class="text-link" href="/economics/main-indicators.html">Main Economic Indicators</a> (Bureau of Economic Analysis, via FRED), interest rates and inflation from the same page, and stock-market moments from <a class="text-link" href="/economics/stock-market.html">Main Stock Market Indicators</a> (Robert J. Shiller’s data; corporate dividends from the national accounts). Each target is the average over all the quarters (or years) available, shown in its row. Growth rates are annualised quarterly log changes; the per-capita measure divides output, consumption and dividends by the population. Annual returns are four times the average quarterly return, and their volatility twice the standard deviation of quarterly returns.</p>
+        <p>The targets are computed from the data of the site: great ratios and growth rates from <a class="text-link" href="/economics/main-indicators.html">Main Economic Indicators</a> (Bureau of Economic Analysis, via FRED), interest rates and inflation from the same page, and stock-market moments from <a class="text-link" href="/economics/stock-market.html">Main Stock Market Indicators</a> (Robert J. Shiller’s data; corporate dividends from the national accounts); the labour-market targets from <a class="text-link" href="/economics/labour-market.html">Labour Market Indicators</a> (Bureau of Labor Statistics and Bureau of Economic Analysis via FRED; vacancies before 2001 from Barnichon, 2010), from 1951 except hours per worker (from 1964) and the filling probability (JOLTS, from 2001). Each target is the average over all the quarters (or years) available, shown in its row. Growth rates are annualised quarterly log changes; the per-capita measure divides output, consumption and dividends by the population. Annual returns are four times the average quarterly return, and their volatility twice the standard deviation of quarterly returns.</p>
       </div>
     </details>
 
@@ -242,18 +253,25 @@
       </summary>
       <div class="ribbon-content">
         <ul class="reference-list">
+          <li>Barnichon, R. (2010). “Building a Composite Help-Wanted Index.” <em>Economics Letters</em> 109(3): 175–178.</li>
+          <li>Blanchard, O. and J. Galí (2010). “Labor Markets and Monetary Policy: A New Keynesian Model with Unemployment.” <em>American Economic Journal: Macroeconomics</em> 2(2): 1–30.</li>
           <li>Bansal, R. and A. Yaron (2004). “Risks for the Long Run: A Potential Resolution of Asset Pricing Puzzles.” <em>Journal of Finance</em> 59(4): 1481–1509.</li>
           <li>Campbell, J. Y. and J. H. Cochrane (1999). “By Force of Habit: A Consumption-Based Explanation of Aggregate Stock Market Behavior.” <em>Journal of Political Economy</em> 107(2): 205–251.</li>
           <li>Cochrane, J. H. (2008). “The Dog That Did Not Bark: A Defense of Return Predictability.” <em>Review of Financial Studies</em> 21(4): 1533–1575.</li>
           <li>Cooley, T. F. and E. C. Prescott (1995). “Economic Growth and Business Cycles.” In T. F. Cooley (ed.), <em>Frontiers of Business Cycle Research</em>, Chapter 1: 1–38. Princeton University Press.</li>
+          <li>Davis, S. J., R. J. Faberman and J. C. Haltiwanger (2013). “The Establishment-Level Behavior of Vacancies and Hiring.” <em>Quarterly Journal of Economics</em> 128(2): 581–622.</li>
           <li>Fernald, J. G. (2014). “A Quarterly, Utilization-Adjusted Series on Total Factor Productivity.” Federal Reserve Bank of San Francisco Working Paper 2012-19.</li>
+          <li>Hosios, A. J. (1990). “On the Efficiency of Matching and Related Models of Search and Unemployment.” <em>Review of Economic Studies</em> 57(2): 279–298.</li>
           <li>King, R. G., C. I. Plosser and S. T. Rebelo (1988). “Production, Growth and Business Cycles: I. The Basic Neoclassical Model.” <em>Journal of Monetary Economics</em> 21(2–3): 195–232.</li>
           <li>King, R. G. and S. T. Rebelo (1999). “Resuscitating Real Business Cycles.” In J. B. Taylor and M. Woodford (eds.), <em>Handbook of Macroeconomics</em>, Vol. 1B, Chapter 14: 927–1007. Elsevier.</li>
           <li>Kydland, F. E. and E. C. Prescott (1982). “Time to Build and Aggregate Fluctuations.” <em>Econometrica</em> 50(6): 1345–1370.</li>
+          <li>Ljungqvist, L. and T. J. Sargent (2017). “The Fundamental Surplus.” <em>American Economic Review</em> 107(9): 2630–2665.</li>
           <li>Mehra, R. and E. C. Prescott (1985). “The Equity Premium: A Puzzle.” <em>Journal of Monetary Economics</em> 15(2): 145–161.</li>
           <li>Nakamura, E. and J. Steinsson (2008). “Five Facts about Prices: A Reevaluation of Menu Cost Models.” <em>Quarterly Journal of Economics</em> 123(4): 1415–1464.</li>
           <li>Prescott, E. C. (1986). “Theory Ahead of Business-Cycle Measurement.” Federal Reserve Bank of Minneapolis <em>Quarterly Review</em> 10(4): 9–22.</li>
           <li>Shiller, R. J. (1981). “Do Stock Prices Move Too Much to Be Justified by Subsequent Changes in Dividends?” <em>American Economic Review</em> 71(3): 421–436.</li>
+          <li>Shimer, R. (2005). “The Cyclical Behavior of Equilibrium Unemployment and Vacancies.” <em>American Economic Review</em> 95(1): 25–49.</li>
+          <li>Shimer, R. (2012). “Reassessing the Ins and Outs of Unemployment.” <em>Review of Economic Dynamics</em> 15(2): 127–148.</li>
           <li>Taylor, J. B. (1993). “Discretion versus Policy Rules in Practice.” <em>Carnegie-Rochester Conference Series on Public Policy</em> 39: 195–214.</li>
           <li>Weil, P. (1989). “The Equity Premium Puzzle and the Risk-Free Rate Puzzle.” <em>Journal of Monetary Economics</em> 24(3): 401–421.</li>
         </ul>
