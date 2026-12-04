@@ -1,6 +1,6 @@
 # Calibration file: lsm — RBC model with labour search frictions (exploratory)
 
-Generated 2026-12-04T01:09:20+00:00 (UTC). Quarterly model. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-lsm.json. Data page: https://arthurgalichere.com/economics/labour-market.html. Calibration page: https://arthurgalichere.com/dsge/calibration.html.
+Generated 2026-12-04T01:28:20+00:00 (UTC). Quarterly model. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-lsm.json. Data page: https://arthurgalichere.com/economics/labour-market.html. Calibration page: https://arthurgalichere.com/dsge/calibration.html.
 
 Per-model calibration file (feedback W56). Shared parameters from the RBC models (decided 3 Dec 2026). Targets: the site's values on four samples, with the roles decided on 3 Dec 2026 22:55 (D1: CPS worker flows; D2: hours per worker; D3: UI benefit only; D4: Hosios; D5: p^J from data, value open, L5; D6: ω from the literature and the regression). The steady state is the proposal computed from these data; the calibration chat chooses the final numbers from them (D7, L15).
 
@@ -8,7 +8,7 @@ Per-model calibration file (feedback W56). Shared parameters from the RBC models
 
 | beta | g_X | alpha | delta | rho_A | sigma_A | rbc-model.json generated |
 |---|---|---|---|---|---|---|
-| 0.9836378 | 0.005014978 | 0.3333 | 0.0250 | 0.976122 | 0.886379 | 2026-12-04T01:09:07+00:00 |
+| 0.9836378 | 0.005014978 | 0.3333 | 0.0250 | 0.976122 | 0.886379 | 2026-12-04T01:26:10+00:00 |
 
 ## Targets and data (sample means of quarterly values)
 
