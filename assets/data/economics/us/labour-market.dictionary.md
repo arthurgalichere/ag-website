@@ -1,19 +1,19 @@
 # Data dictionary: labour-market.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (generated 2026-12-04T01:28:20+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (generated 2026-12-10T22:38:43+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
 | path | meaning | units | transformation | first | last | n |
 |---|---|---|---|---|---|---|
-| quarterly.values.unrate | Unemployment rate | Percent | level as published | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.values.U_dec | Unemployment rate | Share | level as published | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.values.nrou | Noncyclical rate of unemployment (CBO) | Percent | level as published | 1949-01-01 | 2026-07-01 | 311 |
-| quarterly.values.u_gap | Unemployment gap (unemployment rate minus CBO noncyclical rate) | Percentage points | level as published | 1949-01-01 | 2026-07-01 | 311 |
-| quarterly.values.lfpr | Labour force participation rate | Percent | level as published | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.values.lfpr_men | Participation rate, men | Percent | level as published | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.values.lfpr_women | Participation rate, women | Percent | level as published | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.values.emratio | Employment–population ratio | Percent | level as published | 1948-01-01 | 2026-07-01 | 315 |
+| quarterly.values.unrate | Unemployment rate | Percent | level as published | 1948-01-01 | 2026-10-01 | 316 |
+| quarterly.values.U_dec | Unemployment rate | Share | level as published | 1948-01-01 | 2026-10-01 | 316 |
+| quarterly.values.nrou | Noncyclical rate of unemployment (CBO) | Percent | level as published | 1949-01-01 | 2026-10-01 | 312 |
+| quarterly.values.u_gap | Unemployment gap (unemployment rate minus CBO noncyclical rate) | Percentage points | level as published | 1949-01-01 | 2026-10-01 | 312 |
+| quarterly.values.lfpr | Labour force participation rate | Percent | level as published | 1948-01-01 | 2026-10-01 | 316 |
+| quarterly.values.lfpr_men | Participation rate, men | Percent | level as published | 1948-01-01 | 2026-10-01 | 316 |
+| quarterly.values.lfpr_women | Participation rate, women | Percent | level as published | 1948-01-01 | 2026-10-01 | 316 |
+| quarterly.values.emratio | Employment–population ratio | Percent | level as published | 1948-01-01 | 2026-10-01 | 316 |
 | quarterly.values.un_us | United States | Percent | level as published | 1955-01-01 | 2025-07-01 | 283 |
 | quarterly.values.un_gb | United Kingdom | Percent | level as published | 1983-01-01 | 2026-04-01 | 174 |
 | quarterly.values.un_jp | Japan | Percent | level as published | 1955-01-01 | 2026-07-01 | 287 |
@@ -26,12 +26,12 @@ File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (g
 | quarterly.values.s_q | Separation probability, model concept s | Probability | level as published | 1948-01-01 | 2026-07-01 | 315 |
 | quarterly.values.U_star | Flow steady-state unemployment | Share | level as published | 1948-01-01 | 2026-07-01 | 315 |
 | quarterly.values.u_search | Searchers at the start of the quarter, U + s(1 − U) | Share | level as published | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.values.flow_ue | Unemployed to employed (BLS flows) | Percent a month | level as published | 1990-01-01 | 2026-07-01 | 146 |
-| quarterly.values.flow_un | Unemployed to out of the labour force | Percent a month | level as published | 1990-01-01 | 2026-07-01 | 146 |
-| quarterly.values.flow_eu | Employed to unemployed (BLS flows) | Percent a month | level as published | 1990-01-01 | 2026-07-01 | 146 |
-| quarterly.values.flow_en | Employed to out of the labour force | Percent a month | level as published | 1990-01-01 | 2026-07-01 | 146 |
-| quarterly.values.flow_ne | Out of the labour force to employed | Percent a month | level as published | 1990-01-01 | 2026-07-01 | 146 |
-| quarterly.values.flow_nu | Out of the labour force to unemployed | Percent a month | level as published | 1990-01-01 | 2026-07-01 | 146 |
+| quarterly.values.flow_ue | Unemployed to employed (BLS flows) | Percent a month | level as published | 1990-01-01 | 2026-10-01 | 147 |
+| quarterly.values.flow_un | Unemployed to out of the labour force | Percent a month | level as published | 1990-01-01 | 2026-10-01 | 147 |
+| quarterly.values.flow_eu | Employed to unemployed (BLS flows) | Percent a month | level as published | 1990-01-01 | 2026-10-01 | 147 |
+| quarterly.values.flow_en | Employed to out of the labour force | Percent a month | level as published | 1990-01-01 | 2026-10-01 | 147 |
+| quarterly.values.flow_ne | Out of the labour force to employed | Percent a month | level as published | 1990-01-01 | 2026-10-01 | 147 |
+| quarterly.values.flow_nu | Out of the labour force to unemployed | Percent a month | level as published | 1990-01-01 | 2026-10-01 | 147 |
 | quarterly.values.v_rate | Vacancy rate (Barnichon to 2000, JOLTS from 2001) | Percent of the labour force | level as published | 1951-01-01 | 2026-07-01 | 303 |
 | quarterly.values.v_rate_jolts | Job openings per member of the labour force (JOLTS) | Percent of the labour force | level as published | 2001-01-01 | 2026-07-01 | 103 |
 | quarterly.values.v_rate_hwi | Composite help-wanted index, scaled to JOLTS | Percent of the labour force | level as published | 1951-01-01 | 2014-10-01 | 256 |
@@ -69,14 +69,14 @@ File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (g
 | quarterly.values.earn_men | Men | 1982–84 dollars a week | level as published | 1979-01-01 | 2026-07-01 | 190 |
 | quarterly.values.earn_ratio | Women's median weekly earnings relative to men's | Percent | level as published | 1979-01-01 | 2026-07-01 | 190 |
 | quarterly.values.gdp | Real GDP | Billions of chained 2017 dollars | level as published | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.values.unemp | Unemployed persons | Thousands | level as published | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.values.clf | Civilian labour force | Thousands | level as published | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.values.emp_cps | Employed persons (household survey) | Thousands | level as published | 1948-01-01 | 2026-07-01 | 315 |
+| quarterly.values.unemp | Unemployed persons | Thousands | level as published | 1948-01-01 | 2026-10-01 | 316 |
+| quarterly.values.clf | Civilian labour force | Thousands | level as published | 1948-01-01 | 2026-10-01 | 316 |
+| quarterly.values.emp_cps | Employed persons (household survey) | Thousands | level as published | 1948-01-01 | 2026-10-01 | 316 |
 | quarterly.values.payems | Payroll employment, total nonfarm | Thousands | level as published | 1948-01-01 | 2026-07-01 | 315 |
 | quarterly.values.z_m | Matching efficiency (residual of the matching-function regression) | Log points | level as published | 1951-01-01 | 2026-07-01 | 303 |
-| quarterly.values.u_mean_full | Mean since 1951 | Percent | mean of the quarterly unemployment rate since 1951 Q1 | 1951-01-01 | 2026-07-01 | 303 |
-| quarterly.cycles.unrate | Unemployment rate | Percent | cycle of the level (deviation from trend, in the units shown); HP filter, λ 1600 | 1948-01-01 | 2026-07-01 | 315 |
-| quarterly.cycles.lfpr | Labour force participation rate | Percent | cycle of the level (deviation from trend, in the units shown); HP filter, λ 1600 | 1948-01-01 | 2026-07-01 | 315 |
+| quarterly.values.u_mean_full | Mean since 1951 | Percent | mean of the quarterly unemployment rate since 1951 Q1 | 1951-01-01 | 2026-10-01 | 304 |
+| quarterly.cycles.unrate | Unemployment rate | Percent | cycle of the level (deviation from trend, in the units shown); HP filter, λ 1600 | 1948-01-01 | 2026-10-01 | 316 |
+| quarterly.cycles.lfpr | Labour force participation rate | Percent | cycle of the level (deviation from trend, in the units shown); HP filter, λ 1600 | 1948-01-01 | 2026-10-01 | 316 |
 | quarterly.cycles.real_comp_hour | Real hourly compensation, all workers | Index 2017=100 | cycle of the level (deviation from trend, in the units shown); HP filter, λ 1600 | 1948-01-01 | 2026-07-01 | 315 |
 | quarterly.cycles.v_rate | Vacancy rate (Barnichon to 2000, JOLTS from 2001) | Percent of the labour force | cycle of the level (deviation from trend, in the units shown); HP filter, λ 1600 | 1951-01-01 | 2026-07-01 | 303 |
 | quarterly.cycles.tight_vU | Tightness v/U | Ratio | cycle of the level (deviation from trend, in the units shown); HP filter, λ 1600 | 1951-01-01 | 2026-07-01 | 303 |
@@ -96,7 +96,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | path | content |
 |---|---|
 | dashboard | str: labour-market |
-| generated_at_utc | str: 2026-12-04T01:28:20+00:00 |
+| generated_at_utc | str: 2026-12-10T22:38:43+00:00 |
 | country | values: code = US, name = United States |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | variables.unrate | values: label = Unemployment rate, units = Percent, digits = 2, source = U.S. Bureau of Labor Statistics, Current Population Survey (UNRATE) via FRED (Federal Reserve Bank of St. Louis), fred_id = UNRATE |
@@ -200,7 +200,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | matching_function | table of 5 rows; fields: id, estimator, x, note, sample, n, slope, slope_se, omega, omega_se, mu, mu_se |
 | shock_processes.s | values: label = Separation probability s, transform = 100 × ln, linear trend, rho = 0.9025160734, rho_se = 0.02510523223, rho_low = 0.8533098182, rho_high = 0.9517223286, rho_kendall = 0.9147522061, sigma = 9.011223292, n = 303, sample = 1951 Q1–2026 Q3 |
 | shock_processes.z_m | values: label = Matching efficiency z^m (regression residual), transform = linear trend, rho = 0.7963064291, rho_se = 0.03456262812, rho_low = 0.728563678, rho_high = 0.8640491802, rho_kendall = 0.8074909812, sigma = 0.04037010147, n = 303, sample = 1951 Q1–2026 Q3 |
-| shock_processes.b | values: label = Effective replacement ratio b/(wh), transform = 100 × ln, linear trend, rho = 0.8754877662, rho_se = 0.02803331522, rho_low = 0.8205424684, rho_high = 0.9304330641, rho_kendall = 0.887456292, sigma = 17.58245229, n = 303, sample = 1951 Q1–2026 Q3 |
+| shock_processes.b | values: label = Effective replacement ratio b/(wh), transform = 100 × ln, linear trend, rho = 0.8754892114, rho_se = 0.02803333312, rho_low = 0.8205438785, rho_high = 0.9304345443, rho_kendall = 0.8874577514, sigma = 17.58246385, n = 303, sample = 1951 Q1–2026 Q3 |
 | shock_processes.b_pre2020 | values: label = Effective replacement ratio, 1951–2019, transform = 100 × ln, linear trend, rho = 0.9433125029, rho_se = 0.01964409005, rho_low = 0.9048100864, rho_high = 0.9818149194, rho_kendall = 0.9571890881, sigma = 7.605762783, n = 276, sample = 1951 Q1–2019 Q4 |
 | moments.lambdas | values: hp1600 = 1600.0, hp1e5 = 100000.0 |
 | moments.samples | table of 3 rows; fields: id, from, to |
@@ -211,14 +211,14 @@ Values shown for the first version when a block repeats (placeholders as above).
 | moments.tables.hp1e5|full | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
 | moments.tables.hp1e5|1951–2019 | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
 | moments.tables.hp1e5|1985–2019 | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
-| lsm.shared | values: beta = 0.9836378036, alpha = 0.3333333333, delta = 0.025, g_x = 0.005014977763, rho_a = 0.976122, sigma_a = 0.886379, generated_at_utc = 2026-12-04T01:26:10+00:00 |
+| lsm.shared | values: beta = 0.9836378036, alpha = 0.3333333333, delta = 0.025, g_x = 0.005014977763, rho_a = 0.976122, sigma_a = 0.886379, generated_at_utc = 2026-12-10T22:36:42+00:00 |
 | lsm.original.tex | values: I_Y = 0.2, h = 0.2, U = 0.06, b_over_wh = 0.47, kappa_over_wh = 0.2, labour_share = 0.6, beta = 0.984, theta = 3.48, alpha = 0.3333333333333333, delta = 0.025, s = 0.12, m = 0.66, omega = 0.72, varsig = 0.72, g_x = 0.005, mu = 0.0 |
 | lsm.original.code | values: h = 0.25, U = 0.06, beta = 0.984, theta = 2.3, b = 0.1, kappa = 0.06, s = 0.12, m = 0.66, omega = 0.72, varsig = 0.45, g_x = 0.005, mu = 0.0, rho_a = 0.986 |
 | lsm.open_for_debate | table of 10 rows; fields: item, status |
-| lsm.steady_state.inputs | values: U = 0.05677392739, pH = 0.75937477, pJ = 0.9422119526, omega = 0.72, h = 0.3110877917, b_over_wh = 0.1108238236, varsig = 0.72, beta = 0.9836378036, g_x = 0.005014977763, alpha = 0.3333333333, delta = 0.025 |
-| lsm.steady_state.parameters | values: theta = 1.3606311, b = 0.05951181261, kappa = 0.07831898965, s = 0.1899538686, m = 0.8066591204, omega = 0.72, varsig = 0.72 |
-| lsm.steady_state.values | values: n = 0.9432260726, u = 0.2359433688, x = 0.8059489883, v = 0.1901583194, K_Y_q = 7.132753594, K_Y_annual = 1.783188399, I_Y = 0.2140894405, C_Y = 0.7669061215, Y_n = 0.8308288689, MPL = 0.5538859126, wh = 0.5369947605, z = 0.3642319232, leisure_value = 0.3047201106 |
-| lsm.steady_state.checks | values: hire_cost_over_qwage = 0.1547919669, hiring_cost_share_Y = 0.019004438, labour_share = 0.6463361838, wh_over_MPL = 0.9695042756, z_over_MPL = 0.6575937659, leisure_over_MPL = 0.5501495951, z_over_wh = 0.6782783557, fundamental_surplus = 0.3424062341, feasible = True |
+| lsm.steady_state.inputs | values: U = 0.05672039474, pH = 0.75937477, pJ = 0.9422119526, omega = 0.72, h = 0.311086606, b_over_wh = 0.1108238054, varsig = 0.72, beta = 0.9836378036, g_x = 0.005014977763, alpha = 0.3333333333, delta = 0.025 |
+| lsm.steady_state.parameters | values: theta = 1.36053186, b = 0.05951306603, kappa = 0.07832834416, s = 0.1897639893, m = 0.8066591204, omega = 0.72, varsig = 0.72 |
+| lsm.steady_state.values | values: n = 0.9432796053, u = 0.2357208957, x = 0.8059489883, v = 0.1899790174, K_Y_q = 7.132753594, K_Y_annual = 1.783188399, I_Y = 0.2140894405, C_Y = 0.7669227784, Y_n = 0.8308257023, MPL = 0.5538838015, wh = 0.5370061587, z = 0.3642322937, leisure_value = 0.3047192276 |
+| lsm.steady_state.checks | values: hire_cost_over_qwage = 0.1548071695, hiring_cost_share_Y = 0.01898778104, labour_share = 0.6463523664, wh_over_MPL = 0.9695285496, z_over_MPL = 0.6575969412, leisure_over_MPL = 0.5501500979, z_over_wh = 0.6782646488, fundamental_surplus = 0.3424030588, feasible = True |
 | lsm.steady_state.choices | values: pJ = DFH daily filling rate, 78 working days (default until L5), omega = Shimer (2005): 0.72 (literature reference, D6; the regression is shown beside it), varsig = Hosios: ς = ω (D4), h = hours per worker / 112 hours (D2), b = effective UI replacement ratio (D3), samples = full samples (def … |
 | lsm.alternatives | table of 6 rows; fields: id, label, inputs, parameters, values, checks |
 | method.short_term_factor | float: 1.1 |

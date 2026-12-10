@@ -1,6 +1,6 @@
 # Calibration file: lsm — RBC model with labour search frictions (exploratory)
 
-Generated 2026-12-04T01:28:20+00:00 (UTC). Quarterly model. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-lsm.json. Data page: https://arthurgalichere.com/economics/labour-market.html. Calibration page: https://arthurgalichere.com/dsge/calibration.html.
+Generated 2026-12-10T22:38:43+00:00 (UTC). Quarterly model. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-lsm.json. Data page: https://arthurgalichere.com/economics/labour-market.html. Calibration page: https://arthurgalichere.com/dsge/calibration.html.
 
 Per-model calibration file (feedback W56). Shared parameters from the RBC models (decided 3 Dec 2026). Targets: the site's values on four samples, with the roles decided on 3 Dec 2026 22:55 (D1: CPS worker flows; D2: hours per worker; D3: UI benefit only; D4: Hosios; D5: p^J from data, value open, L5; D6: ω from the literature and the regression). The steady state is the proposal computed from these data; the calibration chat chooses the final numbers from them (D7, L15).
 
@@ -8,7 +8,7 @@ Per-model calibration file (feedback W56). Shared parameters from the RBC models
 
 | beta | g_X | alpha | delta | rho_A | sigma_A | rbc-model.json generated |
 |---|---|---|---|---|---|---|
-| 0.9836378 | 0.005014978 | 0.3333 | 0.0250 | 0.976122 | 0.886379 | 2026-12-04T01:26:10+00:00 |
+| 0.9836378 | 0.005014978 | 0.3333 | 0.0250 | 0.976122 | 0.886379 | 2026-12-10T22:36:42+00:00 |
 
 ## Targets and data (sample means of quarterly values)
 
@@ -16,7 +16,7 @@ Samples: full = 1951 Q1 to the latest quarter (default), 1951–2019, 1985–201
 
 | id | role | full | 1951–2019 | 1985–2019 | 2001–latest | unit | literature |
 |---|---|---|---|---|---|---|---|
-| U_mean | targeted | 5.67739 (1951 Q1–2026 Q3) | 5.76594 (1951 Q1–2019 Q4) | 5.89619 (1985 Q1–2019 Q4) | 5.66489 (2001 Q1–2026 Q3) | percent | Shimer (2005), as tabulated by Hornstein, Krusell and Violante (2005): u ≈ 0.07 |
+| U_mean | targeted | 5.67204 (1951 Q1–2026 Q4) | 5.76594 (1951 Q1–2019 Q4) | 5.89619 (1985 Q1–2019 Q4) | 5.64936 (2001 Q1–2026 Q4) | percent | Shimer (2005), as tabulated by Hornstein, Krusell and Violante (2005): u ≈ 0.07 |
 | f_month | reported | 0.546272 (1951 Q1–2026 Q3) | 0.557524 (1951 Q1–2019 Q4) | 0.479686 (1985 Q1–2019 Q4) | 0.415211 (2001 Q1–2026 Q3) | per month | Shimer (2005): about 0.45 a month |
 | x_month | reported | 0.0312323 (1951 Q1–2026 Q3) | 0.0322658 (1951 Q1–2019 Q4) | 0.0286742 (1985 Q1–2019 Q4) | 0.0233408 (2001 Q1–2026 Q3) | per month |  |
 | pH_q | targeted | 0.759375 (1951 Q1–2026 Q3) | 0.76485 (1951 Q1–2019 Q4) | 0.722235 (1985 Q1–2019 Q4) | 0.680711 (2001 Q1–2026 Q3) | probability | Kirsanova, Masst and Nolan (2024 draft, UK): 0.28 |
@@ -32,10 +32,10 @@ Samples: full = 1951 Q1 to the latest quarter (default), 1951–2019, 1985–201
 | pJ_dfh | open (L5) | 0.942212 (2001 Q1–2026 Q3) | 0.965198 (2001 Q1–2019 Q4) | 0.965198 (2001 Q1–2019 Q4) | 0.942212 (2001 Q1–2026 Q3) | probability | Kirsanova, Masst and Nolan (2024 draft): 0.9906 (daily 0.05, 91 days) |
 | pJ_dhi_78 | open (L5) | 0.972491 (2001 Q1–2018 Q1) | 0.972491 (2001 Q1–2018 Q1) | 0.972491 (2001 Q1–2018 Q1) | 0.972491 (2001 Q1–2018 Q1) | probability |  |
 | pJ_dhi_65 | open (L5) | 0.951141 (2001 Q1–2018 Q1) | 0.951141 (2001 Q1–2018 Q1) | 0.951141 (2001 Q1–2018 Q1) | 0.951141 (2001 Q1–2018 Q1) | probability |  |
-| awh_prod | input | 34.8418 (1964 Q1–2026 Q3) | 34.9561 (1964 Q1–2019 Q4) | 34.0157 (1985 Q1–2019 Q4) | 33.723 (2001 Q1–2026 Q3) | hours |  |
-| h_share_112 | targeted | 0.311088 (1964 Q1–2026 Q3) | 0.312108 (1964 Q1–2019 Q4) | 0.303712 (1985 Q1–2019 Q4) | 0.301098 (2001 Q1–2026 Q3) | share | Kirsanova, Masst and Nolan: 0.3418 (16 h × 6 days) |
-| h_share_96 | alternative | 0.362936 (1964 Q1–2026 Q3) | 0.364126 (1964 Q1–2019 Q4) | 0.35433 (1985 Q1–2019 Q4) | 0.351281 (2001 Q1–2026 Q3) | share |  |
-| nh_112 | reported | 0.29295 (1964 Q1–2026 Q3) | 0.293526 (1964 Q1–2019 Q4) | 0.285817 (1985 Q1–2019 Q4) | 0.284057 (2001 Q1–2026 Q3) | share | King and Rebelo (1999): 0.2 |
+| awh_prod | input | 34.8417 (1964 Q1–2026 Q3) | 34.9561 (1964 Q1–2019 Q4) | 34.0157 (1985 Q1–2019 Q4) | 33.7227 (2001 Q1–2026 Q3) | hours |  |
+| h_share_112 | targeted | 0.311087 (1964 Q1–2026 Q3) | 0.312108 (1964 Q1–2019 Q4) | 0.303712 (1985 Q1–2019 Q4) | 0.301095 (2001 Q1–2026 Q3) | share | Kirsanova, Masst and Nolan: 0.3418 (16 h × 6 days) |
+| h_share_96 | alternative | 0.362934 (1964 Q1–2026 Q3) | 0.364126 (1964 Q1–2019 Q4) | 0.35433 (1985 Q1–2019 Q4) | 0.351278 (2001 Q1–2026 Q3) | share |  |
+| nh_112 | reported | 0.292949 (1964 Q1–2026 Q3) | 0.293526 (1964 Q1–2019 Q4) | 0.285817 (1985 Q1–2019 Q4) | 0.284054 (2001 Q1–2026 Q3) | share | King and Rebelo (1999): 0.2 |
 | repl_ratio_eff | targeted | 0.110824 (1951 Q1–2026 Q3) | 0.106305 (1951 Q1–2019 Q4) | 0.0893922 (1985 Q1–2019 Q4) | 0.109517 (2001 Q1–2026 Q3) | ratio | Kirsanova, Masst and Nolan (UK, OECD): 0.19; Shimer (2005): b = 0.4 (includes leisure) |
 | labour_share_nfc | check | 0.61877 (1951 Q1–2026 Q3) | 0.623547 (1951 Q1–2019 Q4) | 0.612768 (1985 Q1–2019 Q4) | 0.586865 (2001 Q1–2026 Q3) | share |  |
 
@@ -66,24 +66,24 @@ Choices: pJ: DFH daily filling rate, 78 working days (default until L5); omega: 
 
 | inputs | U | pH | pJ | omega | h | b_over_wh | varsig | beta | g_x | alpha | delta |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| value | 0.056774 | 0.759375 | 0.942212 | 0.720000 | 0.311088 | 0.110824 | 0.720000 | 0.983638 | 0.005015 | 0.333333 | 0.025000 |
+| value | 0.056720 | 0.759375 | 0.942212 | 0.720000 | 0.311087 | 0.110824 | 0.720000 | 0.983638 | 0.005015 | 0.333333 | 0.025000 |
 
 | parameters | theta | b | kappa | s | m | omega | varsig |
 |---|---|---|---|---|---|---|---|
-| value | 1.360631 | 0.059512 | 0.078319 | 0.189954 | 0.806659 | 0.720000 | 0.720000 |
+| value | 1.360532 | 0.059513 | 0.078328 | 0.189764 | 0.806659 | 0.720000 | 0.720000 |
 
 | checks | hire_cost_over_qwage | hiring_cost_share_Y | labour_share | wh_over_MPL | z_over_MPL | leisure_over_MPL | z_over_wh | fundamental_surplus | feasible |
 |---|---|---|---|---|---|---|---|---|---|
-| value | 0.1548 | 0.0190 | 0.6463 | 0.9695 | 0.6576 | 0.5501 | 0.6783 | 0.3424 | True |
+| value | 0.1548 | 0.0190 | 0.6464 | 0.9695 | 0.6576 | 0.5502 | 0.6783 | 0.3424 | True |
 
 Alternatives:
 
-- p^J = 0.9725: DHI-DFH duration, 78 working days: theta 1.3606; b 0.0595; kappa 0.0808; s 0.1900; m 0.8138; omega 0.7200; varsig 0.7200; checks: hire_cost_over_qwage 0.155; hiring_cost_share_Y 0.019; labour_share 0.646; wh_over_MPL 0.970; z_over_MPL 0.658; leisure_over_MPL 0.550; z_over_wh 0.678; fundamental_surplus 0.342; feasible True
-- p^J = 0.9906: Kirsanova, Masst and Nolan (daily 0.05, 91 days): theta 1.3606; b 0.0595; kappa 0.0823; s 0.1900; m 0.8181; omega 0.7200; varsig 0.7200; checks: hire_cost_over_qwage 0.155; hiring_cost_share_Y 0.019; labour_share 0.646; wh_over_MPL 0.970; z_over_MPL 0.658; leisure_over_MPL 0.550; z_over_wh 0.678; fundamental_surplus 0.342; feasible True
-- p^J = 0.7100: 0.71 (attributed to den Haan, Ramey and Watson 2000; not verified): theta 1.3606; b 0.0595; kappa 0.0590; s 0.1900; m 0.7452; omega 0.7200; varsig 0.7200; checks: hire_cost_over_qwage 0.155; hiring_cost_share_Y 0.019; labour_share 0.646; wh_over_MPL 0.970; z_over_MPL 0.658; leisure_over_MPL 0.550; z_over_wh 0.678; fundamental_surplus 0.342; feasible True
-- ω = ς = 0.6745: site regression (1951 Q1–2026 Q3): theta 1.3680; b 0.0591; kappa 0.0953; s 0.1900; m 0.8146; omega 0.6745; varsig 0.6745; checks: hire_cost_over_qwage 0.190; hiring_cost_share_Y 0.023; labour_share 0.642; wh_over_MPL 0.963; z_over_MPL 0.657; leisure_over_MPL 0.550; z_over_wh 0.682; fundamental_surplus 0.343; feasible True
+- p^J = 0.9725: DHI-DFH duration, 78 working days: theta 1.3605; b 0.0595; kappa 0.0808; s 0.1898; m 0.8138; omega 0.7200; varsig 0.7200; checks: hire_cost_over_qwage 0.155; hiring_cost_share_Y 0.019; labour_share 0.646; wh_over_MPL 0.970; z_over_MPL 0.658; leisure_over_MPL 0.550; z_over_wh 0.678; fundamental_surplus 0.342; feasible True
+- p^J = 0.9906: Kirsanova, Masst and Nolan (daily 0.05, 91 days): theta 1.3605; b 0.0595; kappa 0.0824; s 0.1898; m 0.8181; omega 0.7200; varsig 0.7200; checks: hire_cost_over_qwage 0.155; hiring_cost_share_Y 0.019; labour_share 0.646; wh_over_MPL 0.970; z_over_MPL 0.658; leisure_over_MPL 0.550; z_over_wh 0.678; fundamental_surplus 0.342; feasible True
+- p^J = 0.7100: 0.71 (attributed to den Haan, Ramey and Watson 2000; not verified): theta 1.3605; b 0.0595; kappa 0.0590; s 0.1898; m 0.7452; omega 0.7200; varsig 0.7200; checks: hire_cost_over_qwage 0.155; hiring_cost_share_Y 0.019; labour_share 0.646; wh_over_MPL 0.970; z_over_MPL 0.658; leisure_over_MPL 0.550; z_over_wh 0.678; fundamental_surplus 0.342; feasible True
+- ω = ς = 0.6745: site regression (1951 Q1–2026 Q3): theta 1.3679; b 0.0591; kappa 0.0954; s 0.1898; m 0.8146; omega 0.6745; varsig 0.6745; checks: hire_cost_over_qwage 0.190; hiring_cost_share_Y 0.023; labour_share 0.642; wh_over_MPL 0.963; z_over_MPL 0.657; leisure_over_MPL 0.550; z_over_wh 0.682; fundamental_surplus 0.343; feasible True
 - pre-COVID sample 1951–2019 for U, p^H and b/(wh): theta 1.3636; b 0.0570; kappa 0.0785; s 0.1990; m 0.8108; omega 0.7200; varsig 0.7200; checks: hire_cost_over_qwage 0.155; hiring_cost_share_Y 0.020; labour_share 0.645; wh_over_MPL 0.968; z_over_MPL 0.653; leisure_over_MPL 0.550; z_over_wh 0.675; fundamental_surplus 0.347; feasible True
-- h with 96 hours a week (16 h × 6 days): theta 1.0803; b 0.0693; kappa 0.0974; s 0.1900; m 0.8067; omega 0.7200; varsig 0.7200; checks: hire_cost_over_qwage 0.165; hiring_cost_share_Y 0.020; labour_share 0.645; wh_over_MPL 0.967; z_over_MPL 0.635; leisure_over_MPL 0.528; z_over_wh 0.656; fundamental_surplus 0.365; feasible True
+- h with 96 hours a week (16 h × 6 days): theta 1.0802; b 0.0693; kappa 0.0975; s 0.1898; m 0.8067; omega 0.7200; varsig 0.7200; checks: hire_cost_over_qwage 0.165; hiring_cost_share_Y 0.020; labour_share 0.645; wh_over_MPL 0.968; z_over_MPL 0.635; leisure_over_MPL 0.528; z_over_wh 0.656; fundamental_surplus 0.365; feasible True
 
 ## Original calibration in the model folder (brief §3, record)
 

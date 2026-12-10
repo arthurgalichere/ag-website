@@ -1,6 +1,6 @@
 # Data dictionary: rbc-model-it-lag.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/rbc-model-it-lag.json (generated 2026-12-04T01:26:10+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {form} = hicks or harrod (Hicks- or Harrod-neutral technology); {tfp} = the TFP measure (e.g. measured; adjusted = utilization-adjusted, Fernald); {kind} = kr (run driven by linear-trend shocks, then HP filtered, as King and Rebelo) or hp (run driven by HP-filtered shocks). First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/rbc-model-it-lag.json (generated 2026-12-10T22:36:42+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {form} = hicks or harrod (Hicks- or Harrod-neutral technology); {tfp} = the TFP measure (e.g. measured; adjusted = utilization-adjusted, Fernald); {kind} = kr (run driven by linear-trend shocks, then HP filtered, as King and Rebelo) or hp (run driven by HP-filtered shocks). First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -91,7 +91,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | path | content |
 |---|---|
 | dashboard | str: rbc-model-it-lag |
-| generated_at_utc | str: 2026-12-04T01:26:10+00:00 |
+| generated_at_utc | str: 2026-12-10T22:36:42+00:00 |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | calibration | values: beta = 0.9836378036, alpha = 0.3333333333, delta = 0.025, xi = 3.3930917896, eta = 1.0, sigma = 1.0, phi = 0.17, rho_phi = 0.737, sigma_phi = 0.3569 |
 | calibration_targets.return_annual | values: value = 8.693108007, sample = 1950 Q1–2026 Q3, source = financial-stock-market.json (sp_return_real) |

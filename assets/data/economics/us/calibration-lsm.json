@@ -5,7 +5,7 @@
     "based_on": "Arthur Galichère, RBC and Labor Market Frictions (tex and MATLAB code, Models and Codes); DMP search and matching after Blanchard and Galí (2010) in the RBC model with growth",
     "frequency": "quarterly"
   },
-  "generated_at_utc": "2026-12-04T01:28:20+00:00",
+  "generated_at_utc": "2026-12-10T22:38:43+00:00",
   "about": "Per-model calibration file (feedback W56). Shared parameters from the RBC models (decided 3 Dec 2026). Targets: the site's values on four samples, with the roles decided on 3 Dec 2026 22:55 (D1: CPS worker flows; D2: hours per worker; D3: UI benefit only; D4: Hosios; D5: p^J from data, value open, L5; D6: ω from the literature and the regression). The steady state is the proposal computed from these data; the calibration chat chooses the final numbers from them (D7, L15).",
   "shared": {
     "beta": 0.9836378036,
@@ -14,7 +14,7 @@
     "g_x": 0.005014977763,
     "rho_a": 0.976122,
     "sigma_a": 0.886379,
-    "generated_at_utc": "2026-12-04T01:26:10+00:00"
+    "generated_at_utc": "2026-12-10T22:36:42+00:00"
   },
   "targets": [
     {
@@ -27,10 +27,10 @@
       "lit": "Shimer (2005), as tabulated by Hornstein, Krusell and Violante (2005): u ≈ 0.07",
       "samples": {
         "full": {
-          "value": 5.677392739,
+          "value": 5.672039474,
           "first": "1951 Q1",
-          "last": "2026 Q3",
-          "n": 303
+          "last": "2026 Q4",
+          "n": 304
         },
         "1951–2019": {
           "value": 5.765942029,
@@ -45,10 +45,10 @@
           "n": 140
         },
         "2001–latest": {
-          "value": 5.664886731,
+          "value": 5.649358974,
           "first": "2001 Q1",
-          "last": "2026 Q3",
-          "n": 103
+          "last": "2026 Q4",
+          "n": 104
         }
       }
     },
@@ -587,7 +587,7 @@
       "lit": "",
       "samples": {
         "full": {
-          "value": 34.84183267,
+          "value": 34.84169987,
           "first": "1964 Q1",
           "last": "2026 Q3",
           "n": 251
@@ -605,7 +605,7 @@
           "n": 140
         },
         "2001–latest": {
-          "value": 33.72297735,
+          "value": 33.72265372,
           "first": "2001 Q1",
           "last": "2026 Q3",
           "n": 103
@@ -622,7 +622,7 @@
       "lit": "Kirsanova, Masst and Nolan: 0.3418 (16 h × 6 days)",
       "samples": {
         "full": {
-          "value": 0.3110877917,
+          "value": 0.311086606,
           "first": "1964 Q1",
           "last": "2026 Q3",
           "n": 251
@@ -640,7 +640,7 @@
           "n": 140
         },
         "2001–latest": {
-          "value": 0.301098012,
+          "value": 0.3010951225,
           "first": "2001 Q1",
           "last": "2026 Q3",
           "n": 103
@@ -657,7 +657,7 @@
       "lit": "",
       "samples": {
         "full": {
-          "value": 0.362935757,
+          "value": 0.3629343736,
           "first": "1964 Q1",
           "last": "2026 Q3",
           "n": 251
@@ -675,7 +675,7 @@
           "n": 140
         },
         "2001–latest": {
-          "value": 0.351281014,
+          "value": 0.3512776429,
           "first": "2001 Q1",
           "last": "2026 Q3",
           "n": 103
@@ -692,7 +692,7 @@
       "lit": "King and Rebelo (1999): 0.2",
       "samples": {
         "full": {
-          "value": 0.2929496992,
+          "value": 0.2929485625,
           "first": "1964 Q1",
           "last": "2026 Q3",
           "n": 251
@@ -710,7 +710,7 @@
           "n": 140
         },
         "2001–latest": {
-          "value": 0.2840570552,
+          "value": 0.2840542851,
           "first": "2001 Q1",
           "last": "2026 Q3",
           "n": 103
@@ -727,7 +727,7 @@
       "lit": "Kirsanova, Masst and Nolan (UK, OECD): 0.19; Shimer (2005): b = 0.4 (includes leisure)",
       "samples": {
         "full": {
-          "value": 0.1108238236,
+          "value": 0.1108238054,
           "first": "1951 Q1",
           "last": "2026 Q3",
           "n": 303
@@ -745,7 +745,7 @@
           "n": 140
         },
         "2001–latest": {
-          "value": 0.1095173006,
+          "value": 0.1095172472,
           "first": "2001 Q1",
           "last": "2026 Q3",
           "n": 103
@@ -898,12 +898,12 @@
     "b": {
       "label": "Effective replacement ratio b/(wh)",
       "transform": "100 × ln, linear trend",
-      "rho": 0.8754877662,
-      "rho_se": 0.02803331522,
-      "rho_low": 0.8205424684,
-      "rho_high": 0.9304330641,
-      "rho_kendall": 0.887456292,
-      "sigma": 17.58245229,
+      "rho": 0.8754892114,
+      "rho_se": 0.02803333312,
+      "rho_low": 0.8205438785,
+      "rho_high": 0.9304345443,
+      "rho_kendall": 0.8874577514,
+      "sigma": 17.58246385,
       "n": 303,
       "sample": "1951 Q1–2026 Q3"
     },
@@ -922,12 +922,12 @@
   },
   "steady_state": {
     "inputs": {
-      "U": 0.05677392739,
+      "U": 0.05672039474,
       "pH": 0.75937477,
       "pJ": 0.9422119526,
       "omega": 0.72,
-      "h": 0.3110877917,
-      "b_over_wh": 0.1108238236,
+      "h": 0.311086606,
+      "b_over_wh": 0.1108238054,
       "varsig": 0.72,
       "beta": 0.9836378036,
       "g_x": 0.005014977763,
@@ -935,38 +935,38 @@
       "delta": 0.025
     },
     "parameters": {
-      "theta": 1.3606311,
-      "b": 0.05951181261,
-      "kappa": 0.07831898965,
-      "s": 0.1899538686,
+      "theta": 1.36053186,
+      "b": 0.05951306603,
+      "kappa": 0.07832834416,
+      "s": 0.1897639893,
       "m": 0.8066591204,
       "omega": 0.72,
       "varsig": 0.72
     },
     "values": {
-      "n": 0.9432260726,
-      "u": 0.2359433688,
+      "n": 0.9432796053,
+      "u": 0.2357208957,
       "x": 0.8059489883,
-      "v": 0.1901583194,
+      "v": 0.1899790174,
       "K_Y_q": 7.132753594,
       "K_Y_annual": 1.783188399,
       "I_Y": 0.2140894405,
-      "C_Y": 0.7669061215,
-      "Y_n": 0.8308288689,
-      "MPL": 0.5538859126,
-      "wh": 0.5369947605,
-      "z": 0.3642319232,
-      "leisure_value": 0.3047201106
+      "C_Y": 0.7669227784,
+      "Y_n": 0.8308257023,
+      "MPL": 0.5538838015,
+      "wh": 0.5370061587,
+      "z": 0.3642322937,
+      "leisure_value": 0.3047192276
     },
     "checks": {
-      "hire_cost_over_qwage": 0.1547919669,
-      "hiring_cost_share_Y": 0.019004438,
-      "labour_share": 0.6463361838,
-      "wh_over_MPL": 0.9695042756,
-      "z_over_MPL": 0.6575937659,
-      "leisure_over_MPL": 0.5501495951,
-      "z_over_wh": 0.6782783557,
-      "fundamental_surplus": 0.3424062341,
+      "hire_cost_over_qwage": 0.1548071695,
+      "hiring_cost_share_Y": 0.01898778104,
+      "labour_share": 0.6463523664,
+      "wh_over_MPL": 0.9695285496,
+      "z_over_MPL": 0.6575969412,
+      "leisure_over_MPL": 0.5501500979,
+      "z_over_wh": 0.6782646488,
+      "fundamental_surplus": 0.3424030588,
       "feasible": true
     },
     "choices": {
@@ -983,12 +983,12 @@
       "id": "pJ:pJ_dhi_78",
       "label": "p^J = 0.9725: DHI-DFH duration, 78 working days",
       "inputs": {
-        "U": 0.05677392739,
+        "U": 0.05672039474,
         "pH": 0.75937477,
         "pJ": 0.9724906665,
         "omega": 0.72,
-        "h": 0.3110877917,
-        "b_over_wh": 0.1108238236,
+        "h": 0.311086606,
+        "b_over_wh": 0.1108238054,
         "varsig": 0.72,
         "beta": 0.9836378036,
         "g_x": 0.005014977763,
@@ -996,38 +996,38 @@
         "delta": 0.025
       },
       "parameters": {
-        "theta": 1.3606311,
-        "b": 0.05951181261,
-        "kappa": 0.08083583129,
-        "s": 0.1899538686,
+        "theta": 1.36053186,
+        "b": 0.05951306603,
+        "kappa": 0.08084548642,
+        "s": 0.1897639893,
         "m": 0.8138349968,
         "omega": 0.72,
         "varsig": 0.72
       },
       "values": {
-        "n": 0.9432260726,
-        "u": 0.2359433688,
+        "n": 0.9432796053,
+        "u": 0.2357208957,
         "x": 0.7808555868,
-        "v": 0.1842376977,
+        "v": 0.1840639783,
         "K_Y_q": 7.132753594,
         "K_Y_annual": 1.783188399,
         "I_Y": 0.2140894405,
-        "C_Y": 0.7669061215,
-        "Y_n": 0.8308288689,
-        "MPL": 0.5538859126,
-        "wh": 0.5369947605,
-        "z": 0.3642319232,
-        "leisure_value": 0.3047201106
+        "C_Y": 0.7669227784,
+        "Y_n": 0.8308257023,
+        "MPL": 0.5538838015,
+        "wh": 0.5370061587,
+        "z": 0.3642322937,
+        "leisure_value": 0.3047192276
       },
       "checks": {
-        "hire_cost_over_qwage": 0.1547919669,
-        "hiring_cost_share_Y": 0.019004438,
-        "labour_share": 0.6463361838,
-        "wh_over_MPL": 0.9695042756,
-        "z_over_MPL": 0.6575937659,
-        "leisure_over_MPL": 0.5501495951,
-        "z_over_wh": 0.6782783557,
-        "fundamental_surplus": 0.3424062341,
+        "hire_cost_over_qwage": 0.1548071695,
+        "hiring_cost_share_Y": 0.01898778104,
+        "labour_share": 0.6463523664,
+        "wh_over_MPL": 0.9695285496,
+        "z_over_MPL": 0.6575969412,
+        "leisure_over_MPL": 0.5501500979,
+        "z_over_wh": 0.6782646488,
+        "fundamental_surplus": 0.3424030588,
         "feasible": true
       }
     },
@@ -1035,12 +1035,12 @@
       "id": "pJ:kmn",
       "label": "p^J = 0.9906: Kirsanova, Masst and Nolan (daily 0.05, 91 days)",
       "inputs": {
-        "U": 0.05677392739,
+        "U": 0.05672039474,
         "pH": 0.75937477,
         "pJ": 0.9906060535,
         "omega": 0.72,
-        "h": 0.3110877917,
-        "b_over_wh": 0.1108238236,
+        "h": 0.311086606,
+        "b_over_wh": 0.1108238054,
         "varsig": 0.72,
         "beta": 0.9836378036,
         "g_x": 0.005014977763,
@@ -1048,38 +1048,38 @@
         "delta": 0.025
       },
       "parameters": {
-        "theta": 1.3606311,
-        "b": 0.05951181261,
-        "kappa": 0.0823416271,
-        "s": 0.1899538686,
+        "theta": 1.36053186,
+        "b": 0.05951306603,
+        "kappa": 0.08235146208,
+        "s": 0.1897639893,
         "m": 0.8180516249,
         "omega": 0.72,
         "varsig": 0.72
       },
       "values": {
-        "n": 0.9432260726,
-        "u": 0.2359433688,
+        "n": 0.9432796053,
+        "u": 0.2357208957,
         "x": 0.7665759434,
-        "v": 0.1808685105,
+        "v": 0.180697968,
         "K_Y_q": 7.132753594,
         "K_Y_annual": 1.783188399,
         "I_Y": 0.2140894405,
-        "C_Y": 0.7669061215,
-        "Y_n": 0.8308288689,
-        "MPL": 0.5538859126,
-        "wh": 0.5369947605,
-        "z": 0.3642319232,
-        "leisure_value": 0.3047201106
+        "C_Y": 0.7669227784,
+        "Y_n": 0.8308257023,
+        "MPL": 0.5538838015,
+        "wh": 0.5370061587,
+        "z": 0.3642322937,
+        "leisure_value": 0.3047192276
       },
       "checks": {
-        "hire_cost_over_qwage": 0.1547919669,
-        "hiring_cost_share_Y": 0.019004438,
-        "labour_share": 0.6463361838,
-        "wh_over_MPL": 0.9695042756,
-        "z_over_MPL": 0.6575937659,
-        "leisure_over_MPL": 0.5501495951,
-        "z_over_wh": 0.6782783557,
-        "fundamental_surplus": 0.3424062341,
+        "hire_cost_over_qwage": 0.1548071695,
+        "hiring_cost_share_Y": 0.01898778104,
+        "labour_share": 0.6463523664,
+        "wh_over_MPL": 0.9695285496,
+        "z_over_MPL": 0.6575969412,
+        "leisure_over_MPL": 0.5501500979,
+        "z_over_wh": 0.6782646488,
+        "fundamental_surplus": 0.3424030588,
         "feasible": true
       }
     },
@@ -1087,12 +1087,12 @@
       "id": "pJ:pJ_071",
       "label": "p^J = 0.7100: 0.71 (attributed to den Haan, Ramey and Watson 2000; not verified)",
       "inputs": {
-        "U": 0.05677392739,
+        "U": 0.05672039474,
         "pH": 0.75937477,
         "pJ": 0.71,
         "omega": 0.72,
-        "h": 0.3110877917,
-        "b_over_wh": 0.1108238236,
+        "h": 0.311086606,
+        "b_over_wh": 0.1108238054,
         "varsig": 0.72,
         "beta": 0.9836378036,
         "g_x": 0.005014977763,
@@ -1100,38 +1100,38 @@
         "delta": 0.025
       },
       "parameters": {
-        "theta": 1.3606311,
-        "b": 0.05951181261,
-        "kappa": 0.05901695738,
-        "s": 0.1899538686,
+        "theta": 1.36053186,
+        "b": 0.05951306603,
+        "kappa": 0.05902400643,
+        "s": 0.1897639893,
         "m": 0.7452136059,
         "omega": 0.72,
         "varsig": 0.72
       },
       "values": {
-        "n": 0.9432260726,
-        "u": 0.2359433688,
+        "n": 0.9432796053,
+        "u": 0.2357208957,
         "x": 1.06954193,
-        "v": 0.252351326,
+        "v": 0.2521133816,
         "K_Y_q": 7.132753594,
         "K_Y_annual": 1.783188399,
         "I_Y": 0.2140894405,
-        "C_Y": 0.7669061215,
-        "Y_n": 0.8308288689,
-        "MPL": 0.5538859126,
-        "wh": 0.5369947605,
-        "z": 0.3642319232,
-        "leisure_value": 0.3047201106
+        "C_Y": 0.7669227784,
+        "Y_n": 0.8308257023,
+        "MPL": 0.5538838015,
+        "wh": 0.5370061587,
+        "z": 0.3642322937,
+        "leisure_value": 0.3047192276
       },
       "checks": {
-        "hire_cost_over_qwage": 0.1547919669,
-        "hiring_cost_share_Y": 0.019004438,
-        "labour_share": 0.6463361838,
-        "wh_over_MPL": 0.9695042756,
-        "z_over_MPL": 0.6575937659,
-        "leisure_over_MPL": 0.5501495951,
-        "z_over_wh": 0.6782783557,
-        "fundamental_surplus": 0.3424062341,
+        "hire_cost_over_qwage": 0.1548071695,
+        "hiring_cost_share_Y": 0.01898778104,
+        "labour_share": 0.6463523664,
+        "wh_over_MPL": 0.9695285496,
+        "z_over_MPL": 0.6575969412,
+        "leisure_over_MPL": 0.5501500979,
+        "z_over_wh": 0.6782646488,
+        "fundamental_surplus": 0.3424030588,
         "feasible": true
       }
     },
@@ -1139,12 +1139,12 @@
       "id": "omega:regression",
       "label": "ω = ς = 0.6745: site regression (1951 Q1–2026 Q3)",
       "inputs": {
-        "U": 0.05677392739,
+        "U": 0.05672039474,
         "pH": 0.75937477,
         "pJ": 0.9422119526,
         "omega": 0.6745261369,
-        "h": 0.3110877917,
-        "b_over_wh": 0.1108238236,
+        "h": 0.311086606,
+        "b_over_wh": 0.1108238054,
         "varsig": 0.6745261369,
         "beta": 0.9836378036,
         "g_x": 0.005014977763,
@@ -1152,38 +1152,38 @@
         "delta": 0.025
       },
       "parameters": {
-        "theta": 1.367998528,
-        "b": 0.05910498557,
-        "kappa": 0.09533996683,
-        "s": 0.1899538686,
+        "theta": 1.367892719,
+        "b": 0.05910653025,
+        "kappa": 0.09535278574,
+        "s": 0.1897639893,
         "m": 0.8146116297,
         "omega": 0.6745261369,
         "varsig": 0.6745261369
       },
       "values": {
-        "n": 0.9432260726,
-        "u": 0.2359433688,
+        "n": 0.9432796053,
+        "u": 0.2357208957,
         "x": 0.8059489883,
-        "v": 0.1901583194,
+        "v": 0.1899790174,
         "K_Y_q": 7.132753594,
         "K_Y_annual": 1.783188399,
         "I_Y": 0.2140894405,
-        "C_Y": 0.7627759085,
-        "Y_n": 0.8308288689,
-        "MPL": 0.5538859126,
-        "wh": 0.5333238256,
-        "z": 0.3638250961,
-        "leisure_value": 0.3047201106
+        "C_Y": 0.7627958385,
+        "Y_n": 0.8308257023,
+        "MPL": 0.5538838015,
+        "wh": 0.5333378513,
+        "z": 0.3638257579,
+        "leisure_value": 0.3047192276
       },
       "checks": {
-        "hire_cost_over_qwage": 0.1897297356,
-        "hiring_cost_share_Y": 0.02313465095,
-        "labour_share": 0.641917783,
-        "wh_over_MPL": 0.9628766744,
-        "z_over_MPL": 0.6568592698,
-        "leisure_over_MPL": 0.5501495951,
-        "z_over_wh": 0.6821842166,
-        "fundamental_surplus": 0.3431407302,
+        "hire_cost_over_qwage": 0.1897502555,
+        "hiring_cost_share_Y": 0.02311472094,
+        "labour_share": 0.6419371113,
+        "wh_over_MPL": 0.962905667,
+        "z_over_MPL": 0.6568629681,
+        "leisure_over_MPL": 0.5501500979,
+        "z_over_wh": 0.6821675172,
+        "fundamental_surplus": 0.3431370319,
         "feasible": true
       }
     },
@@ -1195,7 +1195,7 @@
         "pH": 0.7648498787,
         "pJ": 0.9422119526,
         "omega": 0.72,
-        "h": 0.3110877917,
+        "h": 0.311086606,
         "b_over_wh": 0.1063048701,
         "varsig": 0.72,
         "beta": 0.9836378036,
@@ -1204,9 +1204,9 @@
         "delta": 0.025
       },
       "parameters": {
-        "theta": 1.363593675,
-        "b": 0.05700258396,
-        "kappa": 0.07847723037,
+        "theta": 1.363601167,
+        "b": 0.05700236945,
+        "kappa": 0.07847681641,
         "s": 0.1990184655,
         "m": 0.810842448,
         "omega": 0.72,
@@ -1220,22 +1220,22 @@
         "K_Y_q": 7.132753594,
         "K_Y_annual": 1.783188399,
         "I_Y": 0.2140894405,
-        "C_Y": 0.7659589997,
-        "Y_n": 0.8308288689,
-        "MPL": 0.5538859126,
-        "wh": 0.5362179918,
-        "z": 0.3617226945,
-        "leisure_value": 0.3047201106
+        "C_Y": 0.7659590289,
+        "Y_n": 0.8308257023,
+        "MPL": 0.5538838015,
+        "wh": 0.5362159739,
+        "z": 0.3617215971,
+        "leisure_value": 0.3047192276
       },
       "checks": {
-        "hire_cost_over_qwage": 0.1553294042,
-        "hiring_cost_share_Y": 0.01995155974,
-        "labour_share": 0.6454012515,
-        "wh_over_MPL": 0.9681018772,
-        "z_over_MPL": 0.6530635394,
-        "leisure_over_MPL": 0.5501495951,
-        "z_over_wh": 0.6745814204,
-        "fundamental_surplus": 0.3469364606,
+        "hire_cost_over_qwage": 0.1553291694,
+        "hiring_cost_share_Y": 0.01995153054,
+        "labour_share": 0.6454012826,
+        "wh_over_MPL": 0.9681019239,
+        "z_over_MPL": 0.6530640471,
+        "leisure_over_MPL": 0.5501500979,
+        "z_over_wh": 0.6745819123,
+        "fundamental_surplus": 0.3469359529,
         "feasible": true
       }
     },
@@ -1243,12 +1243,12 @@
       "id": "h:96",
       "label": "h with 96 hours a week (16 h × 6 days)",
       "inputs": {
-        "U": 0.05677392739,
+        "U": 0.05672039474,
         "pH": 0.75937477,
         "pJ": 0.9422119526,
         "omega": 0.72,
-        "h": 0.362935757,
-        "b_over_wh": 0.1108238236,
+        "h": 0.3629343736,
+        "b_over_wh": 0.1108238054,
         "varsig": 0.72,
         "beta": 0.9836378036,
         "g_x": 0.005014977763,
@@ -1256,38 +1256,38 @@
         "delta": 0.025
       },
       "parameters": {
-        "theta": 1.08026044,
-        "b": 0.06928536865,
-        "kappa": 0.09744203906,
-        "s": 0.1899538686,
+        "theta": 1.080180529,
+        "b": 0.06928694754,
+        "kappa": 0.09745365585,
+        "s": 0.1897639893,
         "m": 0.8066591204,
         "omega": 0.72,
         "varsig": 0.72
       },
       "values": {
-        "n": 0.9432260726,
-        "u": 0.2359433688,
+        "n": 0.9432796053,
+        "u": 0.2357208957,
         "x": 0.8059489883,
-        "v": 0.1901583194,
+        "v": 0.1899790174,
         "K_Y_q": 7.132753594,
         "K_Y_annual": 1.783188399,
         "I_Y": 0.2140894405,
-        "C_Y": 0.76564365,
-        "Y_n": 0.9693003471,
-        "MPL": 0.6462002315,
-        "wh": 0.6251847879,
-        "z": 0.4102386654,
-        "leisure_value": 0.3409532967
+        "C_Y": 0.765661418,
+        "Y_n": 0.9692966525,
+        "MPL": 0.6461977683,
+        "wh": 0.6251991374,
+        "z": 0.4102393426,
+        "leisure_value": 0.3409523951
       },
       "checks": {
-        "hire_cost_over_qwage": 0.1654205087,
-        "hiring_cost_share_Y": 0.02026690952,
-        "labour_share": 0.6449856226,
-        "wh_over_MPL": 0.9674784339,
-        "z_over_MPL": 0.634847599,
-        "leisure_over_MPL": 0.5276279397,
-        "z_over_wh": 0.6561878557,
-        "fundamental_surplus": 0.365152401,
+        "hire_cost_over_qwage": 0.1654364325,
+        "hiring_cost_share_Y": 0.02024914151,
+        "labour_share": 0.6450028851,
+        "wh_over_MPL": 0.9675043276,
+        "z_over_MPL": 0.6348510668,
+        "leisure_over_MPL": 0.5276285555,
+        "z_over_wh": 0.6561738782,
+        "fundamental_surplus": 0.3651489332,
         "feasible": true
       }
     }
