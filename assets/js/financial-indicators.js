@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-20 12:28 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    financial-indicators.js: the four Financial and Credit
    Indicators subpages (stock market, debt and leverage, banks
@@ -224,7 +224,7 @@
     trendable.forEach(([, item]) => trendKeys.forEach(key => {
       const own = dataSeries.find(d => d.label === item.short_title);
       series.push({
-        label: single ? TRENDS[key].label : `${item.short_title}, ${TRENDS[key].label}`,
+        label: single ? TRENDS[key].label : `${item.short_title}: ${TRENDS[key].label}`,
         color: single ? token(TRENDS[key].color) : own.color,
         dash: TRENDS[key].dash,
         weight: single ? 1 : 0.85,
@@ -256,6 +256,7 @@
       period: monthly ? 1 / 12 : 0.25,
       zeroLine: card.dataset.zeroLine === 'true' ? true : 'auto',
       digits: Number(card.dataset.digits || first.digits || 2),
+      yTitle: D.unitTitle(units),
       label: `${card.querySelector('.chart-title').textContent}, United States, ${label(dates[0])} to ${label(dates[dates.length - 1])}, with recessions shaded`,
     }, series, legend, sourceText);
   }
@@ -287,7 +288,7 @@
     parts(card).subtitle.textContent = `${unitText} · quarterly · ${FILTERS[state.filter].long} · ${D.quarterLabel(dates[0])}–${D.quarterLabel(dates[dates.length - 1])}`;
     const sources = Array.from(new Set(keys.map(key => cyc.variables[key].source).filter(Boolean)));
     draw(card, {
-      dates, period: 0.25, zeroLine: true, digits: 2,
+      dates, period: 0.25, zeroLine: true, digits: 2, yTitle: 'Percentage Deviation',
       label: `${card.querySelector('.chart-title').textContent}, cyclical components, ${FILTERS[state.filter].long}, with recessions shaded`,
     }, series, series.map(swatch), `Source: ${S.escapeHTML(sources.join('; '))}. Cycles: author’s calculations.`);
   }

@@ -1,4 +1,4 @@
-/* Last edited: 2026-12-03 23:45 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:28 UTC (Claude, economics chat) */
 /* =========================================================
    business-dynamics.js: /economics/business-dynamics.html
    Renders business-dynamics.json (built by the private
@@ -55,7 +55,7 @@
     const keys = card.dataset.keys.split(',').map(k => k.trim()).filter(k => (cycles ? block.cycles : block.values)[k]);
     const source = cycles ? block.cycles : block.values;
     /* Reference lines (variables flagged reference: a constant or a sample
-       mean): dashed, in the colour of the series they refer to (ref_of) or
+       mean): dash-dot, in the colour of the series they refer to (ref_of) or
        the benchmark colour; not counted in the colours or the trimming. */
     const isRef = key => !cycles && variable(key).reference;
     const data = keys.filter(k => !isRef(k));
@@ -94,6 +94,7 @@
       recessions: state.payload.recessions ? state.payload.recessions.intervals : [],
       zeroLine: card.dataset.zeroLine === 'true',
       digits: Math.min(...keys.map(k => variable(k).digits ?? 2), 2),
+      yTitle: cycles ? 'Percentage Deviation' : D.unitTitle(keys.filter(k => !isRef(k)).map(k => variable(k).units)),
       readout: role('chart-readout'),
       label: `${card.querySelector('.chart-title').textContent}${cycles ? ', cyclical components' : ''}, with recessions shaded`,
     }));
@@ -118,18 +119,18 @@
     const groups = [['1951–1969', 1951, 1969, '--series-4'], ['1970–1984', 1970, 1984, '--series-1'], ['1985–2000', 1985, 2000, '--series-2'],
       ['2001–2019 (JOLTS)', 2001, 2019, '--chart-1'], ['2020–latest (JOLTS)', 2020, 9999, '--series-3']];
     const pts = bv.dates.map((d, i) => ({ d, y: Number(d.slice(0, 4)), u: bv.u[i], v: bv.v[i] })).filter(p => p.u != null && p.v != null);
-    const W = 640; const H = 420; const m = { l: 52, r: 16, t: 14, b: 56 };
+    const W = 640; const H = 420; const m = { l: 56, r: 16, t: 14, b: 60 };
     const umax = Math.ceil(Math.max(...pts.map(p => p.u)) + 0.5); const vmax = Math.ceil(Math.max(...pts.map(p => p.v)) * 10 + 2) / 10;
     const umin = Math.max(0, Math.floor(Math.min(...pts.map(p => p.u)) - 0.5)); const vmin = Math.max(0, Math.floor(Math.min(...pts.map(p => p.v)) * 10 - 2) / 10);
     const X = u => m.l + (u - umin) / (umax - umin) * (W - m.l - m.r);
     const Y = v => H - m.b - (v - vmin) / (vmax - vmin) * (H - m.t - m.b);
     const ink = token('--chart-ink') || '#555';
-    let svgText = `<svg viewBox="0 0 ${W} ${H}" class="chart-svg" style="font-family: inherit; max-width: 760px" role="img" aria-label="Beveridge curve: vacancy rate against the unemployment rate, quarterly, by period">`;
-    for (let u = umin; u <= umax; u += 1) svgText += `<line x1="${X(u)}" x2="${X(u)}" y1="${m.t}" y2="${H - m.b}" stroke="${ink}" stroke-opacity="0.12"/><text x="${X(u)}" y="${H - m.b + 16}" font-size="11" text-anchor="middle" fill="${ink}">${u}</text>`;
+    let svgText = `<svg viewBox="0 0 ${W} ${H}" class="chart-svg" style="max-width: 760px" role="img" aria-label="Beveridge curve: vacancy rate against the unemployment rate, quarterly, by period">`;
+    for (let u = umin; u <= umax; u += 1) svgText += `<line x1="${X(u)}" x2="${X(u)}" y1="${m.t}" y2="${H - m.b}" stroke="${ink}" stroke-opacity="0.12"/><text x="${X(u)}" y="${H - m.b + 16}" font-size="13" text-anchor="middle" fill="${ink}">${u}</text>`;
     const vstep = (vmax - vmin) > 4 ? 1 : 0.5;
-    for (let v = Math.ceil(vmin / vstep) * vstep; v <= vmax + 1e-9; v += vstep) svgText += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${ink}" stroke-opacity="0.12"/><text x="${m.l - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="${ink}">${D.formatNumber(v, vstep < 1 ? 1 : 0)}</text>`;
-    svgText += `<text x="${(W + m.l) / 2}" y="${H - 22}" font-size="11" text-anchor="middle" fill="${ink}">Unemployment rate (percent of the labour force)</text>`;
-    svgText += `<text transform="translate(14 ${(H - m.b + m.t) / 2}) rotate(-90)" font-size="11" text-anchor="middle" fill="${ink}">Vacancy rate (percent of the labour force)</text>`;
+    for (let v = Math.ceil(vmin / vstep) * vstep; v <= vmax + 1e-9; v += vstep) svgText += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${ink}" stroke-opacity="0.12"/><text x="${m.l - 6}" y="${Y(v) + 4}" font-size="13" text-anchor="end" fill="${ink}">${D.formatNumber(v, vstep < 1 ? 1 : 0)}</text>`;
+    svgText += `<text x="${(W + m.l) / 2}" y="${H - 25}" font-size="13" text-anchor="middle" fill="${ink}">Unemployment Rate, Percent of the Labour Force</text>`;
+    svgText += `<text transform="translate(14 ${(H - m.b + m.t) / 2}) rotate(-90)" font-size="13" text-anchor="middle" fill="${ink}">Vacancy Rate, Percent of the Labour Force</text>`;
     groups.forEach(([, a, b, colour]) => {
       const g = pts.filter(p => p.y >= a && p.y <= b);
       if (!g.length) return;
@@ -137,7 +138,7 @@
       svgText += `<polyline fill="none" stroke="${c}" stroke-opacity="0.45" stroke-width="1" points="${g.map(p => `${X(p.u).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ')}"/>`;
       svgText += g.map(p => `<circle cx="${X(p.u).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6" fill="${c}"><title>${esc(D.quarterLabel(p.d))}: U ${fmt(p.u, 1)}%, v ${fmt(p.v, 2)}%</title></circle>`).join('');
     });
-    svgText += `<text x="${m.l}" y="${H - 4}" font-size="10" fill="${ink}" fill-opacity="0.8">© Arthur Galichère</text></svg>`;
+    svgText += `<text x="${m.l}" y="${H - 4}" font-size="13" fill="${ink}" fill-opacity="0.8">© Arthur Galichère</text></svg>`;
     frame.innerHTML = svgText;
     frame.hidden = false;
     card.querySelector('[data-role="chart-status"]').hidden = true;

@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-08 01:08 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    main-indicators.js: /economics/main-indicators.html
    Loads the generated main-indicators JSON for the selected
@@ -204,7 +204,7 @@
       });
     } else if (trendable) {
       indicators.forEach((item, i) => trendKeys.forEach(key => series.push({
-        label: single ? TRENDS[key].label : `${item.short_title}, ${TRENDS[key].label}`,
+        label: single ? TRENDS[key].label : `${item.short_title}: ${TRENDS[key].label}`,
         color: single ? token(TRENDS[key].color) : dataSeries.find(d => d.label === item.short_title).color,
         dash: TRENDS[key].dash,
         weight: single ? 1 : 0.85,
@@ -238,6 +238,7 @@
       recessions: state.payload.recessions ? state.payload.recessions.intervals : [],
       zeroLine: card.dataset.zeroLine === 'true' ? true : 'auto',
       digits: Number(card.dataset.digits || 2),
+      yTitle: D.unitTitle(quarterlyBasis || indexMode ? units : indicators.map(item => item.units)),
       readout: parts.readout,
       label: `${card.querySelector('.chart-title').textContent}, ${state.payload.country.name}, ${label(start)} to ${label(end)}, with recessions shaded`,
     }));

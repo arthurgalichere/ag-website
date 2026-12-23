@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-16 09:32 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    nk-model.js: /economics/nk-model.html
    The canonical New Keynesian model (Arthur Galichère's notes),
@@ -184,11 +184,10 @@
       const key = card.dataset.irf;
       if (key === 'shock') {
         card.querySelector('.chart-title').textContent = { a: 'Technology', th: 'Labour-disutility weight', z: 'Discount factor (demand)', nu: 'Monetary policy shock' }[state.shock];
-        inCard(card, 'chart-subtitle').textContent = state.shock === 'nu' ? 'Percentage points (annual rate)' : 'Percent deviation from steady state';
       }
       const values = key === 'shock' ? z[state.shock].map(val => val * SCALE[state.shock]) : v[key].map(val => val * SCALE[key]);
       draw(card, {
-        dates: x, xValues: x, xStep: 10, xTitle: 'Quarters', zeroLine: true, digits: 3, copyrightPosition: 'top',
+        dates: x, xValues: x, xStep: 10, xTitle: 'Quarters', zeroLine: true, digits: 3, yTitle: 'Percentage Deviation', copyright: false,
         label: `Impulse response of ${card.querySelector('.chart-title').textContent.toLowerCase()} to a ${SHOCK_LABEL[state.shock].toLowerCase()} shock`,
       }, [{ label: 'Response', color: token('--chart-1'), weight: 1.1, values }]);
     });
@@ -274,8 +273,8 @@
       const key = card.dataset.decomp;
       inCard(card, 'chart-subtitle').textContent = `${units[key]} · quarterly · ${D.quarterLabel(dates[0])}–${D.quarterLabel(dates[dates.length - 1])}`;
       const series = STATES.map(k => ({ label: `${SHOCK_LABEL[k]} shocks`, color: token(SHOCK_COLOR[k]), dash: SHOCK_DASH[k], values: parts[k][key].map(v => v * SCALE[key]) }));
-      series.push({ label: 'US data', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, weight: 1.1, values: obs[key].map(v => v * SCALE[key]) });
-      draw(card, { dates, period: 0.25, zeroLine: true, digits: 2, recessions, readoutText: 'Hover over the chart, or focus it and use the arrow keys, to read values.',
+      series.push({ label: 'US Data', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, weight: 1.1, values: obs[key].map(v => v * SCALE[key]) });
+      draw(card, { dates, period: 0.25, zeroLine: true, digits: 2, yTitle: 'Percentage Deviation', recessions, readoutText: 'Hover over the chart, or focus it and use the arrow keys, to read values.',
         label: `${card.querySelector('.chart-title').textContent}: US data and the contribution of each shock` }, series);
       const note = STATES.map(k => {
         const st = stats(parts[k][key], obs[key]);
@@ -293,7 +292,7 @@
       if (key === 'a') {
         note = `In the model, labour productivity is technology, \\(A_t = Y_t/h_t\\), so technology is the HP cycle of US labour productivity. Standard deviation ${fmt(sd(z.a.map(v => v * 100)))} percent; first-order autocorrelation ${fmt(ar1(z.a))}, against \\(\\rho_A = ${fmt(p.rhoA)}\\) assumed.`;
       } else if (key === 'gap') {
-        series.push({ label: 'Output, US data (HP cycle)', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, values: obs.y.map(v => v * 100) });
+        series.push({ label: 'US Data: Output (HP cycle)', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, values: obs.y.map(v => v * 100) });
         note = `Output minus the flexible-price level of output, \\(\\tilde{y}_t = \\hat{y}_t - \\hat{y}^f_t\\), implied by the backed-out states. Correlation with the HP cycle of output: ${fmt(stats(full.gap, obs.y).corr)}.`;
       } else if (key === 'nu') {
         note = `Standard deviation ${fmt(sd(z.nu.map(v => v * 400)))} percentage points (annual rate). Positive values mean a tighter policy than the rule prescribes.`;
@@ -306,7 +305,7 @@
       if (srcEl) srcEl.textContent = key === 'a' ? `Data: labour productivity (output per hour, nonfarm business), ${payload.sources.yh_hp}. Model: author’s calculations.` : 'Backed out from US output, labour productivity, inflation and the federal funds rate. Model: author’s calculations.';
       const subtitle = key === 'nu' ? 'Percentage points, annual rate' : 'Percent deviation from steady state';
       inCard(card, 'chart-subtitle').textContent = `${subtitle} · quarterly · ${D.quarterLabel(dates[0])}–${D.quarterLabel(dates[dates.length - 1])}`;
-      draw(card, { dates, period: 0.25, zeroLine: true, digits: 2, recessions, readoutText: 'Hover over the chart, or focus it and use the arrow keys, to read values.',
+      draw(card, { dates, period: 0.25, zeroLine: true, digits: 2, yTitle: key === 'nu' ? 'Percentage Points' : 'Percentage Deviation', recessions, readoutText: 'Hover over the chart, or focus it and use the arrow keys, to read values.',
         label: card.querySelector('.chart-title').textContent }, series);
       setHTML(inCard(card, 'chart-note'), esc(note));
     });

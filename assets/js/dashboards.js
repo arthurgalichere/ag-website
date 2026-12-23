@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-16 09:32 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    dashboards.js: shared tools for the economics dashboards
    (business-cycles, main-indicators, ...). Dependency-free.
@@ -11,7 +11,8 @@
      dates for impulse responses; options.xTitle adds an axis title;
      "© Arthur Galichère" is written on every chart, below the axis at
      the left edge of the plot (options.copyrightPosition = 'top': above
-     the plot, at its right edge, for small charts); options.copyright
+     the plot, at its right edge, for small charts; impulse responses carry
+     no copyright unless Arthur asks, copyright: false); options.copyright
      = false removes it, or a string replaces it
    - helpers for dates, numbers and data paths
    Page scripts (e.g. business-cycles.js) load after this file.
@@ -53,6 +54,28 @@ window.AGDashboards = (() => {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     }).replace('-', '−');
+  }
+
+  /* y-axis title from the units of a series: the unit without its
+     qualifiers (kept in the subtitle), in title case. "Percentage Deviation"
+     for filtered series, impulse responses and simulations; the actual unit
+     otherwise (Arthur, 22 Dec 2026). Several units: joined by a slash. */
+  const SMALL_WORDS = new Set(['of', 'per', 'a', 'the', 'to', 'and', 'in', 'over']);
+  function unitTitle(units) {
+    const one = text => {
+      const unit = String(text || '').trim();
+      if (!unit) return '';
+      if (/^percent deviation/i.test(unit)) return 'Percentage Deviation';
+      if (/net stock \/ annual nominal GDP/i.test(unit)) return 'Ratio to Annual GDP';
+      if (/^index,? 2017/i.test(unit)) return 'Index, 2017 = 100';
+      if (/^log difference/i.test(unit)) return 'Log Difference × 100';
+      if (/^log points ×100/i.test(unit)) return 'Percent';
+      return unit.replace(/\s*\(.*$/, '').split(', ')[0].split(' ')
+        .map((word, i) => (i && SMALL_WORDS.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1))).join(' ');
+    };
+    const names = Array.from(new Set([].concat(units).map(one).filter(Boolean)));
+    /* "Percent of Firms" covers "Percent of Firms Alive a Year Earlier". */
+    return names.filter(name => !names.some(other => other.includes(' of ') && name.startsWith(`${other} `))).join(' / ');
   }
 
   /* Round axis ticks: 1, 2, 2.5 or 5 times a power of ten. */
@@ -141,6 +164,16 @@ window.AGDashboards = (() => {
     return getComputedStyle(element).getPropertyValue(name).trim() || fallback;
   }
 
+  /* A y-axis title longer than the axis goes on two lines. */
+  function splitTitle(title, maxChars) {
+    if (!title) return [];
+    if (title.length <= maxChars) return [title];
+    const spaces = [...title.matchAll(/ /g)].map(match => match.index);
+    if (!spaces.length) return [title];
+    const cut = spaces.reduce((best, at) => (Math.abs(at - title.length / 2) < Math.abs(best - title.length / 2) ? at : best));
+    return [title.slice(0, cut), title.slice(cut + 1)];
+  }
+
   /*
     options = {
       dates: ['1947-01-01', ...],
@@ -149,6 +182,8 @@ window.AGDashboards = (() => {
       period: 1 (annual), 0.25 (quarterly) or 1/12 (monthly), in years,
       digits: 2,
       zeroLine: true,
+      yTitle: 'Percentage Deviation' or the unit (see unitTitle), written
+        vertically to the left of the axis, on two lines if it is too long,
       readout: element for the text readout (aria-live),
       label: accessible description of the chart
     }
@@ -197,8 +232,11 @@ window.AGDashboards = (() => {
       yMax = Math.ceil(yMax / yStep) * yStep;
       /* Width of the y-axis labels, from the labels themselves. */
       const labelChars = Math.max(...ticks(yMin, yMax, yStep).map(value => formatNumber(value, stepDecimals(yStep)).length));
-      const footer = (copyright && !copyrightTop) || options.xTitle ? 13 : 0;
-      const margin = { top: copyrightTop ? 28 : 14, right: compact ? 10 : 18, bottom: 28 + footer, left: Math.max(compact ? 30 : 48, 12 + labelChars * (compact ? 6.2 : 7)) };
+      const footer = (copyright && !copyrightTop) || options.xTitle ? 15 : 0;
+      const fontSize = compact ? 12 : 13;
+      const margin = { top: copyrightTop ? 28 : 14, right: compact ? 10 : 18, bottom: 28 + footer, left: 0 };
+      const titleLines = splitTitle(options.yTitle, (height - margin.top - margin.bottom) / (fontSize * 0.52));
+      margin.left = Math.max(compact ? 28 : 40, 12 + labelChars * fontSize * 0.52) + titleLines.length * (fontSize + 3);
       const plotW = width - margin.left - margin.right;
       const plotH = height - margin.top - margin.bottom;
 
@@ -229,14 +267,14 @@ window.AGDashboards = (() => {
       });
 
       /* Horizontal grid and y labels. */
-      const axis = svg('g', { class: 'chart-axis', 'font-size': compact ? 10 : 11, fill: ink }, root);
+      const axis = svg('g', { class: 'chart-axis', 'font-size': fontSize, fill: ink }, root);
       ticks(yMin, yMax, yStep).forEach(value => {
         const isZero = value === 0 && Boolean(options.zeroLine);
         svg('line', {
           x1: margin.left, x2: margin.left + plotW, y1: y(value), y2: y(value),
           stroke: isZero ? zero : grid, 'stroke-width': isZero ? 1.2 : 1,
         }, axis);
-        const text = svg('text', { x: margin.left - 6, y: y(value) + 3.5, 'text-anchor': 'end' }, axis);
+        const text = svg('text', { x: margin.left - 6, y: y(value) + 4, 'text-anchor': 'end' }, axis);
         text.textContent = formatNumber(value, stepDecimals(yStep));
       });
 
@@ -253,9 +291,17 @@ window.AGDashboards = (() => {
       svg('line', {
         x1: margin.left, x2: margin.left + plotW, y1: margin.top + plotH, y2: margin.top + plotH, stroke: zero,
       }, axis);
+      /* y-axis title, vertical, centred on the plot. */
+      titleLines.forEach((line, i) => {
+        const text = svg('text', {
+          class: 'chart-y-title', 'text-anchor': 'middle',
+          transform: `translate(${fontSize - 1 + i * (fontSize + 2)} ${margin.top + plotH / 2}) rotate(-90)`,
+        }, axis);
+        text.textContent = line;
+      });
       /* Footer line: axis title in the centre, copyright at the left edge of
          the plot, below the tick labels. */
-      const footerY = margin.top + plotH + 34;
+      const footerY = margin.top + plotH + 36;
       if (options.xTitle) {
         const title = svg('text', { x: margin.left + plotW / 2, y: footerY, 'text-anchor': 'middle' }, axis);
         title.textContent = options.xTitle;
@@ -266,7 +312,7 @@ window.AGDashboards = (() => {
           x: copyrightTop ? margin.left + plotW : margin.left,
           y: copyrightTop ? margin.top - 8 : footerY,
           'text-anchor': copyrightTop ? 'end' : 'start',
-          'font-size': compact ? 10.5 : 11.5, fill: cssVar(frame, '--chart-copyright', 'rgba(28,28,30,0.55)'),
+          'font-size': fontSize, fill: cssVar(frame, '--chart-copyright', 'rgba(28,28,30,0.55)'),
         }, root);
         mark.textContent = copyright;
       }
@@ -332,7 +378,9 @@ window.AGDashboards = (() => {
         }
       });
       if (options.readout && announce !== null) {
-        const parts = options.series.map(item => `${item.label}: ${formatNumber(item.values[state.index], options.digits ?? 2)}${(item.marks || []).includes(state.index) ? ` (${item.markLabel || 'estimated'})` : ''}`);
+        /* Keys such as "Model: linear-trend shocks" already hold a colon. */
+        const sign = options.series.some(item => item.label.includes(': ')) ? ' = ' : ': ';
+        const parts = options.series.map(item => `${item.label}${sign}${formatNumber(item.values[state.index], options.digits ?? 2)}${(item.marks || []).includes(state.index) ? ` (${item.markLabel || 'estimated'})` : ''}`);
         options.readout.textContent = `${labelDate(xLabels[state.index])} · ${parts.join(' · ')}`;
       }
     }
@@ -377,5 +425,5 @@ window.AGDashboards = (() => {
     };
   }
 
-  return { decimalYear, quarterLabel, monthLabel, yearLabel, formatNumber, siteUrl, segmented, lineChart };
+  return { decimalYear, quarterLabel, monthLabel, yearLabel, formatNumber, unitTitle, siteUrl, segmented, lineChart };
 })();

@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-11 17:52 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    tfp-shocks.js: /economics/tfp-shocks.html
    The extraction of technology shocks step by step (King and
@@ -70,7 +70,7 @@
     typeset(target);
   }
 
-  function timeChart(step, series, subtitle, zeroLine) {
+  function timeChart(step, series, subtitle, zeroLine, yTitle) {
     const card = cards.get(step);
     if (!card) return;
     const dates = state.payload.dates;
@@ -80,7 +80,7 @@
     role(card, 'chart-status').hidden = true;
     role(card, 'chart-frame').hidden = false;
     state.charts.set(step, D.lineChart(role(card, 'chart-frame'), {
-      dates, series, period: 0.25, zeroLine, digits: 2,
+      dates, series, period: 0.25, zeroLine, digits: 2, yTitle,
       recessions: state.payload.recessions ? state.payload.recessions.intervals : [],
       readout: role(card, 'chart-readout'),
       label: `${card.querySelector('.chart-title').textContent}, with recessions shaded`,
@@ -108,7 +108,7 @@
       /* "© Arthur Galichère": below the plot at its left edge, as on the
          other charts, or above it at the right edge on narrow screens. */
       const narrow = width < 560;
-      const m = { top: narrow ? 28 : 14, right: 16, bottom: 40, left: 52 };
+      const m = { top: narrow ? 28 : 14, right: 16, bottom: 42, left: 56 };
       const all = pairs.flat();
       const lim = Math.ceil(Math.max(...all.map(Math.abs)));
       const x = v => m.left + ((v + lim) / (2 * lim)) * (width - m.left - m.right);
@@ -118,8 +118,8 @@
       for (let t = -Math.floor(lim / step) * step; t <= lim; t += step) {
         ticks += `<line x1="${x(t)}" x2="${x(t)}" y1="${m.top}" y2="${height - m.bottom}" stroke="var(--chart-grid, rgba(28,28,30,0.08))"/>`
           + `<line x1="${m.left}" x2="${width - m.right}" y1="${y(t)}" y2="${y(t)}" stroke="var(--chart-grid, rgba(28,28,30,0.08))"/>`
-          + `<text x="${x(t)}" y="${height - m.bottom + 16}" text-anchor="middle" class="chart-axis-text">${t}</text>`
-          + `<text x="${m.left - 8}" y="${y(t) + 4}" text-anchor="end" class="chart-axis-text">${t}</text>`;
+          + `<text x="${x(t)}" y="${height - m.bottom + 16}" text-anchor="middle" class="chart-axis-text">${D.formatNumber(t, 0)}</text>`
+          + `<text x="${m.left - 8}" y="${y(t) + 4}" text-anchor="end" class="chart-axis-text">${D.formatNumber(t, 0)}</text>`;
       }
       const dots = pairs.map(([a, b]) => `<circle cx="${x(a).toFixed(1)}" cy="${y(b).toFixed(1)}" r="2.6" fill="${blue}" fill-opacity="0.55"/>`).join('');
       frame.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img"
@@ -129,9 +129,9 @@
         <line x1="${x(0)}" x2="${x(0)}" y1="${y(-lim)}" y2="${y(lim)}" stroke="var(--chart-zero, rgba(28,28,30,0.45))"/>
         ${dots}
         <line x1="${x(-lim)}" y1="${y(-rho * lim)}" x2="${x(lim)}" y2="${y(rho * lim)}" stroke="${line}" stroke-width="2.2" stroke-dasharray="${DASH_DOT}" stroke-linecap="round"/>
-        <text x="${(m.left + width - m.right) / 2}" y="${height - 6}" text-anchor="middle" class="chart-axis-text">Last quarter, c(t − 1), percent</text>
-        <text transform="translate(14 ${(m.top + height - m.bottom) / 2}) rotate(-90)" text-anchor="middle" class="chart-axis-text">This quarter, c(t), percent</text>
-        <text class="chart-copyright" x="${narrow ? width - m.right : m.left}" y="${narrow ? m.top - 8 : height - 6}" text-anchor="${narrow ? 'end' : 'start'}" font-size="${narrow ? 10.5 : 11.5}" fill="var(--chart-copyright, rgba(28,28,30,0.55))">© Arthur Galichère</text>
+        <text x="${(m.left + width - m.right) / 2}" y="${height - 6}" text-anchor="middle" class="chart-axis-text">Last Quarter, c(t − 1), Percent</text>
+        <text transform="translate(14 ${(m.top + height - m.bottom) / 2}) rotate(-90)" text-anchor="middle" class="chart-axis-text">This Quarter, c(t), Percent</text>
+        <text class="chart-copyright" x="${narrow ? width - m.right : m.left}" y="${narrow ? m.top - 8 : height - 6}" text-anchor="${narrow ? 'end' : 'start'}" font-size="${narrow ? 12 : 13}" fill="var(--chart-copyright, rgba(28,28,30,0.55))">© Arthur Galichère</text>
       </svg>`;
     };
     draw();
@@ -144,7 +144,7 @@
     role(card, 'chart-subtitle').textContent = `Percent · one point per quarter, ${D.quarterLabel(dates[1])}–${D.quarterLabel(dates[dates.length - 1])}`;
     legend(card, [
       { label: 'Quarters', html: 'One quarter, \\((c_{t-1}, c_t)\\)', color: blue, marker: 'dot' },
-      { label: 'Fitted line', html: `Fitted line, slope \\(\\hat{\\rho} = ${fmt(rho, 3)}\\) (full history)`, color: line, dash: DASH_DOT },
+      { label: 'Fitted line', html: `Fitted line: slope \\(\\hat{\\rho} = ${fmt(rho, 3)}\\) (full history)`, color: line, dash: DASH_DOT },
     ]);
     role(card, 'chart-readout').textContent = '';
   }
@@ -179,29 +179,29 @@
     const { block, series: t } = current();
     const s = t.steps;
     const blue = token('--chart-1');
-    timeChart('1', [{ label: t.label, color: blue, values: s.level_index }], 'Index, 2017 = 100', false);
+    timeChart('1', [{ label: t.label, color: blue, values: s.level_index }], 'Index, 2017 = 100', false, 'Index, 2017 = 100');
     const orange = token('--chart-benchmark');
     const letter = techLetter();
     const shock = shockTeX();
     timeChart('2', [
       { label: `100 × ln ${t.label}`, color: blue, weight: 1.1, values: s.log_level },
       { label: 'Linear trend', color: orange, dash: DASH_DOT, under: true, values: s.trend },
-    ], '100 × natural logarithm', false);
-    timeChart('3', [{ label: 'Cyclical component, c(t)', html: 'Cyclical component (deviation from trend), \\(c_t\\)', color: blue, values: s.deviation }], 'Percent', true);
+    ], '100 × natural logarithm', false, '100 × Natural Logarithm');
+    timeChart('3', [{ label: 'Cyclical component, c(t)', html: 'Cyclical component (deviation from trend), \\(c_t\\)', color: blue, values: s.deviation }], 'Percent', true, 'Percentage Deviation');
     scatter('4', s.deviation, t.rho);
-    timeChart('5', [{ label: 'Technology shock', html: `Technology shock, \\(${shock}\\)`, color: blue, values: t.shock }], 'Percent', true);
+    timeChart('5', [{ label: 'Technology shock', html: `Technology shock, \\(${shock}\\)`, color: blue, values: t.shock }], 'Percent', true, 'Percent');
     table();
     if (s.model) {
       timeChart('6', [
         { label: 'Model technology', html: `Model technology, \\(\\hat{${letter}}_t\\)`, color: blue, weight: 1.1, values: s.model },
         { label: 'Deviation of log TFP from trend', html: 'Cyclical component of TFP (deviation from its linear trend), \\(c_t\\)', color: orange, dash: DASH_DOT, under: true, values: s.deviation },
-      ], 'Percent', true);
+      ], 'Percent', true, 'Percentage Deviation');
     }
     if (s.model_hp && s.data_hp) {
       timeChart('6b', [
-        { label: 'Model technology, HP cycle', html: `Model technology, HP cycle of \\(\\hat{${letter}}_t\\)`, color: blue, weight: 1.1, values: s.model_hp },
-        { label: 'TFP in the data, HP cycle', html: `${S.escapeHTML(t.label)} in the data, HP cycle`, color: orange, dash: DASH_DOT, under: true, values: s.data_hp },
-      ], 'Percent deviation from HP trend (λ = 1600)', true);
+        { label: 'Model: HP cycle', html: `Model: HP cycle of \\(\\hat{${letter}}_t\\)`, color: blue, weight: 1.1, values: s.model_hp },
+        { label: 'US Data: HP cycle', html: `US Data: HP cycle of ${S.escapeHTML(t.label)}`, color: orange, dash: DASH_DOT, under: true, values: s.data_hp },
+      ], 'Percent deviation from HP trend (λ = 1600)', true, 'Percentage Deviation');
       const c = t.hp_compare;
       if (el.hpCompare && c) {
         el.hpCompare.textContent = `From ${D.quarterLabel(state.payload.dates[0])}: correlation ${fmt(c.corr, 2)}; standard deviation ${fmt(c.sd_model, 2)} percent in the model and ${fmt(c.sd_data, 2)} percent in the data. King and Rebelo (1999, Tables 1 and 3) report 0.94 percent for the model’s Solow residual and 0.98 percent in the data, 1947–1996.`;

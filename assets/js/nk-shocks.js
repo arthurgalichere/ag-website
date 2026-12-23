@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-16 09:32 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    nk-shocks.js: /economics/nk-shocks.html
    Extracting Shocks for the New Keynesian Model: renders the shock
@@ -53,7 +53,7 @@
     inCard(card, 'chart-frame').hidden = false;
     const dates = options.dates || P.dates;
     charts.set(card, D.lineChart(inCard(card, 'chart-frame'), {
-      dates, period: 0.25, zeroLine: true, digits: 2, recessions: P.recessions ? P.recessions.intervals : [],
+      dates, period: 0.25, zeroLine: true, digits: 2, yTitle: 'Percentage Deviation', recessions: P.recessions ? P.recessions.intervals : [],
       label: card.querySelector('.chart-title').textContent, ...options, series, readout: inCard(card, 'chart-readout'),
     }));
     const legend = inCard(card, 'chart-legend');
@@ -79,8 +79,8 @@
   function renderTechnology() {
     const card = body.querySelector('[data-chart="technology"]');
     const tc = P.technology_check;
-    const series = [{ label: 'Labour productivity (output per hour), HP cycle: technology in the model', color: token('--chart-1'), weight: 1.1, values: P.series.yh_hp }];
-    if (tc) series.push({ label: 'Utilization-adjusted TFP (Fernald), HP cycle', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, values: P.series.tfp_util_hp });
+    const series = [{ label: 'Technology in the model: labour productivity (output per hour), HP cycle', color: token('--chart-1'), weight: 1.1, values: P.series.yh_hp }];
+    if (tc) series.push({ label: 'US Data: utilization-adjusted TFP (Fernald), HP cycle', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, values: P.series.tfp_util_hp });
     inCard(card, 'chart-subtitle').textContent = `Percent deviation from trend · quarterly · ${sample()}`;
     draw(card, series);
     inCard(card, 'chart-source').textContent = `Data: labour productivity, nonfarm business sector (OPHNFB), ${P.sources.yh_hp}; utilization-adjusted TFP, ${P.sources.tfp_util_hp || 'John Fernald, Federal Reserve Bank of San Francisco'}.`;
@@ -114,7 +114,7 @@
         series[0].marks = marks;
         series[0].markLabel = 'Romer and Romer (2023) date';
         series[0].label = 'Monetary policy shock';
-        draw(card, series, { markLegend: 'Romer and Romer (2023) narrative dates' });
+        draw(card, series, { yTitle: 'Percentage Points', markLegend: 'Romer and Romer (2023) narrative dates' });
       } else {
         draw(card, series);
       }
@@ -140,7 +140,7 @@
     body.querySelectorAll('[data-innov-chart]').forEach(card => {
       const k = card.dataset.innovChart;
       inCard(card, 'chart-subtitle').textContent = `${k === 'nu' ? 'Percentage points, annual rate' : 'Percent'} · quarterly · ${sample()}`;
-      draw(card, [{ label: NAME[k], color: token('--chart-1'), weight: 1.1, values: P.series[`e_${k}`] }]);
+      draw(card, [{ label: NAME[k], color: token('--chart-1'), weight: 1.1, values: P.series[`e_${k}`] }], { yTitle: k === 'nu' ? 'Percentage Points' : 'Percent' });
       const pr = P.properties[k];
       inCard(card, 'chart-note').textContent = `Standard deviation ${fmt(pr.sd_innov)} ${UNIT[k]}. Average in recession quarters ${fmt(pr.mean_innov_rec)}, in expansions ${fmt(pr.mean_innov_exp)}.`;
     });

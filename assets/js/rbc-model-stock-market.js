@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-20 12:57 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    rbc-model-stock-market.js: /economics/rbc-model-stock-market.html
    The RBC Model with a Stock Market: dividends and stock prices (firm-owned capital,
@@ -21,6 +21,8 @@
   if (!body || !D || !S) return;
 
   const BENCHMARK_DASH = '8 4 0.1 4';
+  const DOTTED = '0.1 7';             /* round caps make the dots */
+  const DOTTED_WEIGHT = 2.1;
   const MULTI = ['--series-4', '--series-2', '--series-3', '--series-1'];
   const MEASURES = { measured: 'measured TFP', adjusted: 'utilization-adjusted TFP' };
   const KINDS = { kr: 'linear-trend shocks', hp: 'HP-filtered shocks' };
@@ -76,7 +78,11 @@
       if (kinds.length > 1) parts.push(KINDS[item.kind]);
       item.suffix = parts.join(', ');
       item.color = token(several ? MULTI[i % MULTI.length] : '--chart-1');
-      item.dash = several && item.kind === 'hp' && kinds.length > 1 ? '6 4' : null;
+      /* HP-filtered run: dotted and thicker, so that it stays visible on top
+         of the solid line, which it almost covers (Arthur, 22 Dec 2026). */
+      const dotted = several && item.kind === 'hp' && kinds.length > 1;
+      item.dash = dotted ? DOTTED : null;
+      item.weight = dotted ? DOTTED_WEIGHT : null;
     });
     return list;
   }
@@ -171,18 +177,18 @@
     const key = card.dataset.modelVar;
     const list = variants();
     const options = {
-      dates: payload.dates, period: 0.25, zeroLine: true, digits: 2,
+      dates: payload.dates, period: 0.25, zeroLine: true, digits: 2, yTitle: 'Percentage Deviation',
       recessions: payload.recessions ? payload.recessions.intervals : [],
       readoutText: 'Hover over the chart, or focus it and use the arrow keys, to read values.',
       label: `${payload.labels[key]}: the RBC model and the US data, HP cyclical components`,
     };
     inCard(card, 'chart-subtitle').textContent = `Percent deviation from trend · HP cyclical components · ${payload.technology[state.form].label} · ${sampleText(payload.dates)}`;
     const series = list.map(v => ({
-      label: v.suffix ? `Model, ${v.suffix}` : 'Model',
-      color: v.color, dash: v.dash, weight: list.length === 1 ? 1.1 : 1,
+      label: v.suffix ? `Model: ${v.suffix}` : 'Model',
+      color: v.color, dash: v.dash, weight: v.weight || (list.length === 1 ? 1.1 : 1),
       values: run(v.measure).series[v.kind][key],
     }));
-    series.push({ label: `US data: ${dataText()[key]}`, color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, values: dataSeries(key) });
+    series.push({ label: `US Data: ${dataText()[key]}`, color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, values: dataSeries(key) });
     draw(card, options, series);
     const dataRow = statRow(statsOf(run(list[0].measure)).data, key);
     const parts = list.map(v => {
@@ -245,7 +251,7 @@
       const n = series[0].values.length;
       draw(card, {
         dates: Array.from({ length: n }, (_, i) => i + 1), xValues: Array.from({ length: n }, (_, i) => i + 1),
-        xStep: 20, xTitle: 'Quarters', zeroLine: true, digits: 3, copyrightPosition: 'top',
+        xStep: 20, xTitle: 'Quarters', zeroLine: true, digits: 3, yTitle: 'Percentage Deviation', copyright: false,
         label: `Impulse response of ${card.querySelector('.chart-title').textContent.toLowerCase()}`,
       }, series);
     });

@@ -1,4 +1,4 @@
-/* Last edited: 2026-12-03 14:07 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    rbc-model-it-lag.js: /economics/rbc-model-it-lag.html
    The RBC model with firm-owned capital and an investment
@@ -24,6 +24,8 @@
   if (!body || !D || !S) return;
 
   const BENCHMARK_DASH = '8 4 0.1 4';
+  const DOTTED = '0.1 7';             /* round caps make the dots */
+  const DOTTED_WEIGHT = 2.1;
   const MULTI = ['--series-4', '--series-2', '--series-3', '--series-1'];
   const MEASURES = { measured: 'measured TFP', adjusted: 'utilization-adjusted TFP' };
   const KINDS = { kr: 'linear-trend shocks', hp: 'HP-filtered shocks' };
@@ -78,7 +80,11 @@
       if (kinds.length > 1) parts.push(KINDS[item.kind]);
       item.suffix = parts.join(', ');
       item.color = token(several ? MULTI[i % MULTI.length] : '--chart-1');
-      item.dash = several && item.kind === 'hp' && kinds.length > 1 ? '6 4' : null;
+      /* HP-filtered run: dotted and thicker, so that it stays visible on top
+         of the solid line, which it almost covers (Arthur, 22 Dec 2026). */
+      const dotted = several && item.kind === 'hp' && kinds.length > 1;
+      item.dash = dotted ? DOTTED : null;
+      item.weight = dotted ? DOTTED_WEIGHT : null;
     });
     return list;
   }
@@ -194,7 +200,7 @@
     const units = key === 'r' ? ' percentage points' : '';
     const readoutText = 'Hover over the chart, or focus it and use the arrow keys, to read values.';
     const options = {
-      dates: payload.dates, period: 0.25, zeroLine: true, digits: 2,
+      dates: payload.dates, period: 0.25, zeroLine: true, digits: 2, yTitle: 'Percentage Deviation',
       recessions: payload.recessions ? payload.recessions.intervals : [],
       readoutText,
     };
@@ -206,11 +212,11 @@
       list.forEach(v => {
         const several = list.length > 1;
         series.push({
-          label: v.suffix ? `Installation lag, ${v.suffix}` : 'Model with installation lag',
+          label: v.suffix ? `Installation lag: ${v.suffix}` : 'Model with installation lag',
           color: v.color, weight: several ? 1 : 1.1, values: run(v.measure).series[v.kind][key],
         });
         series.push({
-          label: v.suffix ? `Canonical, ${v.suffix}` : 'Canonical RBC model',
+          label: v.suffix ? `Canonical: ${v.suffix}` : 'Canonical RBC model',
           color: several ? v.color : token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true,
           values: canonical(v.measure).series[v.kind][key],
         });
@@ -226,11 +232,11 @@
     }
 
     const series = list.map(v => ({
-      label: v.suffix ? `Model, ${v.suffix}` : 'Model with installation lag',
-      color: v.color, dash: v.dash, weight: list.length === 1 ? 1.1 : 1,
+      label: v.suffix ? `Model: ${v.suffix}` : 'Model',
+      color: v.color, dash: v.dash, weight: v.weight || (list.length === 1 ? 1.1 : 1),
       values: run(v.measure).series[v.kind][key],
     }));
-    series.push({ label: ['y', 'c', 'i', 'h', 'k'].includes(key) ? `US data (${MEASURE_TEXT[state.measure]})` : 'US data', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, values: dataSeries(key) });
+    series.push({ label: ['y', 'c', 'i', 'h', 'k'].includes(key) ? `US Data (${MEASURE_TEXT[state.measure]})` : 'US Data', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, values: dataSeries(key) });
     draw(card, { ...options, label: `${VARIABLES[key]}: the RBC model with an installation lag and the US data, HP cyclical components` }, series);
     const dataRow = statRow(statsOf(canonical(list[0].measure)).data, key);
     const parts = list.map(v => {
@@ -291,7 +297,7 @@
   function irfOptions(card, n) {
     return {
       dates: Array.from({ length: n }, (_, i) => i + 1), xValues: Array.from({ length: n }, (_, i) => i + 1),
-      xStep: 20, xTitle: 'Quarters', zeroLine: true, digits: 3, copyrightPosition: 'top',
+      xStep: 20, xTitle: 'Quarters', zeroLine: true, digits: 3, yTitle: 'Percentage Deviation', copyright: false,
       label: `Impulse response of ${card.querySelector('.chart-title').textContent.toLowerCase()}`,
     };
   }
@@ -308,7 +314,7 @@
       const series = [];
       measures.forEach((m, i) => {
         const color = token(measures.length > 1 ? MULTI[i] : '--chart-1');
-        const label = measures.length > 1 ? `, ${MEASURES[m]}` : '';
+        const label = measures.length > 1 ? `: ${MEASURES[m]}` : '';
         series.push({ label: `Installation lag${label}`, color, weight: 1.1, values: run(m).irf_tfp[key] });
         series.push({ label: `Canonical${label}`, color: measures.length > 1 ? color : token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true, values: canonical(m).irf[key] });
       });

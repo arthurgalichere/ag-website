@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-27 14:10 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    Economics dashboards: /economics/business-cycles.html,
    /economics/main-indicators.html and later dashboards.
@@ -24,6 +24,9 @@
   --chart-benchmark: #e07000;
   --chart-benchmark-muted: #b9bec4;
   --chart-reference: #7a828c;   /* reference lines: constants and sample means (banks-credit) */
+  /* Text of the charts and their keys: Computer Modern, as in LaTeX
+     (fonts.css), to match the MATLAB figures of the papers. */
+  --chart-font: 'Chart Serif', 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif;
   --chart-ink: var(--ink-soft);
   --chart-grid: rgba(28, 28, 30, 0.08);
   --chart-zero: rgba(28, 28, 30, 0.42);
@@ -215,17 +218,18 @@
   display: block;
   width: 100%;
   height: auto;
-  font-family: var(--mono);
+  font-family: var(--chart-font);
 }
 
 .chart-legend {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.45rem 1.25rem;
+  gap: 0.45rem 2em;
   margin-top: 0.3rem;
   color: var(--ink-soft);
-  font-size: 0.88rem;
+  font-family: var(--chart-font);
+  font-size: 1rem;
   list-style: none;
 }
 
@@ -827,7 +831,7 @@
   color: var(--chart-benchmark);
 }
 .chart-axis-text {
-  font-size: 11px;
+  font-size: 13px;
   fill: var(--chart-ink, #3a3a3c);
 }
 
@@ -1002,8 +1006,14 @@
 .corr-table thead th[scope="colgroup"] {
   border-bottom: 1px solid var(--line-strong);
 }
-.chart-copyright { font-family: var(--sans, inherit); letter-spacing: 0.01em; }
+.chart-copyright { font-family: var(--chart-font); }
 .dashboard-body .dashboard-controls ~ .subsection-title.is-first { margin-top: 1.75rem; }
+.irf-units {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  text-align: justify;
+}
 .irf-grid + .irf-note { margin-top: 1.5rem; }
 .dashboard-body .table-title {
   margin: 1.5rem 0 0.6rem;

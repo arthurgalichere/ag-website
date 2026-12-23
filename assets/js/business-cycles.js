@@ -1,4 +1,4 @@
-/* Last edited: 2026-11-20 12:57 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    business-cycles.js: /economics/business-cycles.html
    Loads the generated business-cycles JSON for the selected
@@ -248,7 +248,7 @@
       /* One variable under the three filters (the first of the card). */
       const key = vars[0];
       Object.entries(FILTERS).forEach(([name, f], i) => series.push({
-        label: `${lab(key)}, ${f.label}`,
+        label: `${lab(key)}: ${f.label}`,
         color: token(FILTER_COLOURS[i]),
         dash: f.dash,
         values: vals(name, key),
@@ -304,6 +304,7 @@
       recessions: payload.recessions ? payload.recessions.intervals : [],
       zeroLine: true,
       digits: 2,
+      yTitle: 'Percentage Deviation',
       readout: role('chart-readout'),
       label: `${card.querySelector('.chart-title').textContent}, cyclical components, ${filterText}, with recessions shaded`,
     }));

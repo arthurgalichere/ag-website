@@ -11,6 +11,8 @@
    page is on screen. If a font is not ready almost immediately
    (rare, first visit on a slow connection), that page view keeps
    the fallback font and the next page uses the cached font.
+   Exception: Chart Serif (chart text on the economics pages) swaps in
+   when ready: the size of a chart does not depend on its font.
    To change a font: add its .woff2 here and update --display /
    --sans / --mono in site.css.
    ========================================================= */
@@ -60,3 +62,14 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
+/* Chart text (--chart-font in dashboards.css): Computer Modern, the font of
+   LaTeX. Subset (Latin and Greek letters, figures, signs) of CMU Serif Roman
+   by A. V. Panov, SIL Open Font License (LICENSE-chart-serif.txt), renamed
+   as the licence asks for modified versions. */
+@font-face {
+  font-family: 'Chart Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/chart-serif-latin-greek.woff2') format('woff2');
+}

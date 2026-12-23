@@ -1,4 +1,4 @@
-/* Last edited: 2026-12-03 14:07 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
 /* =========================================================
    rbc-model.js: /economics/rbc-model.html
    Loads the generated rbc-model JSON for the selected country and
@@ -23,6 +23,8 @@
   if (!body || !D || !S) return;
 
   const BENCHMARK_DASH = '8 4 0.1 4';   /* dash-dot, as on the other dashboards */
+  const DOTTED = '0.1 7';             /* round caps make the dots */
+  const DOTTED_WEIGHT = 2.1;
   const MULTI = ['--series-4', '--series-2', '--series-3', '--series-1'];
   const MEASURES = { measured: 'measured TFP', adjusted: 'utilization-adjusted TFP' };
   const KINDS = { kr: 'linear-trend shocks', hp: 'HP-filtered shocks' };
@@ -96,7 +98,11 @@
       if (kinds.length > 1) parts.push(KINDS[item.kind]);
       item.suffix = parts.join(', ');
       item.color = token(several ? MULTI[i % MULTI.length] : '--chart-1');
-      item.dash = several && item.kind === 'hp' && kinds.length > 1 ? '6 4' : null;
+      /* HP-filtered run: dotted and thicker, so that it stays visible on top
+         of the solid line, which it almost covers (Arthur, 22 Dec 2026). */
+      const dotted = several && item.kind === 'hp' && kinds.length > 1;
+      item.dash = dotted ? DOTTED : null;
+      item.weight = dotted ? DOTTED_WEIGHT : null;
     });
     return list;
   }
@@ -135,8 +141,8 @@
     const series = variants().map(v => {
       const t = tech[v.measure];
       const values = v.kind === 'hp' ? (t.hp_shock || []) : t.shock;
-      const name = v.kind === 'hp' ? `${t.label}, HP-filtered shocks` : t.label;
-      return { label: name, color: v.color, dash: v.dash, values };
+      const name = v.kind === 'hp' ? `${t.label}: HP-filtered shocks` : t.label;
+      return { label: name, color: v.color, dash: v.dash, weight: v.weight || 1, values };
     });
     const dates = payload.dates;
     inCard(techCard, 'chart-subtitle').textContent = `Percent · ${block.label} · ${sampleText(dates)}`;
@@ -148,7 +154,7 @@
     const lim = Math.max(4, Math.ceil(Math.max(...Object.values(tech)
       .flatMap(item => [...item.shock, ...(item.hp_shock || [])].filter(Number.isFinite).map(Math.abs)))));
     state.techChart = D.lineChart(inCard(techCard, 'chart-frame'), {
-      dates, series, period: 0.25, zeroLine: true, digits: 2, yRange: [-lim, lim],
+      dates, series, period: 0.25, zeroLine: true, digits: 2, yTitle: 'Percent', yRange: [-lim, lim],
       recessions: payload.recessions ? payload.recessions.intervals : [],
       readout: inCard(techCard, 'chart-readout'),
       label: `Technology shocks, ${block.label}, with recessions shaded`,
@@ -177,12 +183,12 @@
     const unit = model.variables.find(v => v.key === key).units;
     const list = variants();
     const series = list.map(v => ({
-      label: v.suffix ? `Model, ${v.suffix}` : 'Model',
-      color: v.color, dash: v.dash, weight: list.length === 1 ? 1.1 : 1,
+      label: v.suffix ? `Model: ${v.suffix}` : 'Model',
+      color: v.color, dash: v.dash, weight: v.weight || (list.length === 1 ? 1.1 : 1),
       values: run(v.measure).series[v.kind][key],
     }));
     series.push({
-      label: 'US data', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true,
+      label: 'US Data', color: token('--chart-benchmark'), dash: BENCHMARK_DASH, under: true,
       values: model.data[key],
     });
     const dates = payload.dates;
@@ -192,7 +198,7 @@
     role('chart-status').hidden = true;
     role('chart-frame').hidden = false;
     state.modelCharts.set(card, D.lineChart(role('chart-frame'), {
-      dates, series, period: 0.25, zeroLine: true, digits: 2,
+      dates, series, period: 0.25, zeroLine: true, digits: 2, yTitle: 'Percentage Deviation',
       recessions: payload.recessions ? payload.recessions.intervals : [],
       readout: role('chart-readout'),
       label: `${VARIABLES[key]}: the RBC model and the US data, HP cyclical components, with recessions shaded`,
@@ -405,7 +411,7 @@
       inCard(card, 'chart-frame').hidden = false;
       if (key === 'a') card.querySelector('.chart-title').textContent = harrod ? 'Labour-augmenting technology' : 'Technology';
       state.irfCharts.set(card, D.lineChart(inCard(card, 'chart-frame'), {
-        dates: quarters, xValues: quarters, series, xStep: 20, xTitle: 'Quarters', zeroLine: true, digits: 3, copyrightPosition: 'top',
+        dates: quarters, xValues: quarters, series, xStep: 20, xTitle: 'Quarters', zeroLine: true, digits: 3, yTitle: 'Percentage Deviation', copyright: false,
         readout: inCard(card, 'chart-readout'),
         label: `Impulse response of ${card.querySelector('.chart-title').textContent.toLowerCase()} to a 1 percent technology shock`,
       }));
