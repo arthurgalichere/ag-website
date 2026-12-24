@@ -6,33 +6,33 @@ File: https://arthurgalichere.com/assets/data/economics/us/financial-debt-levera
 
 | path | meaning | units | transformation | first | last | n |
 |---|---|---|---|---|---|---|
-| indicators.debt_real_total.observations.value | Real debt of the domestic nonfinancial sectors | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_real_households.observations.value | Real debt of households and nonprofit organisations | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_real_business.observations.value | Real debt of nonfinancial business | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_real_corporate.observations.value | Real debt of nonfinancial corporate business | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_real_government.observations.value | Real government debt (federal, state and local) | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_real_federal.observations.value | Real federal government debt | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_real_statelocal.observations.value | Real state and local government debt | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_gdp_all.observations.value | Debt of all sectors, including the financial sector and the rest of the world, to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_gdp_total.observations.value | Debt of the domestic nonfinancial sectors to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_gdp_households.observations.value | Household debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_gdp_business.observations.value | Nonfinancial business debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_gdp_corporate.observations.value | Nonfinancial corporate debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_gdp_government.observations.value | Government debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.debt_gdp_federal.observations.value | Federal government debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.corp_debt_networth.observations.value | Nonfinancial corporate debt as a percentage of net worth (historical cost) | Percent | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.corp_debt_equity.observations.value | Nonfinancial corporate debt as a percentage of the market value of equities | Percent | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.corp_assets_real.observations.value | Real total assets of nonfinancial corporations | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.corp_liabilities_real.observations.value | Real total liabilities of nonfinancial corporations | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.corp_networth_real.observations.value | Real net worth of nonfinancial corporations (market value) | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.corp_debt_assets.observations.value | Nonfinancial corporate debt as a percentage of total assets | Percent | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.corp_debt_networth_mv.observations.value | Nonfinancial corporate debt as a percentage of net worth (market value) | Percent | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.corp_q.observations.value | Tobin's q of nonfinancial corporations: market value of equities relative to net worth (market value) | Ratio | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.bis_credit_private.observations.value | Credit to the private nonfinancial sector, all lenders | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
-| indicators.bis_credit_households.observations.value | Credit to households, all lenders | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
-| indicators.bis_credit_nfc.observations.value | Credit to nonfinancial corporations, all lenders | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
-| indicators.bis_credit_trend.observations.value | One-sided HP trend (λ = 400,000) | Percent of GDP | level as published | 1957-07-01 | 2026-04-01 | 276 |
-| indicators.bis_credit_gap.observations.value | Credit-to-GDP gap | Percentage points of GDP | level as published | 1957-07-01 | 2026-04-01 | 276 |
+| indicators.debt_real_total.observations.value | Real debt of the domestic nonfinancial sectors | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_real_households.observations.value | Real debt of households and nonprofit organisations | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_real_business.observations.value | Real debt of nonfinancial business | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_real_corporate.observations.value | Real debt of nonfinancial corporate business | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_real_government.observations.value | Real government debt (federal, state and local) | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_real_federal.observations.value | Real federal government debt | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_real_statelocal.observations.value | Real state and local government debt | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_gdp_all.observations.value | Debt of all sectors, including the financial sector and the rest of the world, to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_gdp_total.observations.value | Debt of the domestic nonfinancial sectors to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_gdp_households.observations.value | Household debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_gdp_business.observations.value | Nonfinancial business debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_gdp_corporate.observations.value | Nonfinancial corporate debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_gdp_government.observations.value | Government debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.debt_gdp_federal.observations.value | Federal government debt to GDP | Percent of GDP | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.corp_debt_networth.observations.value | Nonfinancial corporate debt as a percentage of net worth (historical cost) | Percent | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.corp_debt_equity.observations.value | Nonfinancial corporate debt as a percentage of the market value of equities | Percent | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.corp_assets_real.observations.value | Real total assets of nonfinancial corporations | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.corp_liabilities_real.observations.value | Real total liabilities of nonfinancial corporations | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.corp_networth_real.observations.value | Real net worth of nonfinancial corporations (market value) | Billions of 2017 dollars (deflated by the GDP price index) | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.corp_debt_assets.observations.value | Nonfinancial corporate debt as a percentage of total assets | Percent | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.corp_debt_networth_mv.observations.value | Nonfinancial corporate debt as a percentage of net worth (market value) | Percent | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.corp_q.observations.value | Tobin's q of nonfinancial corporations: market value of equities relative to net worth (market value) | Ratio | level as published | 1950-01-01 | 2026-04-01 | 306 |
+| indicators.bis_credit_private.observations.value | Credit to the private nonfinancial sector, all lenders | Percent of GDP | level as published | 1950-01-01 | 2026-01-01 | 305 |
+| indicators.bis_credit_households.observations.value | Credit to households, all lenders | Percent of GDP | level as published | 1950-01-01 | 2026-01-01 | 305 |
+| indicators.bis_credit_nfc.observations.value | Credit to nonfinancial corporations, all lenders | Percent of GDP | level as published | 1950-01-01 | 2026-01-01 | 305 |
+| indicators.bis_credit_trend.observations.value | One-sided HP trend (λ = 400,000) | Percent of GDP | level as published | 1957-07-01 | 2026-01-01 | 275 |
+| indicators.bis_credit_gap.observations.value | Credit-to-GDP gap | Percentage points of GDP | level as published | 1957-07-01 | 2026-01-01 | 275 |
 | cycles.{filter}.y | Output (real GDP) | Percent deviation from trend | cycle of 100 × log (percent deviation from trend); cycle by {filter} | 1950-01-01 | 2026-07-01 | 307 |
 | cycles.{filter}.debt_real_total | Nonfinancial sectors | Percent deviation from trend | cycle of 100 × log (percent deviation from trend); cycle by {filter} | 1950-01-01 | 2026-07-01 | 307 |
 | cycles.{filter}.debt_real_households | Households | Percent deviation from trend | cycle of 100 × log (percent deviation from trend); cycle by {filter} | 1950-01-01 | 2026-07-01 | 307 |

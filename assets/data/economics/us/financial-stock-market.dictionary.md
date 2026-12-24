@@ -7,7 +7,7 @@ File: https://arthurgalichere.com/assets/data/economics/us/financial-stock-marke
 | path | meaning | units | transformation | first | last | n |
 |---|---|---|---|---|---|---|
 | indicators.sp_price_real.observations.value | Real S&P 500 stock price index | Index, deflated by the GDP price index (2017 = 100) | quarterly average of Shiller's monthly prices (themselves averages of daily closes), divided by the GDP price index | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.sp_price_nominal.observations.value | S&P 500 stock price index (nominal) | Index | level as published | 1950-01-01 | 2026-10-01 | 308 |
+| indicators.sp_price_nominal.observations.value | S&P 500 stock price index (nominal) | Index | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.sp_dividends_real.observations.value | Real S&P 500 dividends (12 months) | Index units, 12-month total, deflated by the GDP price index (2017 = 100) | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.sp_dividends_nominal.observations.value | S&P 500 dividends (12 months, nominal) | Index units, 12-month total | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.sp_earnings_real.observations.value | Real S&P 500 earnings (12 months) | Index units, 12-month total, deflated by the GDP price index (2017 = 100) | level as published | 1950-01-01 | 2026-07-01 | 307 |
