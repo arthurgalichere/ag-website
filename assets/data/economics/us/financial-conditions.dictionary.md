@@ -1,24 +1,24 @@
 # Data dictionary: financial-conditions.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/financial-conditions.json (generated 2026-12-04T01:05:52+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {filter} = hp, hamilton or cf (the filter). First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/financial-conditions.json (generated 2026-12-24T22:58:27+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {filter} = hp, hamilton or cf (the filter). First and last dates marked (varies) differ across those versions.
 
 ## Series
 
 | path | meaning | units | transformation | first | last | n |
 |---|---|---|---|---|---|---|
-| indicators.nfci.observations.value | NFCI | Percentage points | level as published | 1971-04-01 | 2026-07-01 | 222 |
-| indicators.anfci.observations.value | Adjusted NFCI | Percentage points | level as published | 1971-04-01 | 2026-07-01 | 222 |
+| indicators.nfci.observations.value | Chicago Fed National Financial Conditions Index (NFCI) | Index (0 = average financial conditions; positive = tighter than average) | weekly values averaged by month, then by quarter (complete quarters only); the NFCI starts on 8 January 1971, so the first complete quarter is 1971 Q2 | 1971-04-01 | 2026-07-01 | 222 |
+| indicators.anfci.observations.value | Chicago Fed Adjusted National Financial Conditions Index (ANFCI) | Index (0 = average financial conditions; positive = tighter than average) | weekly values averaged by month, then by quarter (complete quarters only) | 1971-04-01 | 2026-07-01 | 222 |
 | indicators.nfci_risk.observations.value | NFCI risk subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-04-01 | 2026-07-01 | 222 |
 | indicators.nfci_credit.observations.value | NFCI credit subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-04-01 | 2026-07-01 | 222 |
 | indicators.nfci_leverage.observations.value | NFCI leverage subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-04-01 | 2026-07-01 | 222 |
 | indicators.nfci_nonfin_leverage.observations.value | NFCI nonfinancial leverage subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-04-01 | 2026-07-01 | 222 |
-| indicators.stlfsi.observations.value | St. Louis Fed stress index | Percentage points | level as published | 1994-01-01 | 2026-07-01 | 131 |
-| indicators.kcfsi.observations.value | Kansas City Fed stress index | Percentage points | level as published | 1990-04-01 | 2026-07-01 | 146 |
-| indicators.vix.observations.value | VIX | Percentage points | level as published | 1990-01-01 | 2026-07-01 | 147 |
-| indicators.baa_aaa.observations.value | Baa minus Aaa | Percentage points | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.baa_10y.observations.value | Baa minus 10-year Treasury | Percentage points | level as published | 1953-04-01 | 2026-07-01 | 294 |
-| indicators.term_spread.observations.value | Term spread | Percentage points | level as published | 1953-04-01 | 2026-07-01 | 294 |
-| indicators.gz_spread.observations.value | GZ credit spread | Percentage points | level as published | 1973-01-01 | 2026-07-01 | 215 |
+| indicators.stlfsi.observations.value | St. Louis Fed Financial Stress Index | Index (0 = normal; positive = above-average stress) | level as published | 1994-01-01 | 2026-07-01 | 131 |
+| indicators.kcfsi.observations.value | Kansas City Financial Stress Index | Index (0 = normal; positive = above-average stress) | level as published | 1990-04-01 | 2026-07-01 | 146 |
+| indicators.vix.observations.value | CBOE Volatility Index (VIX), quarterly average | Percent (annualised implied volatility) | level as published | 1990-01-01 | 2026-07-01 | 147 |
+| indicators.baa_aaa.observations.value | Moody's Baa minus Aaa corporate bond yield | Percentage points | difference of monthly yields, average of the quarter's three monthly values (complete quarters only) | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.baa_10y.observations.value | Moody's Baa corporate bond yield minus the 10-year Treasury yield | Percentage points | difference of monthly yields, average of the quarter's three monthly values (complete quarters only); from 1953 Q2, when the 10-year yield starts | 1953-04-01 | 2026-07-01 | 294 |
+| indicators.term_spread.observations.value | 10-year Treasury yield minus the 3-month Treasury bill rate | Percentage points | level as published | 1953-04-01 | 2026-07-01 | 294 |
+| indicators.gz_spread.observations.value | Gilchrist–Zakrajšek credit spread | Percentage points | level as published | 1973-01-01 | 2026-07-01 | 215 |
 | indicators.ebp.observations.value | Excess bond premium | Percentage points | level as published | 1973-01-01 | 2026-07-01 | 215 |
 | cycles.{filter}.y | Output (real GDP) | Percent deviation from trend | cycle of 100 × log (percent deviation from trend); cycle by {filter} | 1950-01-01 | 2026-07-01 | 307 |
 | cycles.{filter}.nfci | NFCI | Percentage points | cycle of the level (deviation from trend, in the units shown); cycle by {filter} | 1971-04-01 (varies) | 2026-07-01 | 211–222 |
@@ -41,7 +41,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | dashboard | str: financial-financial-conditions |
 | title | str: Financial Conditions and Stress |
 | country | values: code = US, name = United States |
-| generated_at_utc | str: 2026-12-04T01:05:52+00:00 |
+| generated_at_utc | str: 2026-12-24T22:58:27+00:00 |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | indicators.nfci.estimates | list:  |
 | indicators.anfci.estimates | list:  |

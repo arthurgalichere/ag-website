@@ -1,6 +1,6 @@
 # Data dictionary: nominal NIPA series and price indexes
 
-Files: us-nipa-nominal-prices.csv and .mat (generated 2026-12-24T10:39:17+00:00 UTC), 1947Q1 to 2026Q3, quarterly, seasonally adjusted. Source: BEA, National Income and Product Accounts, via FRED; author's calculations. Dates are the first day of the quarter.
+Files: us-nipa-nominal-prices.csv and .mat (generated 2026-12-24T23:04:54+00:00 UTC), 1947Q1 to 2026Q3, quarterly, seasonally adjusted. Source: BEA, National Income and Product Accounts, via FRED; author's calculations. Dates are the first day of the quarter.
 
 Real value = nominal value / price index × 100, in 2017 dollars. Real components do not add up; for a sum of components use the aggregates below, whose price is a Fisher index. Test on total PCE: the Fisher index of its three components against BEA's own deflator, quarterly inflation: correlation 0.99999, mean difference +0.00027, largest 0.014 percentage points.
 

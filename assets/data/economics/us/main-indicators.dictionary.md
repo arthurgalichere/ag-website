@@ -35,8 +35,8 @@ File: https://arthurgalichere.com/assets/data/economics/us/main-indicators.json 
 | indicators.capital_services.observations.value | Capital input (capital services): business sector (FRBSF quarterly_tfp.xlsx: dk) | Index, 2017 = 100 | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.ky_private_nonres.observations.value | Capital-output ratio: private nonresidential fixed assets (K1NTOTL1ES000 / GDPA) | Year-end current-cost net stock / annual nominal GDP | level as published | 1950-01-01 | 2024-01-01 | 75 |
 | indicators.ky_private.observations.value | Capital-output ratio: all private fixed assets (including housing) (K1PTOTL1ES000 / GDPA) | Year-end current-cost net stock / annual nominal GDP | level as published | 1950-01-01 | 2024-01-01 | 75 |
-| indicators.inflation_gdp_deflator.observations.value | Inflation: GDP deflator (GDPDEF) | Percent, annualised quarterly change | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.inflation_cpi.observations.value | Inflation: consumer price index (all urban consumers) (CPIAUCSL) | Percent, annualised quarterly change | level as published | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.inflation_gdp_deflator.observations.value | Inflation: GDP deflator (GDPDEF) | Percent, annualised quarterly change | log change of the quarterly price index, annualised: 400 × [ln(P_t) − ln(P_{t−1})] | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.inflation_cpi.observations.value | Inflation: consumer price index (all urban consumers) (CPIAUCSL) | Percent, annualised quarterly change | log change, annualised: 400 × Δln of the quarterly average of the monthly index | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.unemployment_rate.observations.value | Unemployment rate (UNRATE) | Percent | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.participation_rate.observations.value | Labour force participation rate (CIVPART) | Percent | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.hours_nonfarm.observations.value | Hours worked: nonfarm business sector (HOANBS) | Index 2017=100 | level as published | 1950-01-01 | 2026-07-01 | 307 |
@@ -45,8 +45,8 @@ File: https://arthurgalichere.com/assets/data/economics/us/main-indicators.json 
 | indicators.real_compensation.observations.value | Real hourly compensation: nonfarm business sector (COMPRNFB) | Index 2017=100 | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.tfp.observations.value | Total factor productivity: business sector (FRBSF quarterly_tfp.xlsx: dtfp) | Index, 2017 = 100 | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.tfp_util.observations.value | Utilization-adjusted total factor productivity: business sector (FRBSF quarterly_tfp.xlsx: dtfp_util) | Index, 2017 = 100 | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.fedfunds.observations.value | Effective federal funds rate (FEDFUNDS) | Percent | level as published | 1954-07-01 | 2026-07-01 | 289 |
-| indicators.tbill_3m.observations.value | 3-month Treasury bill rate (secondary market) (TB3MS) | Percent | level as published | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.fedfunds.observations.value | Effective federal funds rate (FEDFUNDS) | Percent | average of the quarter's three monthly values (complete quarters only); not a point value | 1954-07-01 | 2026-07-01 | 289 |
+| indicators.tbill_3m.observations.value | 3-month Treasury bill rate (secondary market) (TB3MS) | Percent | average of the quarter's three monthly values (complete quarters only) | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.real_rate_tbill.observations.value | Ex-post real 3-month T-bill rate (TB3MS, GDPDEF) | Percentage points, annual rate | level as published | 1950-01-01 | 2026-04-01 | 306 |
 | indicators.real_rate_fedfunds.observations.value | Ex-post real federal funds rate (FEDFUNDS, GDPDEF) | Percentage points, annual rate | level as published | 1954-07-01 | 2026-04-01 | 288 |
 | indicators.capital_stock_quarterly.observations.value | Quarterly real net stock of private nonresidential fixed assets (by asset type, benchmarked to BEA) (BEA FAAt101/FAAt102 lines 4-7; investment by type) | Index, 2017 = 100 (end of quarter) | level as published | 1950-01-01 | 2026-07-01 | 307 |

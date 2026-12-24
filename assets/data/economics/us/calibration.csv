@@ -17,11 +17,11 @@ target,pd,40.14128697,,ratio,-,,mean (arithmetic),1950 Q1–2026 Q3,,Price–div
 target,pd_sd,0.4552873381,,log,-,,sd of ln(P/D),1950 Q1–2026 Q3,,Volatility of the log price–dividend ratio,,
 target,pd_ar1,0.9907955614,,autocorr,Q,,first-order autocorrelation of ln(P/D),1950 Q1–2026 Q3,,Persistence of the log price–dividend ratio (quarterly),,
 target,dp,3.053966808,,pct,-,0.00763491702,mean (arithmetic),1950 Q1–2026 Q3,,Dividend yield (percent),smd: known_miss; stock: untargeted,
-target,ret,8.693108007,,pct_y,Q,0.02173277002,mean of quarterly returns x 4 (arithmetic),1950 Q1–2026 Q3,rbc lag stock smd lsm,Real stock return (percent a year),smd: targeted; rbc: targeted; lag: targeted; stock: targeted; lsm: targeted,"Galichère, stock-market dynamics (2026) 8.692 (Q, targeted)"
-target,ret_sd,11.7558209,,pct_y,Q,0.0587791045,sd of quarterly returns x 2,1950 Q1–2026 Q3,,Volatility of the real stock return (percent a year),,
+target,ret,8.692528723,,pct_y,Q,0.02173132181,mean of quarterly returns x 4 (arithmetic),1950 Q1–2026 Q3,rbc lag stock smd lsm,Real stock return (percent a year),smd: targeted; rbc: targeted; lag: targeted; stock: targeted; lsm: targeted,"Galichère, stock-market dynamics (2026) 8.692 (Q, targeted)"
+target,ret_sd,11.75570296,,pct_y,Q,0.0587785148,sd of quarterly returns x 2,1950 Q1–2026 Q3,,Volatility of the real stock return (percent a year),,
 target,premium,7.845282932,,pct_y,Q,0.01961320733,mean of quarterly excess returns x 4 (arithmetic),1950 Q1–2026 Q3,,Equity premium (percent a year),,
-target,d_y,3.834980945,,pct,-,,mean of quarterly ratios,1950 Q1–2026 Q3,,Dividends as a share of output (percent),stock: untargeted,
-target,g_dividends,4.122119954,3.047753277,pct_y,Q,0.01030529989,mean log growth x 400,1950 Q2–2026 Q3,,Growth of real corporate dividends (percent a year),,
+target,d_y,3.834970684,,pct,-,,mean of quarterly ratios,1950 Q1–2026 Q3,,Dividends as a share of output (percent),stock: untargeted,
+target,g_dividends,4.121410232,3.047044596,pct_y,Q,0.01030352558,mean log growth x 400,1950 Q2–2026 Q3,,Growth of real corporate dividends (percent a year),,
 target,nk_infl,3.1712,,pct_y,Q,0.007928,mean,1954 Q3–2026 Q3,,"Inflation, NK sample (percent a year)",,
 target,nk_ff,4.5939,,pct_y,Q,0.01148475,mean,1954 Q3–2026 Q3,,"Federal funds rate, NK sample (percent a year)",,
 target,s_surv,97.698,,pct_q,Q,0.97698,mean over years of (1 - exit)^(1/4),1979–2023,smd,Firm survival rate (per quarter),smd: targeted,"Galichère, stock-market dynamics (2026) 97.698 (Q, targeted)"
@@ -33,26 +33,26 @@ target,eps_bds,0.638199,,pct_q,Q,0.00638199,mean over years of 1 - (1 - x)^(1/4)
 target,m_data_bds,3.98655,,ratio,-,,inverse of the mean ratio,1979–2023,,Average firm relative to a startup,,
 target,startup_q,2.59092,,pct_q,Q,0.0259092,annual mean converted to a quarter,1979–2023,,Firm startup rate (per quarter),,
 target,est_death_q,2.93636,,pct_q,Q,0.0293636,mean,1992 Q3–2025 Q2,,Establishment death rate (per quarter),,
-target,iss_gross,0.327075,,pct_q,Q,0.00327075,mean of quarterly ratios,1958 Q1–2010 Q4,,Gross equity issues / market value: cash raised by all issuers (per quarter),,
-target,eps_ipo,0.346329,,pct_q,Q,0.00346329,mean over years of 1 - (1 - x)^(1/4),1980–2025,,"Entrant share of market value, IPOs (per quarter)",,
-target,eps_ipo_listed,0.32427,,pct_q,Q,0.0032427,mean over years of 1 - (1 - x)^(1/4),1980–2025,,"Entrant share of market value, IPOs, listed firms only (per quarter)",,
-target,eps_ipo_offer,0.29339,,pct_q,Q,0.0029339,mean over years of 1 - (1 - x)^(1/4),1980–2025,,"Entrant share of market value, IPOs at the offer price (per quarter)",,
+target,iss_gross,0.326981,,pct_q,Q,0.00326981,mean of quarterly ratios,1958 Q1–2010 Q4,,Gross equity issues / market value: cash raised by all issuers (per quarter),,
+target,eps_ipo,0.370176,,pct_q,Q,0.00370176,mean over years of 1 - (1 - x)^(1/4),1980–2026,,"Entrant share of market value, IPOs (per quarter)",,
+target,eps_ipo_listed,0.350488,,pct_q,Q,0.00350488,mean over years of 1 - (1 - x)^(1/4),1980–2026,,"Entrant share of market value, IPOs, listed firms only (per quarter)",,
+target,eps_ipo_offer,0.31322,,pct_q,Q,0.0031322,mean over years of 1 - (1 - x)^(1/4),1980–2026,,"Entrant share of market value, IPOs at the offer price (per quarter)",,
 target,rho_sent_orth,0.931216,,autocorr,Q,,AR(1) of end-of-quarter values,1965 Q3–2025 Q4,smd,Persistence of sentiment (quarterly AR(1)),smd: targeted,"Galichère, stock-market dynamics (2026) 0.93 (Q, from_data)"
 target,eq_share,14.1035,,pct,-,,mean,1958 Q4–2025 Q4,,Equity share of new issues,,
-target,iss_net,-0.155675,,pct_q,Q,-0.00155675,mean of quarterly ratios,1952 Q1–2026 Q2,,Net equity issuance / market value (per quarter),,
+target,iss_net,-0.155903,,pct_q,Q,-0.00155903,mean of quarterly ratios,1952 Q1–2026 Q3,,Net equity issuance / market value (per quarter),,
 target,U_mean,5.672039474,,pct,-,,mean of quarterly averages,1951 Q1–2026 Q4,lsm,Unemployment rate (percent),lsm: targeted,"Kirsanova, Masst and Nolan (2024 draft) 0.93 (-, targeted)"
 target,pH_q,0.75937477,,share,Q,0.75937477,mean of quarterly probabilities,1951 Q1–2026 Q3,lsm,Job-finding probability over a quarter,lsm: targeted,"Hornstein, Krusell and Violante (2005) 1.35 (Q, targeted); Kirsanova, Masst and Nolan (2024 draft) 0.28 (Q, targeted)"
 target,s_q,0.2069501136,,share,Q,0.2069501136,mean of quarterly probabilities,1951 Q1–2026 Q3,,"Separation probability, model concept (per quarter)",lsm: implied,"Hornstein, Krusell and Violante (2005) 0.1 (Q, targeted)"
 target,pJ_dfh,0.9422119526,,share,Q,0.9422119526,mean of quarterly probabilities,2001 Q1–2026 Q3,,Vacancy-filling probability over a quarter (DFH method),lsm: targeted,"Kirsanova, Masst and Nolan (2024 draft) 0.9907 (Q, from_literature); Davis, Faberman and Haltiwanger (2013) 0.052 (D, estimated)"
 target,pJ_dhi_78,0.9724906665,,share,Q,0.9724906665,mean of quarterly probabilities,2001 Q1–2018 Q1,,Vacancy-filling probability from the mean vacancy duration,lsm: check,
 target,h_share_112,0.311086606,,share,-,,mean of quarterly ratios,1964 Q1–2026 Q3,lsm,Hours per worker (share of discretionary time),lsm: targeted,"Kirsanova, Masst and Nolan (2024 draft) 0.3418 (-, targeted)"
-target,repl_ratio_eff,0.1108238054,,ratio,-,,mean of quarterly ratios,1951 Q1–2026 Q3,lsm,Effective unemployment-insurance replacement ratio,lsm: targeted,"Kirsanova, Masst and Nolan (2024 draft) 0.19 (-, from_data)"
-target,labour_share_nfc,0.618770049,,share,-,,mean of quarterly ratios,1951 Q1–2026 Q3,,Labour share of nonfinancial corporations,lsm: check,
-target,omega_reg,0.6745261369,,share,-,,1 - OLS slope of ln p^H on ln(v/u),1951 Q1–2026 Q3,,"Matching elasticity, regression (descriptive)",lsm: check,"Barnichon (2010) 0.58 (M, estimated)"
-target,mu_reg,0.5329408206,,none,-,,OLS coefficient on detrended log output,1951 Q1–2026 Q3,,"Cyclicality of matching efficiency, regression",lsm: check,
-parameter,beta,0.9836378036,,ratio,Q,,,,rbc lag stock lsm,Discount factor (per quarter),,"King and Rebelo (1999) 0.98795 (Q, targeted); Galichère, stock-market dynamics (2026) 0.98271 (Q, implied); Aoki and Nikolov (2015) 0.958 (A, calibrated)"
+target,repl_ratio_eff,0.1108237909,,ratio,-,,mean of quarterly ratios,1951 Q1–2026 Q3,lsm,Effective unemployment-insurance replacement ratio,lsm: targeted,"Kirsanova, Masst and Nolan (2024 draft) 0.19 (-, from_data)"
+target,labour_share_nfc,0.6187685225,,share,-,,mean of quarterly ratios,1951 Q1–2026 Q3,,Labour share of nonfinancial corporations,lsm: check,
+target,omega_reg,0.6745256447,,share,-,,1 - OLS slope of ln p^H on ln(v/u),1951 Q1–2026 Q3,,"Matching elasticity, regression (descriptive)",lsm: check,"Barnichon (2010) 0.58 (M, estimated)"
+target,mu_reg,0.5329377649,,none,-,,OLS coefficient on detrended log output,1951 Q1–2026 Q3,,"Cyclicality of matching efficiency, regression",lsm: check,
+parameter,beta,0.9836391978,,ratio,Q,,,,rbc lag stock lsm,Discount factor (per quarter),,"King and Rebelo (1999) 0.98795 (Q, targeted); Galichère, stock-market dynamics (2026) 0.98271 (Q, implied); Aoki and Nikolov (2015) 0.958 (A, calibrated)"
 parameter,sigma,1.0,,none,-,,,,rbc lag stock lsm,Relative risk aversion (inverse of the intertemporal elasticity of substitution),,"King and Rebelo (1999) 1 (-, set); King and Rebelo (1999) 3 (-, from_literature); Galichère, stock-market dynamics (2026) 1 (-, from_literature)"
-parameter,theta,3.3930917896,,none,-,,,,rbc lag stock,Weight of leisure in utility,,"King and Rebelo (1999) 3.48 (-, targeted); Galichère, stock-market dynamics (2026) 3.547068 (-, targeted)"
+parameter,theta,3.3931204343,,none,-,,,,rbc lag stock,Weight of leisure in utility,,"King and Rebelo (1999) 3.48 (-, targeted); Galichère, stock-market dynamics (2026) 3.547068 (-, targeted)"
 parameter,alpha,0.3333333333,,share,-,,,,rbc lag stock lsm,Capital’s share of income,,"King and Rebelo (1999) 0.3333 (-, set); Galichère, stock-market dynamics (2026) 0.3333 (-, from_literature)"
 parameter,delta,0.025,,net_rate_q,Q,,,,rbc lag stock lsm,Depreciation rate (per quarter),,"King and Rebelo (1999) 0.025 (Q, set); Galichère, stock-market dynamics (2026) 0.025 (Q, from_literature)"
 parameter,g_x,0.005014977763,,net_rate_q,Q,,,,rbc lag stock lsm,Trend growth of labour-augmenting technology (per quarter),,"King and Rebelo (1999) 0.004 (Q, targeted); Galichère, stock-market dynamics (2026) 0.004064 (Q, estimated)"
@@ -69,36 +69,36 @@ parameter,nk_xi,0.7,,share,Q,,,,nk,Probability of not resetting the price (Calvo
 parameter,nk_omega,75.0,,none,-,,,,nk,Price-adjustment cost (Rotemberg),,
 parameter,nk_phi_pi,1.5,,none,Q,,,,nk,Policy response to inflation,,
 parameter,nk_phi_y,0.125,,none,Q,,,,nk,Policy response to the output gap (quarterly rates),,
-parameter,nk_rho_a,0.7382997074163256,,autocorr,Q,,,,nk,Persistence of technology,,
-parameter,nk_rho_th,0.8155139759894688,,autocorr,Q,,,,nk,Persistence of the weight on the disutility of labour,,
-parameter,nk_rho_z,0.8764676026105725,,autocorr,Q,,,,nk,Persistence of the discount factor (demand),,
-parameter,nk_sd_a,0.7522296623553304,,lp100_q,Q,,,,nk,Technology shock (percent),,
-parameter,nk_sd_th,5.918961155675563,,lp100_q,Q,,,,nk,Labour-preference shock (percent),,
-parameter,nk_sd_z,1.7536711761340902,,lp100_q,Q,,,,nk,Demand shock (percent),,
-parameter,nk_sd_nu,3.1940488646401803,,pp_y,Q,,,,nk,"Monetary policy shock (percentage points, annual rate)",,
-parameter,lsm_theta,1.36053186,,none,-,,,,lsm,Weight of leisure in utility (labour search),,"Galichère, RBC with labour search (draft, 2026) 3.48 (-, set)"
+parameter,nk_rho_a,0.7383213245344677,,autocorr,Q,,,,nk,Persistence of technology,,
+parameter,nk_rho_th,0.8158890754762504,,autocorr,Q,,,,nk,Persistence of the weight on the disutility of labour,,
+parameter,nk_rho_z,0.8765073985145366,,autocorr,Q,,,,nk,Persistence of the discount factor (demand),,
+parameter,nk_sd_a,0.7529114003458122,,lp100_q,Q,,,,nk,Technology shock (percent),,
+parameter,nk_sd_th,5.91366094206003,,lp100_q,Q,,,,nk,Labour-preference shock (percent),,
+parameter,nk_sd_z,1.7528769071937327,,lp100_q,Q,,,,nk,Demand shock (percent),,
+parameter,nk_sd_nu,3.194017639404845,,pp_y,Q,,,,nk,"Monetary policy shock (percentage points, annual rate)",,
+parameter,lsm_theta,1.360543656,,none,-,,,,lsm,Weight of leisure in utility (labour search),,"Galichère, RBC with labour search (draft, 2026) 3.48 (-, set)"
 parameter,lsm_s,0.1897639893,,share,Q,,,,lsm,Separation probability (per quarter),,"Galichère, RBC with labour search (draft, 2026) 0.12 (Q, set)"
 parameter,lsm_m,0.8066591204,,none,Q,,,,lsm,Matching efficiency (scale of the matching function),,"Galichère, RBC with labour search (draft, 2026) 0.66 (Q, set)"
 parameter,lsm_omega,0.72,,share,-,,,,lsm,Elasticity of matches with respect to searchers,lsm: set,"Galichère, RBC with labour search (draft, 2026) 0.72 (-, from_literature); Hornstein, Krusell and Violante (2005) 0.72 (-, targeted); Kirsanova, Masst and Nolan (2024 draft) 0.7 (-, set); Petrongolo and Pissarides (2001)  (-, from_literature)"
 parameter,lsm_varsig,0.72,,share,-,,,,lsm,Bargaining share of workers,lsm: set,"Galichère, RBC with labour search (draft, 2026) 0.72 (-, set); Hornstein, Krusell and Violante (2005) 0.72 (-, set); Hornstein, Krusell and Violante (2005) 0.05 (-, targeted)"
-parameter,lsm_b,0.05951306603,,ratio,-,,,,lsm,Unemployment benefit,,"Galichère, RBC with labour search (draft, 2026) 0.1 (-, set); Hornstein, Krusell and Violante (2005) 0.4 (-, targeted); Hornstein, Krusell and Violante (2005) 0.95 (-, targeted)"
-parameter,lsm_kappa,0.07832834416,,ratio,Q,,,,lsm,Vacancy posting cost (per quarter),,"Galichère, RBC with labour search (draft, 2026) 0.06 (Q, set); Kirsanova, Masst and Nolan (2024 draft) 0.5 (Q, set)"
+parameter,lsm_b,0.05951398931,,ratio,-,,,,lsm,Unemployment benefit,,"Galichère, RBC with labour search (draft, 2026) 0.1 (-, set); Hornstein, Krusell and Violante (2005) 0.4 (-, targeted); Hornstein, Krusell and Violante (2005) 0.95 (-, targeted)"
+parameter,lsm_kappa,0.07832962016,,ratio,Q,,,,lsm,Vacancy posting cost (per quarter),,"Galichère, RBC with labour search (draft, 2026) 0.06 (Q, set); Kirsanova, Masst and Nolan (2024 draft) 0.5 (Q, set)"
 parameter,lsm_mu,0.0,,none,-,,,,lsm,Cyclicality of matching efficiency,,"Galichère, RBC with labour search (draft, 2026) 0 (-, set)"
-implied,beta_ret,0.9836378036,,ratio,Q,,,,rbc lag stock lsm,"Discount factor, from the real stock return",rbc: implied; lag: implied; stock: implied; lsm: implied,
+implied,beta_ret,0.9836391978,,ratio,Q,,,,rbc lag stock lsm,"Discount factor, from the real stock return",rbc: implied; lag: implied; stock: implied; lsm: implied,
 implied,beta_r_bill,1.002757415,,ratio,Q,,,,,"Discount factor, from the real Treasury bill rate",,
 implied,delta,0.01485521402,,net_rate_q,Q,,,,,Depreciation rate (per quarter),,"King and Rebelo (1999) 0.025 (Q, set); Galichère, stock-market dynamics (2026) 0.025 (Q, from_literature)"
-implied,alpha,0.320026686,,share,-,,,,,Capital’s share of income,,"King and Rebelo (1999) 0.3333 (-, set); Galichère, stock-market dynamics (2026) 0.3333 (-, from_literature)"
+implied,alpha,0.3200140188,,share,-,,,,,Capital’s share of income,,"King and Rebelo (1999) 0.3333 (-, set); Galichère, stock-market dynamics (2026) 0.3333 (-, from_literature)"
 implied,kappa_bds,0.9832551244,,ratio,Q,,,,smd,"Relative cohort value, all firms, BDS employment share of startups",smd: implied,"Galichère, stock-market dynamics (2026) 0.983255 (Q, implied)"
 implied,m_bds,3.607025395,,ratio,-,,,,smd,"Average firm relative to an entrant, all firms, BDS employment share of startups",,
-implied,kappa_ipo,0.9803753241,,ratio,Q,,,,,"Relative cohort value, IPOs over all nonfinancial corporate equities",,
-implied,m_ipo,6.646858912,,ratio,-,,,,,"Average firm relative to an entrant, IPOs over all nonfinancial corporate equities",,
-implied,kappa_ipo_listed,0.9801583595,,ratio,Q,,,,,"Relative cohort value, IPOs over listed companies",,
-implied,m_ipo_listed,7.09902242,,ratio,-,,,,,"Average firm relative to an entrant, IPOs over listed companies",,
-implied,kappa_iss,0.9801859432,,ratio,Q,,,,,"Relative cohort value, gross equity issues, for comparison",,
-implied,kappa_dp,0.9682661333,,ratio,Q,,,,,"Relative cohort value, from the dividend yield",,
+implied,kappa_ipo,0.9806099828,,ratio,Q,,,,,"Relative cohort value, IPOs over all nonfinancial corporate equities",,
+implied,m_ipo,6.218663555,,ratio,-,,,,,"Average firm relative to an entrant, IPOs over all nonfinancial corporate equities",,
+implied,kappa_ipo_listed,0.9804162413,,ratio,Q,,,,,"Relative cohort value, IPOs over listed companies",,
+implied,m_ipo_listed,6.567985209,,ratio,-,,,,,"Average firm relative to an entrant, IPOs over listed companies",,
+implied,kappa_iss,0.9801850188,,ratio,Q,,,,,"Relative cohort value, gross equity issues, for comparison",,
+implied,kappa_dp,0.968267516,,ratio,Q,,,,,"Relative cohort value, from the dividend yield",,
 implied,lsm_x,0.8059489883,,ratio,-,,,,,"Labour-market tightness in the model, v/u",,
-implied,lsm_hire_cost,0.1548071695,,ratio,-,,,,,"Hiring cost per hire, share of a quarterly wage",lsm: check,
-implied,lsm_hiring_share,0.01898778104,,ratio,-,,,,,"Hiring costs, share of output",,
-implied,lsm_labour_share,0.6463523664,,ratio,-,,,,,Labour share in the model,lsm: check,
-implied,lsm_z_mpl,0.6575969412,,ratio,-,,,,,Outside option of workers relative to the marginal product,lsm: check,
-implied,lsm_surplus,0.3424030588,,ratio,-,,,,,"Fundamental surplus fraction (Ljungqvist and Sargent, 2017)",,
+implied,lsm_hire_cost,0.1548072694,,ratio,-,,,,,"Hiring cost per hire, share of a quarterly wage",lsm: check,
+implied,lsm_hiring_share,0.01898779615,,ratio,-,,,,,"Hiring costs, share of output",,
+implied,lsm_labour_share,0.6463524633,,ratio,-,,,,,Labour share in the model,lsm: check,
+implied,lsm_z_mpl,0.6575969432,,ratio,-,,,,,Outside option of workers relative to the marginal product,lsm: check,
+implied,lsm_surplus,0.3424030568,,ratio,-,,,,,"Fundamental surplus fraction (Ljungqvist and Sargent, 2017)",,

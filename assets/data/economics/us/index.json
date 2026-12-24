@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T22:40:36+00:00",
+  "generated_at_utc": "2026-12-24T23:04:53+00:00",
   "site": "https://arthurgalichere.com",
   "files": {
     "banks-credit": {
@@ -31,7 +31,7 @@
           "url": "/downloads/economics/us/us-banks-credit.mat"
         }
       ],
-      "generated_at_utc": "2026-12-04T01:08:24+00:00"
+      "generated_at_utc": "2026-12-24T23:02:31+00:00"
     },
     "business-cycles": {
       "json": "/assets/data/economics/us/business-cycles.json",
@@ -75,7 +75,7 @@
           "url": "/downloads/economics/us/us-business-dynamics-survival.csv"
         }
       ],
-      "generated_at_utc": "2026-12-04T01:08:04+00:00"
+      "generated_at_utc": "2026-12-24T23:02:11+00:00"
     },
     "calibration": {
       "json": "/assets/data/economics/us/calibration.json",
@@ -93,7 +93,7 @@
         }
       ],
       "downloads": [],
-      "generated_at_utc": "2026-12-10T22:40:36+00:00"
+      "generated_at_utc": "2026-12-24T23:04:53+00:00"
     },
     "financial-banking": {
       "json": "/assets/data/economics/us/financial-banking.json",
@@ -115,7 +115,7 @@
           "url": "/downloads/economics/us/us-financial-banking.mat"
         }
       ],
-      "generated_at_utc": "2026-12-04T01:05:52+00:00"
+      "generated_at_utc": "2026-12-24T22:58:27+00:00"
     },
     "financial-conditions": {
       "json": "/assets/data/economics/us/financial-conditions.json",
@@ -137,12 +137,12 @@
           "url": "/downloads/economics/us/us-financial-conditions.mat"
         }
       ],
-      "generated_at_utc": "2026-12-04T01:05:52+00:00"
+      "generated_at_utc": "2026-12-24T22:58:27+00:00"
     },
     "financial-debt-leverage": {
       "json": "/assets/data/economics/us/financial-debt-leverage.json",
-      "json_kb": 331,
-      "sample": "1950 Q1–2026 Q2",
+      "json_kb": 332,
+      "sample": "1950 Q1–2026 Q3",
       "dictionary": "/assets/data/economics/us/financial-debt-leverage.dictionary.md",
       "summaries": [],
       "downloads": [
@@ -159,7 +159,7 @@
           "url": "/downloads/economics/us/us-financial-debt-leverage.mat"
         }
       ],
-      "generated_at_utc": "2026-12-04T01:05:52+00:00"
+      "generated_at_utc": "2026-12-24T22:58:27+00:00"
     },
     "financial-stock-market": {
       "json": "/assets/data/economics/us/financial-stock-market.json",
@@ -181,7 +181,7 @@
           "url": "/downloads/economics/us/us-financial-stock-market.mat"
         }
       ],
-      "generated_at_utc": "2026-12-04T01:05:52+00:00"
+      "generated_at_utc": "2026-12-24T22:58:27+00:00"
     },
     "financial-stock-market-cycles": {
       "json": "/assets/data/economics/us/financial-stock-market-cycles.json",
@@ -199,12 +199,12 @@
           "url": "/downloads/economics/us/us-financial-stock-market-cycles.mat"
         }
       ],
-      "generated_at_utc": "2026-12-04T01:05:52+00:00"
+      "generated_at_utc": "2026-12-24T22:58:27+00:00"
     },
     "investor-sentiment": {
       "json": "/assets/data/economics/us/investor-sentiment.json",
       "json_kb": 81,
-      "sample": "1965 Q3–2025 Q4; 1980–2025 (annual data)",
+      "sample": "1965 Q3–2025 Q4; 1980–2026 (annual data)",
       "dictionary": "/assets/data/economics/us/investor-sentiment.dictionary.md",
       "summaries": [],
       "downloads": [
@@ -225,7 +225,7 @@
           "url": "/downloads/economics/us/us-investor-sentiment.mat"
         }
       ],
-      "generated_at_utc": "2026-12-04T01:08:12+00:00"
+      "generated_at_utc": "2026-12-24T23:02:19+00:00"
     },
     "labour-market": {
       "json": "/assets/data/economics/us/labour-market.json",
@@ -256,7 +256,7 @@
           "url": "/downloads/economics/us/us-labour-market.mat"
         }
       ],
-      "generated_at_utc": "2026-12-10T22:38:43+00:00"
+      "generated_at_utc": "2026-12-24T23:03:21+00:00"
     },
     "main-indicators": {
       "json": "/assets/data/economics/us/main-indicators.json",
@@ -280,6 +280,18 @@
         {
           "label": "Capital stock (CSV)",
           "url": "/downloads/economics/us/us-capital-stock-quarterly.csv"
+        },
+        {
+          "label": "Nominal series and price indexes (CSV)",
+          "url": "/downloads/economics/us/us-nipa-nominal-prices.csv"
+        },
+        {
+          "label": "Nominal series and price indexes (MATLAB .mat)",
+          "url": "/downloads/economics/us/us-nipa-nominal-prices.mat"
+        },
+        {
+          "label": "Dictionary of the nominal series and price indexes",
+          "url": "/downloads/economics/us/us-nipa-nominal-prices.dictionary.md"
         }
       ],
       "generated_at_utc": "2026-12-10T22:36:42+00:00"
@@ -291,7 +303,7 @@
       "dictionary": "/assets/data/economics/us/nk-model.dictionary.md",
       "summaries": [],
       "downloads": [],
-      "generated_at_utc": "2026-12-04T01:09:20+00:00"
+      "generated_at_utc": "2026-12-24T23:03:21+00:00"
     },
     "nk-shocks": {
       "json": "/assets/data/economics/us/nk-shocks.json",
@@ -309,7 +321,7 @@
           "url": "/downloads/economics/us/us-nk-shocks.mat"
         }
       ],
-      "generated_at_utc": "2026-12-04T01:09:20+00:00"
+      "generated_at_utc": "2026-12-24T23:03:21+00:00"
     },
     "rbc-model": {
       "json": "/assets/data/economics/us/rbc-model.json",
@@ -343,7 +355,7 @@
           "url": "/downloads/economics/us/us-rbc-technology-shocks-hp-filtered.mat"
         }
       ],
-      "generated_at_utc": "2026-12-10T22:36:42+00:00"
+      "generated_at_utc": "2026-12-24T23:03:07+00:00"
     },
     "rbc-model-it-lag": {
       "json": "/assets/data/economics/us/rbc-model-it-lag.json",
@@ -352,7 +364,7 @@
       "dictionary": "/assets/data/economics/us/rbc-model-it-lag.dictionary.md",
       "summaries": [],
       "downloads": [],
-      "generated_at_utc": "2026-12-10T22:36:42+00:00"
+      "generated_at_utc": "2026-12-24T23:03:07+00:00"
     },
     "rbc-model-stock-market": {
       "json": "/assets/data/economics/us/rbc-model-stock-market.json",
@@ -370,7 +382,7 @@
           "url": "/downloads/economics/us/us-rbc-stock-market.mat"
         }
       ],
-      "generated_at_utc": "2026-12-10T22:38:43+00:00"
+      "generated_at_utc": "2026-12-24T23:03:20+00:00"
     }
   },
   "sources_from_kept_copy": {},

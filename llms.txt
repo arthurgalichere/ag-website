@@ -15,7 +15,7 @@ Machine-readable index of pages and files: https://arthurgalichere.com/assets/da
 
 - [Main Economic Indicators](https://arthurgalichere.com/economics/main-indicators.html): US macroeconomic aggregates (BEA, BLS, Fed via FRED): real levels, totals and per capita, growth rates, GDP shares, interest rates, HP and CF cycles.
   - data: https://arthurgalichere.com/assets/data/economics/us/main-indicators.json (537 kB); dictionary: https://arthurgalichere.com/assets/data/economics/us/main-indicators.dictionary.md
-  - downloads: Raw data (CSV) https://arthurgalichere.com/downloads/economics/us/us-main-indicators-raw.csv; Clean data (CSV) https://arthurgalichere.com/downloads/economics/us/us-main-indicators-clean.csv; Clean data (MATLAB .mat) https://arthurgalichere.com/downloads/economics/us/us-main-indicators-clean.mat; Capital stock (CSV) https://arthurgalichere.com/downloads/economics/us/us-capital-stock-quarterly.csv
+  - downloads: Raw data (CSV) https://arthurgalichere.com/downloads/economics/us/us-main-indicators-raw.csv; Clean data (CSV) https://arthurgalichere.com/downloads/economics/us/us-main-indicators-clean.csv; Clean data (MATLAB .mat) https://arthurgalichere.com/downloads/economics/us/us-main-indicators-clean.mat; Capital stock (CSV) https://arthurgalichere.com/downloads/economics/us/us-capital-stock-quarterly.csv; Nominal series and price indexes (CSV) https://arthurgalichere.com/downloads/economics/us/us-nipa-nominal-prices.csv; Nominal series and price indexes (MATLAB .mat) https://arthurgalichere.com/downloads/economics/us/us-nipa-nominal-prices.mat; Dictionary of the nominal series and price indexes https://arthurgalichere.com/downloads/economics/us/us-nipa-nominal-prices.dictionary.md
 - [Real Business Cycles](https://arthurgalichere.com/economics/business-cycles.html): Cyclical components of US aggregates (HP 1600, Hamilton, Christiano-Fitzgerald) and their business-cycle statistics.
   - data: https://arthurgalichere.com/assets/data/economics/us/business-cycles.json (400 kB); dictionary: https://arthurgalichere.com/assets/data/economics/us/business-cycles.dictionary.md
   - downloads: Clean data (CSV) https://arthurgalichere.com/downloads/economics/us/us-business-cycles-clean.csv; Clean data (MATLAB .mat) https://arthurgalichere.com/downloads/economics/us/us-business-cycles-clean.mat
@@ -45,4 +45,4 @@ Machine-readable index of pages and files: https://arthurgalichere.com/assets/da
 
 Every source the site downloads is also kept privately as last read; if a source stops publishing or removes data, the site keeps the data it had and says so here.
 
-Latest data update: 2026-12-10T22:40:36+00:00 (UTC).
+Latest data update: 2026-12-24T23:04:53+00:00 (UTC).

@@ -1,6 +1,6 @@
 # Calibration file: lsm — RBC model with labour search frictions (exploratory)
 
-Generated 2026-12-10T22:38:43+00:00 (UTC). Quarterly model. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-lsm.json. Data page: https://arthurgalichere.com/economics/labour-market.html. Calibration page: https://arthurgalichere.com/dsge/calibration.html.
+Generated 2026-12-24T23:03:21+00:00 (UTC). Quarterly model. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-lsm.json. Data page: https://arthurgalichere.com/economics/labour-market.html. Calibration page: https://arthurgalichere.com/dsge/calibration.html.
 
 Per-model calibration file (feedback W56). Shared parameters from the RBC models (decided 3 Dec 2026). Targets: the site's values on four samples, with the roles decided on 3 Dec 2026 22:55 (D1: CPS worker flows; D2: hours per worker; D3: UI benefit only; D4: Hosios; D5: p^J from data, value open, L5; D6: ω from the literature and the regression). The steady state is the proposal computed from these data; the calibration chat chooses the final numbers from them (D7, L15).
 
@@ -8,7 +8,7 @@ Per-model calibration file (feedback W56). Shared parameters from the RBC models
 
 | beta | g_X | alpha | delta | rho_A | sigma_A | rbc-model.json generated |
 |---|---|---|---|---|---|---|
-| 0.9836378 | 0.005014978 | 0.3333 | 0.0250 | 0.976122 | 0.886379 | 2026-12-10T22:36:42+00:00 |
+| 0.9836392 | 0.005014978 | 0.3333 | 0.0250 | 0.976122 | 0.886379 | 2026-12-24T23:03:07+00:00 |
 
 ## Targets and data (sample means of quarterly values)
 
@@ -37,7 +37,7 @@ Samples: full = 1951 Q1 to the latest quarter (default), 1951–2019, 1985–201
 | h_share_96 | alternative | 0.362934 (1964 Q1–2026 Q3) | 0.364126 (1964 Q1–2019 Q4) | 0.35433 (1985 Q1–2019 Q4) | 0.351278 (2001 Q1–2026 Q3) | share |  |
 | nh_112 | reported | 0.292949 (1964 Q1–2026 Q3) | 0.293526 (1964 Q1–2019 Q4) | 0.285817 (1985 Q1–2019 Q4) | 0.284054 (2001 Q1–2026 Q3) | share | King and Rebelo (1999): 0.2 |
 | repl_ratio_eff | targeted | 0.110824 (1951 Q1–2026 Q3) | 0.106305 (1951 Q1–2019 Q4) | 0.0893922 (1985 Q1–2019 Q4) | 0.109517 (2001 Q1–2026 Q3) | ratio | Kirsanova, Masst and Nolan (UK, OECD): 0.19; Shimer (2005): b = 0.4 (includes leisure) |
-| labour_share_nfc | check | 0.61877 (1951 Q1–2026 Q3) | 0.623547 (1951 Q1–2019 Q4) | 0.612768 (1985 Q1–2019 Q4) | 0.586865 (2001 Q1–2026 Q3) | share |  |
+| labour_share_nfc | check | 0.618769 (1951 Q1–2026 Q3) | 0.623547 (1951 Q1–2019 Q4) | 0.612768 (1985 Q1–2019 Q4) | 0.58686 (2001 Q1–2026 Q3) | share |  |
 
 ## Matching function: ln p^H = c + (1 − ω) ln x + μ Ŷ + e (Newey–West s.e., 4 lags)
 
@@ -46,7 +46,7 @@ Samples: full = 1951 Q1 to the latest quarter (default), 1951–2019, 1985–201
 | baseline | OLS | 1951 Q1–2026 Q3 | 303 | 0.6745 | 0.0746 | 0.5329 | 0.1818 | 0.3772 | x = v/u, u = model searchers U + s(1 − U) |
 | vU | OLS | 1951 Q1–2026 Q3 | 303 | 0.8082 | 0.0322 | 0.2963 | 0.1678 | 0.5239 | x = v/U (usual measure) |
 | pre2020 | OLS | 1951 Q1–2019 Q4 | 276 | 0.6605 | 0.0771 | 0.6309 | 0.2362 | 0.3931 | pre-COVID sample |
-| jolts | OLS | 2001 Q1–2026 Q3 | 103 | 0.6565 | 0.0736 | 2.1583 | 0.6940 | 0.6957 | JOLTS vacancies only |
+| jolts | OLS | 2001 Q1–2026 Q3 | 103 | 0.6565 | 0.0736 | 2.1585 | 0.6941 | 0.6957 | JOLTS vacancies only |
 | iv | IV | 1951 Q1–2026 Q3 | 301 | 0.6284 | 0.0765 | 0.5669 | 0.1857 |  | 2SLS, instruments: ln x and Ŷ lagged one and two quarters |
 
 Literature: Shimer (2005) 1 − ω = 0.28 (ω = 0.72); Petrongolo and Pissarides (2001) 0.5–0.7; Barnichon (2010) 0.58.
@@ -56,7 +56,7 @@ Literature: Shimer (2005) 1 − ω = 0.28 (ω = 0.72); Petrongolo and Pissarides
 | series | transform | rho | s.e. | 95% range | rho (Kendall-corrected) | sigma | sample |
 |---|---|---|---|---|---|---|---|
 | Separation probability s | 100 × ln, linear trend | 0.9025 | 0.0251 | 0.8533–0.9517 | 0.9148 | 9.0112 | 1951 Q1–2026 Q3 |
-| Matching efficiency z^m (regression residual) | linear trend | 0.7963 | 0.0346 | 0.7286–0.8640 | 0.8075 | 0.0404 | 1951 Q1–2026 Q3 |
+| Matching efficiency z^m (regression residual) | linear trend | 0.7963 | 0.0346 | 0.7286–0.8641 | 0.8075 | 0.0404 | 1951 Q1–2026 Q3 |
 | Effective replacement ratio b/(wh) | 100 × ln, linear trend | 0.8755 | 0.0280 | 0.8205–0.9304 | 0.8875 | 17.5825 | 1951 Q1–2026 Q3 |
 | Effective replacement ratio, 1951–2019 | 100 × ln, linear trend | 0.9433 | 0.0196 | 0.9048–0.9818 | 0.9572 | 7.6058 | 1951 Q1–2019 Q4 |
 
@@ -66,11 +66,11 @@ Choices: pJ: DFH daily filling rate, 78 working days (default until L5); omega: 
 
 | inputs | U | pH | pJ | omega | h | b_over_wh | varsig | beta | g_x | alpha | delta |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| value | 0.056720 | 0.759375 | 0.942212 | 0.720000 | 0.311087 | 0.110824 | 0.720000 | 0.983638 | 0.005015 | 0.333333 | 0.025000 |
+| value | 0.056720 | 0.759375 | 0.942212 | 0.720000 | 0.311087 | 0.110824 | 0.720000 | 0.983639 | 0.005015 | 0.333333 | 0.025000 |
 
 | parameters | theta | b | kappa | s | m | omega | varsig |
 |---|---|---|---|---|---|---|---|
-| value | 1.360532 | 0.059513 | 0.078328 | 0.189764 | 0.806659 | 0.720000 | 0.720000 |
+| value | 1.360544 | 0.059514 | 0.078330 | 0.189764 | 0.806659 | 0.720000 | 0.720000 |
 
 | checks | hire_cost_over_qwage | hiring_cost_share_Y | labour_share | wh_over_MPL | z_over_MPL | leisure_over_MPL | z_over_wh | fundamental_surplus | feasible |
 |---|---|---|---|---|---|---|---|---|---|

@@ -6,7 +6,7 @@
     "frequency": "annual",
     "growth": "none in the model; data rates are measured minus growth"
   },
-  "generated_at_utc": "2026-12-04T01:08:24+00:00",
+  "generated_at_utc": "2026-12-24T23:02:31+00:00",
   "about": "Per-model calibration file (feedback W37). Parameters: AN Table 2 plus π and ξ of the draft, not yet re-calibrated for bbr. Targets: AN's value and the site's value on each sample; role as decided on 27 Nov 2026 (D6, W48): spread and D/N targeted, ROE a check, the rest reported or external. 'decided' fields are filled by the calibration chat as Arthur decides. Default sample: up to date (W47); 1959–2012 for replication only.",
   "parameters": [
     {
@@ -222,9 +222,9 @@
       "data_key": "rd_minus_g",
       "an_value": -5.0,
       "an_gross": 0.95,
-      "site_value_full": -3.962547986,
+      "site_value_full": -3.962519709,
       "site_value_replication": -3.844970911,
-      "difference_full_vs_an": 1.03745,
+      "difference_full_vs_an": 1.03748,
       "samples": {
         "replication": {
           "value": -3.844970911,
@@ -234,11 +234,11 @@
           "gross": 0.9615502909
         },
         "full": {
-          "value": -3.962547986,
+          "value": -3.962519709,
           "first": "1959 Q2",
           "last": "2026 Q3",
           "n": 270,
-          "gross": 0.9603745201
+          "gross": 0.9603748029
         },
         "1985–2019": {
           "value": -3.069201778,
@@ -248,11 +248,11 @@
           "gross": 0.9693079822
         },
         "2000–latest": {
-          "value": -3.820132487,
+          "value": -3.820061133,
           "first": "2000 Q1",
           "last": "2026 Q3",
           "n": 107,
-          "gross": 0.9617986751
+          "gross": 0.9617993887
         }
       },
       "decided": null,
@@ -338,7 +338,7 @@
       "data_key": "rd_fdic_minus_g",
       "an_value": null,
       "an_gross": null,
-      "site_value_full": -2.86905597,
+      "site_value_full": -2.869011059,
       "site_value_replication": -2.169310629,
       "difference_full_vs_an": null,
       "samples": {
@@ -350,11 +350,11 @@
           "gross": 0.9783068937
         },
         "full": {
-          "value": -2.86905597,
+          "value": -2.869011059,
           "first": "1984 Q2",
           "last": "2026 Q3",
           "n": 170,
-          "gross": 0.9713094403
+          "gross": 0.9713098894
         },
         "1985–2019": {
           "value": -2.454801984,
@@ -364,11 +364,11 @@
           "gross": 0.9754519802
         },
         "2000–latest": {
-          "value": -3.494271481,
+          "value": -3.494200127,
           "first": "2000 Q1",
           "last": "2026 Q3",
           "n": 107,
-          "gross": 0.9650572852
+          "gross": 0.9650579987
         }
       },
       "decided": null,
@@ -385,7 +385,7 @@
       "data_key": "rl_minus_g_gross",
       "an_value": null,
       "an_gross": null,
-      "site_value_full": 0.2294127706,
+      "site_value_full": 0.2294409436,
       "site_value_replication": 0.3449010301,
       "difference_full_vs_an": null,
       "samples": {
@@ -397,11 +397,11 @@
           "gross": 1.00344901
         },
         "full": {
-          "value": 0.2294127706,
+          "value": 0.2294409436,
           "first": "1959 Q1",
           "last": "2026 Q3",
           "n": 271,
-          "gross": 1.002294128
+          "gross": 1.002294409
         },
         "1985–2019": {
           "value": 1.075892074,
@@ -411,11 +411,11 @@
           "gross": 1.010758921
         },
         "2000–latest": {
-          "value": 0.3034044155,
+          "value": 0.3034757697,
           "first": "2000 Q1",
           "last": "2026 Q3",
           "n": 107,
-          "gross": 1.003034044
+          "gross": 1.003034758
         }
       },
       "decided": null,
@@ -634,9 +634,9 @@
       "data_key": "m2_gdp",
       "an_value": 0.5,
       "an_gross": null,
-      "site_value_full": 0.5813706653,
+      "site_value_full": 0.581369749,
       "site_value_replication": 0.5455003152,
-      "difference_full_vs_an": 0.0813707,
+      "difference_full_vs_an": 0.0813697,
       "samples": {
         "replication": {
           "value": 0.5455003152,
@@ -645,7 +645,7 @@
           "n": 216
         },
         "full": {
-          "value": 0.5813706653,
+          "value": 0.581369749,
           "first": "1959 Q1",
           "last": "2026 Q3",
           "n": 271
@@ -657,7 +657,7 @@
           "n": 140
         },
         "2000–latest": {
-          "value": 0.6296803024,
+          "value": 0.6296779817,
           "first": "2000 Q1",
           "last": "2026 Q3",
           "n": 107
@@ -688,9 +688,9 @@
       "data_key": "bank_lev_h8",
       "an_value": 10.0,
       "an_gross": null,
-      "site_value_full": 11.02563255,
+      "site_value_full": 11.02568034,
       "site_value_replication": 11.85326236,
-      "difference_full_vs_an": 1.02563,
+      "difference_full_vs_an": 1.02568,
       "samples": {
         "replication": {
           "value": 11.85326236,
@@ -699,7 +699,7 @@
           "n": 160
         },
         "full": {
-          "value": 11.02563255,
+          "value": 11.02568034,
           "first": "1973 Q1",
           "last": "2026 Q3",
           "n": 215
@@ -711,7 +711,7 @@
           "n": 140
         },
         "2000–latest": {
-          "value": 8.783787001,
+          "value": 8.783883026,
           "first": "2000 Q1",
           "last": "2026 Q3",
           "n": 107
@@ -987,33 +987,33 @@
       "data_key": "corp_lev_z1_bv",
       "an_value": 0.5,
       "an_gross": null,
-      "site_value_full": 0.8267511987,
-      "site_value_replication": 0.8623400657,
-      "difference_full_vs_an": 0.326751,
+      "site_value_full": 0.8145569132,
+      "site_value_replication": 0.8555945995,
+      "difference_full_vs_an": 0.314557,
       "samples": {
         "replication": {
-          "value": 0.8623400657,
+          "value": 0.8555945995,
           "first": "1959 Q1",
           "last": "2012 Q4",
           "n": 216
         },
         "full": {
-          "value": 0.8267511987,
+          "value": 0.8145569132,
           "first": "1959 Q1",
-          "last": "2026 Q2",
-          "n": 270
+          "last": "2026 Q3",
+          "n": 271
         },
         "1985–2019": {
-          "value": 0.6519171688,
+          "value": 0.6361517127,
           "first": "1985 Q1",
           "last": "2019 Q4",
           "n": 140
         },
         "2000–latest": {
-          "value": 0.6361737431,
+          "value": 0.608250522,
           "first": "2000 Q1",
-          "last": "2026 Q2",
-          "n": 106
+          "last": "2026 Q3",
+          "n": 107
         }
       },
       "decided": null,
@@ -1041,33 +1041,33 @@
       "data_key": "corp_lev_z1_mv",
       "an_value": 0.5,
       "an_gross": null,
-      "site_value_full": 0.4405797543,
-      "site_value_replication": 0.435706061,
-      "difference_full_vs_an": -0.0594202,
+      "site_value_full": 0.4328566546,
+      "site_value_replication": 0.4309005706,
+      "difference_full_vs_an": -0.0671433,
       "samples": {
         "replication": {
-          "value": 0.435706061,
+          "value": 0.4309005706,
           "first": "1959 Q1",
           "last": "2012 Q4",
           "n": 216
         },
         "full": {
-          "value": 0.4405797543,
+          "value": 0.4328566546,
           "first": "1959 Q1",
-          "last": "2026 Q2",
-          "n": 270
+          "last": "2026 Q3",
+          "n": 271
         },
         "1985–2019": {
-          "value": 0.436170245,
+          "value": 0.425220425,
           "first": "1985 Q1",
           "last": "2019 Q4",
           "n": 140
         },
         "2000–latest": {
-          "value": 0.4361174676,
+          "value": 0.4174984504,
           "first": "2000 Q1",
-          "last": "2026 Q2",
-          "n": 106
+          "last": "2026 Q3",
+          "n": 107
         }
       },
       "decided": null,
@@ -1123,9 +1123,9 @@
       "status": "priority constraint (D8)",
       "values": {
         "replication": -3.844970911,
-        "full": -3.962547986,
+        "full": -3.962519709,
         "1985–2019": -3.069201778,
-        "2000–latest": -3.820132487
+        "2000–latest": -3.820061133
       }
     },
     {
@@ -1149,9 +1149,9 @@
       "status": "priority constraint (D8)",
       "values": {
         "replication": 3.223373884,
-        "full": 3.073478576,
+        "full": 3.073450403,
         "1985–2019": 2.697638174,
-        "2000–latest": 2.241287244
+        "2000–latest": 2.24121589
       }
     }
   ],
@@ -1196,8 +1196,8 @@
       "D_N": 11.7495,
       "ROE": 1.11033,
       "roe_concept": "nominal ROE",
-      "roe_floor": 1.13471,
-      "gamma_implied": 1.17889,
+      "roe_floor": 1.1347,
+      "gamma_implied": 1.17887,
       "holds": false
     },
     {
@@ -1207,8 +1207,8 @@
       "D_N": 11.7495,
       "ROE": 1.0425,
       "roe_concept": "ROE minus inflation and growth",
-      "roe_floor": 1.13471,
-      "gamma_implied": 2.34712,
+      "roe_floor": 1.1347,
+      "gamma_implied": 2.34708,
       "holds": false
     }
   ],

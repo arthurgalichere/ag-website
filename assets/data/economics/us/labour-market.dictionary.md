@@ -1,6 +1,6 @@
 # Data dictionary: labour-market.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (generated 2026-12-10T22:38:43+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (generated 2026-12-24T23:03:21+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -15,7 +15,7 @@ File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (g
 | quarterly.values.lfpr_women | Participation rate, women | Percent | level as published | 1948-01-01 | 2026-10-01 | 316 |
 | quarterly.values.emratio | Employment–population ratio | Percent | level as published | 1948-01-01 | 2026-10-01 | 316 |
 | quarterly.values.un_us | United States | Percent | level as published | 1955-01-01 | 2025-07-01 | 283 |
-| quarterly.values.un_gb | United Kingdom | Percent | level as published | 1983-01-01 | 2026-04-01 | 174 |
+| quarterly.values.un_gb | United Kingdom | Percent | level as published | 1983-01-01 | 2026-07-01 | 175 |
 | quarterly.values.un_jp | Japan | Percent | level as published | 1955-01-01 | 2026-07-01 | 287 |
 | quarterly.values.un_fr | France | Percent | level as published | 1983-01-01 | 2026-07-01 | 175 |
 | quarterly.values.f_month | Job-finding hazard (Shimer 2012) | Per month | level as published | 1948-01-01 | 2026-07-01 | 315 |
@@ -96,7 +96,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | path | content |
 |---|---|
 | dashboard | str: labour-market |
-| generated_at_utc | str: 2026-12-10T22:38:43+00:00 |
+| generated_at_utc | str: 2026-12-24T23:03:21+00:00 |
 | country | values: code = US, name = United States |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | variables.unrate | values: label = Unemployment rate, units = Percent, digits = 2, source = U.S. Bureau of Labor Statistics, Current Population Survey (UNRATE) via FRED (Federal Reserve Bank of St. Louis), fred_id = UNRATE |
@@ -199,8 +199,8 @@ Values shown for the first version when a block repeats (placeholders as above).
 | lsm_targets.rows | table of 22 rows; fields: id, series, name, unit, role, model, lit, samples |
 | matching_function | table of 5 rows; fields: id, estimator, x, note, sample, n, slope, slope_se, omega, omega_se, mu, mu_se |
 | shock_processes.s | values: label = Separation probability s, transform = 100 × ln, linear trend, rho = 0.9025160734, rho_se = 0.02510523223, rho_low = 0.8533098182, rho_high = 0.9517223286, rho_kendall = 0.9147522061, sigma = 9.011223292, n = 303, sample = 1951 Q1–2026 Q3 |
-| shock_processes.z_m | values: label = Matching efficiency z^m (regression residual), transform = linear trend, rho = 0.7963064291, rho_se = 0.03456262812, rho_low = 0.728563678, rho_high = 0.8640491802, rho_kendall = 0.8074909812, sigma = 0.04037010147, n = 303, sample = 1951 Q1–2026 Q3 |
-| shock_processes.b | values: label = Effective replacement ratio b/(wh), transform = 100 × ln, linear trend, rho = 0.8754892114, rho_se = 0.02803333312, rho_low = 0.8205438785, rho_high = 0.9304345443, rho_kendall = 0.8874577514, sigma = 17.58246385, n = 303, sample = 1951 Q1–2026 Q3 |
+| shock_processes.z_m | values: label = Matching efficiency z^m (regression residual), transform = linear trend, rho = 0.7963079778, rho_se = 0.03456252073, rho_low = 0.7285654372, rho_high = 0.8640505185, rho_kendall = 0.8074925453, sigma = 0.04036997615, n = 303, sample = 1951 Q1–2026 Q3 |
+| shock_processes.b | values: label = Effective replacement ratio b/(wh), transform = 100 × ln, linear trend, rho = 0.8754903658, rho_se = 0.02803334745, rho_low = 0.8205450048, rho_high = 0.9304357268, rho_kendall = 0.8874589173, sigma = 17.5824731, n = 303, sample = 1951 Q1–2026 Q3 |
 | shock_processes.b_pre2020 | values: label = Effective replacement ratio, 1951–2019, transform = 100 × ln, linear trend, rho = 0.9433125029, rho_se = 0.01964409005, rho_low = 0.9048100864, rho_high = 0.9818149194, rho_kendall = 0.9571890881, sigma = 7.605762783, n = 276, sample = 1951 Q1–2019 Q4 |
 | moments.lambdas | values: hp1600 = 1600.0, hp1e5 = 100000.0 |
 | moments.samples | table of 3 rows; fields: id, from, to |
@@ -211,14 +211,14 @@ Values shown for the first version when a block repeats (placeholders as above).
 | moments.tables.hp1e5|full | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
 | moments.tables.hp1e5|1951–2019 | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
 | moments.tables.hp1e5|1985–2019 | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
-| lsm.shared | values: beta = 0.9836378036, alpha = 0.3333333333, delta = 0.025, g_x = 0.005014977763, rho_a = 0.976122, sigma_a = 0.886379, generated_at_utc = 2026-12-10T22:36:42+00:00 |
+| lsm.shared | values: beta = 0.9836391978, alpha = 0.3333333333, delta = 0.025, g_x = 0.005014977763, rho_a = 0.976122, sigma_a = 0.886379, generated_at_utc = 2026-12-24T23:03:07+00:00 |
 | lsm.original.tex | values: I_Y = 0.2, h = 0.2, U = 0.06, b_over_wh = 0.47, kappa_over_wh = 0.2, labour_share = 0.6, beta = 0.984, theta = 3.48, alpha = 0.3333333333333333, delta = 0.025, s = 0.12, m = 0.66, omega = 0.72, varsig = 0.72, g_x = 0.005, mu = 0.0 |
 | lsm.original.code | values: h = 0.25, U = 0.06, beta = 0.984, theta = 2.3, b = 0.1, kappa = 0.06, s = 0.12, m = 0.66, omega = 0.72, varsig = 0.45, g_x = 0.005, mu = 0.0, rho_a = 0.986 |
 | lsm.open_for_debate | table of 10 rows; fields: item, status |
-| lsm.steady_state.inputs | values: U = 0.05672039474, pH = 0.75937477, pJ = 0.9422119526, omega = 0.72, h = 0.311086606, b_over_wh = 0.1108238054, varsig = 0.72, beta = 0.9836378036, g_x = 0.005014977763, alpha = 0.3333333333, delta = 0.025 |
-| lsm.steady_state.parameters | values: theta = 1.36053186, b = 0.05951306603, kappa = 0.07832834416, s = 0.1897639893, m = 0.8066591204, omega = 0.72, varsig = 0.72 |
-| lsm.steady_state.values | values: n = 0.9432796053, u = 0.2357208957, x = 0.8059489883, v = 0.1899790174, K_Y_q = 7.132753594, K_Y_annual = 1.783188399, I_Y = 0.2140894405, C_Y = 0.7669227784, Y_n = 0.8308257023, MPL = 0.5538838015, wh = 0.5370061587, z = 0.3642322937, leisure_value = 0.3047192276 |
-| lsm.steady_state.checks | values: hire_cost_over_qwage = 0.1548071695, hiring_cost_share_Y = 0.01898778104, labour_share = 0.6463523664, wh_over_MPL = 0.9695285496, z_over_MPL = 0.6575969412, leisure_over_MPL = 0.5501500979, z_over_wh = 0.6782646488, fundamental_surplus = 0.3424030588, feasible = True |
+| lsm.steady_state.inputs | values: U = 0.05672039474, pH = 0.75937477, pJ = 0.9422119526, omega = 0.72, h = 0.311086606, b_over_wh = 0.1108237909, varsig = 0.72, beta = 0.9836391978, g_x = 0.005014977763, alpha = 0.3333333333, delta = 0.025 |
+| lsm.steady_state.parameters | values: theta = 1.360543656, b = 0.05951398931, kappa = 0.07832962016, s = 0.1897639893, m = 0.8066591204, omega = 0.72, varsig = 0.72 |
+| lsm.steady_state.values | values: n = 0.9432796053, u = 0.2357208957, x = 0.8059489883, v = 0.1899790174, K_Y_q = 7.132974637, K_Y_annual = 1.783243659, I_Y = 0.2140960751, C_Y = 0.7669161287, Y_n = 0.8308385757, MPL = 0.5538923838, wh = 0.53701456, z = 0.3642379385, leisure_value = 0.3047239492 |
+| lsm.steady_state.checks | values: hire_cost_over_qwage = 0.1548072694, hiring_cost_share_Y = 0.01898779615, labour_share = 0.6463524633, wh_over_MPL = 0.9695286949, z_over_MPL = 0.6575969432, leisure_over_MPL = 0.5501500979, z_over_wh = 0.6782645493, fundamental_surplus = 0.3424030568, feasible = True |
 | lsm.steady_state.choices | values: pJ = DFH daily filling rate, 78 working days (default until L5), omega = Shimer (2005): 0.72 (literature reference, D6; the regression is shown beside it), varsig = Hosios: ς = ω (D4), h = hours per worker / 112 hours (D2), b = effective UI replacement ratio (D3), samples = full samples (def … |
 | lsm.alternatives | table of 6 rows; fields: id, label, inputs, parameters, values, checks |
 | method.short_term_factor | float: 1.1 |

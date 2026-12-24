@@ -1,29 +1,29 @@
 # Data dictionary: financial-banking.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/financial-banking.json (generated 2026-12-04T01:05:52+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {filter} = hp, hamilton or cf (the filter). First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/financial-banking.json (generated 2026-12-24T22:58:27+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {filter} = hp, hamilton or cf (the filter). First and last dates marked (varies) differ across those versions.
 
 ## Series
 
 | path | meaning | units | transformation | first | last | n |
 |---|---|---|---|---|---|---|
-| indicators.bank_credit_real.observations.value | Bank credit | Percent deviation from trend | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.bank_loans_real.observations.value | Loans and leases | Percent deviation from trend | level as published | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.bank_credit_real.observations.value | Real bank credit, all commercial banks | Billions of 2017 dollars (deflated by the CPI) | level as published | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.bank_loans_real.observations.value | Real loans and leases in bank credit | Billions of 2017 dollars (deflated by the CPI) | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.bank_securities_real.observations.value | Real securities in bank credit | Billions of 2017 dollars (deflated by the CPI) | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.loans_ci_real.observations.value | C&I loans | Percent deviation from trend | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.loans_re_real.observations.value | Real-estate loans | Percent deviation from trend | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.loans_consumer_real.observations.value | Consumer loans | Percent deviation from trend | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.deposits_real.observations.value | Deposits | Percent deviation from trend | level as published | 1973-01-01 | 2026-07-01 | 215 |
-| indicators.m2_real.observations.value | M2 | Percent deviation from trend | level as published | 1959-01-01 | 2026-07-01 | 271 |
-| indicators.bank_leverage.observations.value | Bank leverage | Percentage points | level as published | 1973-01-01 | 2026-07-01 | 215 |
+| indicators.loans_ci_real.observations.value | Real commercial and industrial loans | Billions of 2017 dollars (deflated by the CPI) | level as published | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.loans_re_real.observations.value | Real real-estate loans | Billions of 2017 dollars (deflated by the CPI) | level as published | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.loans_consumer_real.observations.value | Real consumer loans | Billions of 2017 dollars (deflated by the CPI) | level as published | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.deposits_real.observations.value | Real deposits, all commercial banks | Billions of 2017 dollars (deflated by the CPI) | level as published | 1973-01-01 | 2026-07-01 | 215 |
+| indicators.m2_real.observations.value | Real M2 money stock | Billions of 2017 dollars (deflated by the CPI) | level as published | 1959-01-01 | 2026-07-01 | 271 |
+| indicators.bank_leverage.observations.value | Bank leverage: total assets to equity capital | Ratio | level as published | 1973-01-01 | 2026-07-01 | 215 |
 | indicators.prime_rate.observations.value | Bank prime loan rate | Percent | level as published | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.fedfunds.observations.value | Effective federal funds rate | Percent | level as published | 1954-07-01 | 2026-07-01 | 289 |
-| indicators.prime_spread.observations.value | Prime-rate spread | Percentage points | level as published | 1954-07-01 | 2026-07-01 | 289 |
-| indicators.sloos_ci_large.observations.value | Tightening of C&I standards | Percentage points | level as published | 1990-04-01 | 2026-10-01 | 147 |
+| indicators.fedfunds.observations.value | Effective federal funds rate | Percent | average of the quarter's three monthly values (complete quarters only); not a point value | 1954-07-01 | 2026-07-01 | 289 |
+| indicators.prime_spread.observations.value | Prime rate minus the federal funds rate | Percentage points | level as published | 1954-07-01 | 2026-07-01 | 289 |
+| indicators.sloos_ci_large.observations.value | Net percentage of banks tightening standards for C&I loans to large and middle-market firms | Net percentage of banks | level as published | 1990-04-01 | 2026-10-01 | 147 |
 | indicators.sloos_ci_small.observations.value | Net percentage of banks tightening standards for C&I loans to small firms | Net percentage of banks | level as published | 1990-04-01 | 2026-10-01 | 147 |
 | indicators.sloos_cards.observations.value | Net percentage of banks tightening standards for credit card loans | Net percentage of banks | level as published | 1996-01-01 | 2026-10-01 | 124 |
 | indicators.sloos_demand_ci.observations.value | Net percentage of banks reporting stronger demand for C&I loans from large and middle-market firms | Net percentage of banks | level as published | 1991-10-01 | 2026-10-01 | 141 |
-| indicators.delinquency_all.observations.value | Delinquency rate | Percentage points | level as published | 1985-01-01 | 2026-07-01 | 167 |
-| indicators.chargeoff_all.observations.value | Charge-off rate | Percentage points | level as published | 1985-01-01 | 2026-07-01 | 167 |
+| indicators.delinquency_all.observations.value | Delinquency rate on all loans, all commercial banks | Percent of loans | level as published | 1985-01-01 | 2026-07-01 | 167 |
+| indicators.chargeoff_all.observations.value | Charge-off rate on all loans, all commercial banks (annualised) | Percent of loans, annual rate | level as published | 1985-01-01 | 2026-07-01 | 167 |
 | indicators.delinquency_business.observations.value | Delinquency rate on business loans | Percent of loans | level as published | 1987-01-01 | 2026-07-01 | 159 |
 | indicators.delinquency_mortgage.observations.value | Delinquency rate on single-family residential mortgages | Percent of loans | level as published | 1991-01-01 | 2026-07-01 | 143 |
 | indicators.delinquency_cards.observations.value | Delinquency rate on credit card loans | Percent of loans | level as published | 1991-01-01 | 2026-07-01 | 143 |
@@ -50,7 +50,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | dashboard | str: financial-banking |
 | title | str: Banks and Credit Supply |
 | country | values: code = US, name = United States |
-| generated_at_utc | str: 2026-12-04T01:05:52+00:00 |
+| generated_at_utc | str: 2026-12-24T22:58:27+00:00 |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | indicators.bank_credit_real.estimates | table of 1 rows; fields: series_id, date, value, method, reason |
 | indicators.bank_loans_real.estimates | table of 1 rows; fields: series_id, date, value, method, reason |

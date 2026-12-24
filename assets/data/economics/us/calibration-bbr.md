@@ -1,6 +1,6 @@
 # Calibration file: bbr — When Banks Ride the Bubble: Financial Stability and Real Activity (working title)
 
-Generated 2026-12-04T01:08:24+00:00 (UTC). Based on Aoki, K. and K. Nikolov (2015), Bubbles, banks and financial stability, Journal of Monetary Economics 74, 33–51. Annual model without growth. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-bbr.json. Data page: https://arthurgalichere.com/economics/banks-credit.html.
+Generated 2026-12-24T23:02:31+00:00 (UTC). Based on Aoki, K. and K. Nikolov (2015), Bubbles, banks and financial stability, Journal of Monetary Economics 74, 33–51. Annual model without growth. JSON: https://arthurgalichere.com/assets/data/economics/us/calibration-bbr.json. Data page: https://arthurgalichere.com/economics/banks-credit.html.
 
 Per-model calibration file (feedback W37). Parameters: AN Table 2 plus π and ξ of the draft, not yet re-calibrated for bbr. Targets: AN's value and the site's value on each sample; role as decided on 27 Nov 2026 (D6, W48): spread and D/N targeted, ROE a check, the rest reported or external. 'decided' fields are filled by the calibration chat as Arthur decides. Default sample: up to date (W47); 1959–2012 for replication only.
 
@@ -40,8 +40,8 @@ Rates in percent a year (gross in brackets); samples: replication 1959–2012, f
 | bank_roe_real_g | check |  | 4.033 (1.0403) | 4.250 (1.0425) | 5.339 (1.0534) | 5.286 (1.0529) | 1959–2025 |
 | cost_assets_gross | input |  | 2.884 | 2.815 | 3.218 | 2.850 | 1959–2025 |
 | cost_assets_net | input |  | 1.509 | 1.424 | 1.322 | 1.045 | 1959–2025 |
-| corp_lev_z1_bv | reported | 0.5 | 0.862 | 0.827 | 0.652 | 0.636 | 1959 Q1–2026 Q2 |
-| corp_lev_z1_mv | reported | 0.5 | 0.436 | 0.441 | 0.436 | 0.436 | 1959 Q1–2026 Q2 |
+| corp_lev_z1_bv | reported | 0.5 | 0.856 | 0.815 | 0.636 | 0.608 | 1959 Q1–2026 Q3 |
+| corp_lev_z1_mv | reported | 0.5 | 0.431 | 0.433 | 0.425 | 0.417 | 1959 Q1–2026 Q3 |
 | corp_lev_indebted | external | 2.0 |  |  |  |  |  |
 
 ## Bubble-existence conditions (priority constraints, D8)

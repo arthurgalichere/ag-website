@@ -1,6 +1,6 @@
 # Data dictionary: banks-credit.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/banks-credit.json (generated 2026-12-04T01:08:24+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/banks-credit.json (generated 2026-12-24T23:02:31+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -26,8 +26,8 @@ File: https://arthurgalichere.com/assets/data/economics/us/banks-credit.json (ge
 | quarterly.values.bank_roe_qbp | Bank return on equity (FDIC QBP), nominal | Percent a year | 400 × net income of the quarter / average equity | 1984-04-01 | 2026-07-01 | 170 |
 | quarterly.values.cost_assets_gross_qbp | Noninterest expense / average assets (FDIC QBP) | Percent a year | 400 × noninterest expense of the quarter / average assets | 1984-04-01 | 2026-07-01 | 170 |
 | quarterly.values.cost_assets_net_qbp | Net noninterest expense / average assets (FDIC QBP) | Percent a year | 400 × (noninterest expense − noninterest income) of the quarter / average assets | 1984-04-01 | 2026-07-01 | 170 |
-| quarterly.values.corp_lev_z1_bv | Nonfinancial corporate debt / net worth, book (historical cost) | Ratio | NCBCMDPNWHC / 100 | 1959-01-01 | 2026-04-01 | 270 |
-| quarterly.values.corp_lev_z1_mv | Nonfinancial corporate debt / net worth, market value | Ratio | NCBCMDPNWMV / 100 | 1959-01-01 | 2026-04-01 | 270 |
+| quarterly.values.corp_lev_z1_bv | Nonfinancial corporate debt / net worth, book (historical cost) | Ratio | NCBCMDPNWHC / 100 | 1959-01-01 | 2026-07-01 | 271 |
+| quarterly.values.corp_lev_z1_mv | Nonfinancial corporate debt / net worth, market value | Ratio | NCBCMDPNWMV / 100 | 1959-01-01 | 2026-07-01 | 271 |
 | quarterly.values.ref_an_lev | Aoki–Nikolov: 10 |  | constant: value of Aoki and Nikolov (2015, Table 1) | 1959-01-01 | 2026-07-01 | 271 |
 | quarterly.values.ref_an_roe | Aoki–Nikolov: 10% |  | constant: value of Aoki and Nikolov (2015, Table 1) | 1959-01-01 | 2026-07-01 | 271 |
 | quarterly.values.ref_an_m2 | Aoki–Nikolov: 0.50 |  | constant: value of Aoki and Nikolov (2015, Table 1) | 1959-01-01 | 2026-07-01 | 271 |
@@ -59,7 +59,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | path | content |
 |---|---|
 | dashboard | str: banks-credit |
-| generated_at_utc | str: 2026-12-04T01:08:24+00:00 |
+| generated_at_utc | str: 2026-12-24T23:02:31+00:00 |
 | country | values: code = US, name = United States |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | variables.prime | values: label = Bank prime loan rate, units = Percent a year, digits = 2, source = FRB H.15 (MPRIME) via FRED (Federal Reserve Bank of St. Louis), method = quarterly average of monthly data |
