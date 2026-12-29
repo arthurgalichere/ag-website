@@ -1,6 +1,6 @@
 # Data dictionary: rbc-model.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/rbc-model.json (generated 2026-12-24T23:06:53+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {form} = hicks or harrod (Hicks- or Harrod-neutral technology); {tfp} = the TFP measure (e.g. measured; adjusted = utilization-adjusted, Fernald); {kind} = kr (run driven by linear-trend shocks, then HP filtered, as King and Rebelo) or hp (run driven by HP-filtered shocks). First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/rbc-model.json (generated 2026-12-29T02:29:35+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {form} = hicks or harrod (Hicks- or Harrod-neutral technology); {tfp} = the TFP measure (e.g. measured; adjusted = utilization-adjusted, Fernald); {kind} = kr (run driven by linear-trend shocks, then HP filtered, as King and Rebelo) or hp (run driven by HP-filtered shocks). First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -58,18 +58,18 @@ Values shown for the first version when a block repeats (placeholders as above).
 |---|---|
 | dashboard | str: rbc-model |
 | country | values: code = US, name = United States |
-| generated_at_utc | str: 2026-12-24T23:06:53+00:00 |
+| generated_at_utc | str: 2026-12-29T02:29:35+00:00 |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | technology.{form}.series.{tfp}.hp_compare | values: corr = 1.0, sd_model = 1.215, sd_data = 1.215 |
 | technology.{form}.series.{tfp}.hp_shortcut | values: corr_interior = 1.0, corr_first = 0.999, corr_last = 0.996, sd = 0.855, ar1 = 0.082, edge_quarters = 12 |
 | technology.{form}.series.{tfp}.estimation | list: 1947-01-01, 2026-07-01 |
-| model.calibration | values: beta = 0.9836375637, alpha = 0.3333333333, delta = 0.025, xi = 3.3930842401, eta = 1.0, sigma = 1.0 |
-| model.calibration_targets.return_annual | values: value = 8.693108007, sample = 1950 Q1–2026 Q3, source = financial-stock-market.json (sp_return_real) |
+| model.calibration | values: beta = 0.9836389579, alpha = 0.3333333333, delta = 0.025, xi = 3.3931128845, eta = 1.0, sigma = 1.0 |
+| model.calibration_targets.return_annual | values: value = 8.692528723, sample = 1950 Q1–2026 Q3, source = financial-stock-market.json (sp_return_real) |
 | model.calibration_targets.growth | values: basis = gdp_pc, label = average growth of real GDP per person, series = real_gdp_pc, gamma = 1.0050147326100283, annual_log = 2.000880287, sample = 1950 Q2–2026 Q3, g_x_tfp = 0.004063572719, annual_log_tfp = 1.622135483 |
 | model.variables | table of 9 rows; fields: key, label, units |
 | model.shock_types | values: kr = Linear-trend shocks, model HP-filtered, hp = HP-filtered shocks |
 | model.runs.{form}.{tfp}.initial.{kind} | values: a = -14.927, k = 9.84 |
-| model.runs.{form}.{tfp}.steady_state | values: hours = 0.2, k_y_annual = 1.783188, i_y = 0.214088, c_y = 0.785912, r_annual = 8.693108 |
+| model.runs.{form}.{tfp}.steady_state | values: hours = 0.2, k_y_annual = 1.783244, i_y = 0.214094, c_y = 0.785906, r_annual = 8.692529 |
 | model.runs.{form}.{tfp}.eigenvalues | list: 0.9284, 0.976, 1.0951 |
 | model.runs.{form}.{tfp}.policy | values: c_a = 0.5872, c_k = 0.5255 |
 | model.runs.{form}.{tfp}.stats.data | table of 9 rows; fields: key, sd, rel_sd, ar1, corr_y |

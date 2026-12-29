@@ -1,13 +1,13 @@
 # Data dictionary: financial-stock-market.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/financial-stock-market.json (generated 2026-12-24T22:58:27+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {filter} = hp, hamilton or cf (the filter). First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/financial-stock-market.json (generated 2026-12-29T02:26:18+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: {filter} = hp, hamilton or cf (the filter). First and last dates marked (varies) differ across those versions.
 
 ## Series
 
 | path | meaning | units | transformation | first | last | n |
 |---|---|---|---|---|---|---|
 | indicators.sp_price_real.observations.value | Real S&P 500 stock price index | Index, deflated by the GDP price index (2017 = 100) | quarterly average of Shiller's monthly prices (themselves averages of daily closes), divided by the GDP price index | 1950-01-01 | 2026-07-01 | 307 |
-| indicators.sp_price_nominal.observations.value | S&P 500 stock price index (nominal) | Index | level as published | 1950-01-01 | 2026-07-01 | 307 |
+| indicators.sp_price_nominal.observations.value | S&P 500 stock price index (nominal) | Index | level as published | 1950-01-01 | 2026-10-01 | 308 |
 | indicators.sp_dividends_real.observations.value | Real S&P 500 dividends (12 months) | Index units, 12-month total, deflated by the GDP price index (2017 = 100) | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.sp_dividends_nominal.observations.value | S&P 500 dividends (12 months, nominal) | Index units, 12-month total | level as published | 1950-01-01 | 2026-07-01 | 307 |
 | indicators.sp_earnings_real.observations.value | Real S&P 500 earnings (12 months) | Index units, 12-month total, deflated by the GDP price index (2017 = 100) | level as published | 1950-01-01 | 2026-07-01 | 307 |
@@ -50,7 +50,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | dashboard | str: financial-stock-market |
 | title | str: Stock Market |
 | country | values: code = US, name = United States |
-| generated_at_utc | str: 2026-12-24T22:58:27+00:00 |
+| generated_at_utc | str: 2026-12-29T02:26:18+00:00 |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | indicators.sp_price_real.estimates | list:  |
 | indicators.sp_price_nominal.estimates | list:  |

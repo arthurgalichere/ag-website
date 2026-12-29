@@ -1,6 +1,6 @@
 # Data dictionary: labour-market.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (generated 2026-12-24T23:09:12+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/labour-market.json (generated 2026-12-29T02:29:49+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -96,7 +96,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 | path | content |
 |---|---|
 | dashboard | str: labour-market |
-| generated_at_utc | str: 2026-12-24T23:09:12+00:00 |
+| generated_at_utc | str: 2026-12-29T02:29:49+00:00 |
 | country | values: code = US, name = United States |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | variables.unrate | values: label = Unemployment rate, units = Percent, digits = 2, source = U.S. Bureau of Labor Statistics, Current Population Survey (UNRATE) via FRED (Federal Reserve Bank of St. Louis), fred_id = UNRATE |
@@ -211,14 +211,14 @@ Values shown for the first version when a block repeats (placeholders as above).
 | moments.tables.hp1e5|full | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
 | moments.tables.hp1e5|1951–2019 | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
 | moments.tables.hp1e5|1985–2019 | table of 13 rows; fields: key, sd, ar1, corr_gdp, corr_prod_worker, corr_prod_hour, rel_sd_gdp, sample, n |
-| lsm.shared | values: beta = 0.9836375637, alpha = 0.3333333333, delta = 0.025, g_x = 0.00501473261, rho_a = 0.976036, sigma_a = 0.886852, generated_at_utc = 2026-12-24T23:06:53+00:00 |
+| lsm.shared | values: beta = 0.9836389579, alpha = 0.3333333333, delta = 0.025, g_x = 0.00501473261, rho_a = 0.976036, sigma_a = 0.886852, generated_at_utc = 2026-12-29T02:29:35+00:00 |
 | lsm.original.tex | values: I_Y = 0.2, h = 0.2, U = 0.06, b_over_wh = 0.47, kappa_over_wh = 0.2, labour_share = 0.6, beta = 0.984, theta = 3.48, alpha = 0.3333333333333333, delta = 0.025, s = 0.12, m = 0.66, omega = 0.72, varsig = 0.72, g_x = 0.005, mu = 0.0 |
 | lsm.original.code | values: h = 0.25, U = 0.06, beta = 0.984, theta = 2.3, b = 0.1, kappa = 0.06, s = 0.12, m = 0.66, omega = 0.72, varsig = 0.45, g_x = 0.005, mu = 0.0, rho_a = 0.986 |
 | lsm.open_for_debate | table of 10 rows; fields: item, status |
-| lsm.steady_state.inputs | values: U = 0.05672039474, pH = 0.75937477, pJ = 0.9422119526, omega = 0.72, h = 0.311086606, b_over_wh = 0.1108237909, varsig = 0.72, beta = 0.9836375637, g_x = 0.00501473261, alpha = 0.3333333333, delta = 0.025 |
-| lsm.steady_state.parameters | values: theta = 1.360528755, b = 0.05951305665, kappa = 0.07832833728, s = 0.1897639893, m = 0.8066591204, omega = 0.72, varsig = 0.72 |
-| lsm.steady_state.values | values: n = 0.9432796053, u = 0.2357208957, x = 0.8059489883, v = 0.1899790174, K_Y_q = 7.132753601, K_Y_annual = 1.7831884, I_Y = 0.2140876921, C_Y = 0.7669245285, Y_n = 0.8308257026, MPL = 0.5538838018, wh = 0.5370061443, z = 0.3642322844, leisure_value = 0.3047192278 |
-| lsm.steady_state.checks | values: hire_cost_over_qwage = 0.15480716, hiring_cost_share_Y = 0.01898777936, labour_share = 0.6463523488, wh_over_MPL = 0.9695285231, z_over_MPL = 0.6575969242, leisure_over_MPL = 0.5501500979, z_over_wh = 0.6782646498, fundamental_surplus = 0.3424030758, feasible = True |
+| lsm.steady_state.inputs | values: U = 0.05672039474, pH = 0.75937477, pJ = 0.9422119526, omega = 0.72, h = 0.311086606, b_over_wh = 0.1108237909, varsig = 0.72, beta = 0.9836389579, g_x = 0.00501473261, alpha = 0.3333333333, delta = 0.025 |
+| lsm.steady_state.parameters | values: theta = 1.36054055, b = 0.05951398779, kappa = 0.07832961003, s = 0.1897639893, m = 0.8066591204, omega = 0.72, varsig = 0.72 |
+| lsm.steady_state.values | values: n = 0.9432796053, u = 0.2357208957, x = 0.8059489883, v = 0.1899790174, K_Y_q = 7.132974643, K_Y_annual = 1.783243661, I_Y = 0.2140943266, C_Y = 0.7669178797, Y_n = 0.8308385761, MPL = 0.5538923841, wh = 0.5370145463, z = 0.3642379371, leisure_value = 0.3047239493 |
+| lsm.steady_state.checks | values: hire_cost_over_qwage = 0.1548072534, hiring_cost_share_Y = 0.01898779368, labour_share = 0.6463524465, wh_over_MPL = 0.9695286697, z_over_MPL = 0.6575969404, leisure_over_MPL = 0.5501500979, z_over_wh = 0.678264564, fundamental_surplus = 0.3424030596, feasible = True |
 | lsm.steady_state.choices | values: pJ = DFH daily filling rate, 78 working days (default until L5), omega = Shimer (2005): 0.72 (literature reference, D6; the regression is shown beside it), varsig = Hosios: ς = ω (D4), h = hours per worker / 112 hours (D2), b = effective UI replacement ratio (D3), samples = full samples (def … |
 | lsm.alternatives | table of 6 rows; fields: id, label, inputs, parameters, values, checks |
 | method.short_term_factor | float: 1.1 |

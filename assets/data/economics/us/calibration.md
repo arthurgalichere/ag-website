@@ -1,6 +1,6 @@
 # Calibration data — arthurgalichere.com
 
-Generated: 2026-12-24T23:10:45+00:00 (UTC). Page: https://arthurgalichere.com/dsge/calibration.html. Full file with definitions, sources and notes: https://arthurgalichere.com/assets/data/economics/us/calibration.json. Data dictionary: https://arthurgalichere.com/assets/data/economics/us/calibration.dictionary.md. Site index: https://arthurgalichere.com/llms.txt.
+Generated: 2026-12-29T02:31:26+00:00 (UTC). Page: https://arthurgalichere.com/dsge/calibration.html. Full file with definitions, sources and notes: https://arthurgalichere.com/assets/data/economics/us/calibration.json. Data dictionary: https://arthurgalichere.com/assets/data/economics/us/calibration.dictionary.md. Site index: https://arthurgalichere.com/llms.txt.
 
 Values are at full precision. unit_code: share (fraction), years, pct_y (percent a year, annualised quarterly rate), pp_y (percentage points of an annual rate), pct_q (percent a quarter), pct (percent, not a rate per period), ratio, log (natural-log points), lp100_q (log points x 100 per quarter), autocorr, net_rate_q (net rate per quarter, x - 1), none. q_decimal: the value as a decimal per quarter, the form the models use. used_by: models whose decided calibration uses the row (the page's defaults, e.g. HP-filtered survival dynamics, are shown for all models). Models: rbc = The Canonical RBC Model; lag = RBC Model with an Investment Installation Lag; stock = The RBC Model with a Stock Market; nk = The Canonical New Keynesian Model; smd = Stock-market dynamics model (forthcoming); lsm = RBC model with labour search frictions (exploratory).
 
@@ -8,9 +8,9 @@ Values are at full precision. unit_code: share (fraction), years, pct_y (percent
 
 | id | symbol | value | unit | freq | models |
 |---|---|---|---|---|---|
-| beta | \beta | 0.9836375637 | ratio | Q | rbc, lag, stock, lsm |
+| beta | \beta | 0.9836389579 | ratio | Q | rbc, lag, stock, lsm |
 | sigma | \sigma | 1 | none | - | rbc, lag, stock, lsm |
-| theta | \theta | 3.39308424 | none | - | rbc, lag, stock |
+| theta | \theta | 3.393112884 | none | - | rbc, lag, stock |
 | alpha | \alpha | 0.3333333333 | share | - | rbc, lag, stock, lsm |
 | delta | \delta | 0.025 | net_rate_q | Q | rbc, lag, stock, lsm |
 | g_x | g_X | 0.00501473261 (gross 1.005014733, log 0.005002200717) | net_rate_q | Q | rbc, lag, stock, lsm |
@@ -27,20 +27,20 @@ Values are at full precision. unit_code: share (fraction), years, pct_y (percent
 | nk_omega | \omega | 75 | none | - | nk |
 | nk_phi_pi | \phi_\pi | 1.5 | none | Q | nk |
 | nk_phi_y | \phi_y | 0.125 | none | Q | nk |
-| nk_rho_a | \rho_A | 0.7382997074 | autocorr | Q | nk |
-| nk_rho_th | \rho_\theta | 0.815513976 | autocorr | Q | nk |
-| nk_rho_z | \rho_\zeta | 0.8764676026 | autocorr | Q | nk |
-| nk_sd_a | \sigma_A | 0.7522296624 | lp100_q | Q | nk |
-| nk_sd_th | \sigma_\theta | 5.918961156 | lp100_q | Q | nk |
-| nk_sd_z | \sigma_\zeta | 1.753671176 | lp100_q | Q | nk |
-| nk_sd_nu | \sigma_\nu | 3.194048865 | pp_y | Q | nk |
-| lsm_theta | \theta | 1.360528755 | none | - | lsm |
+| nk_rho_a | \rho_A | 0.7383213245 | autocorr | Q | nk |
+| nk_rho_th | \rho_\theta | 0.8159373074 | autocorr | Q | nk |
+| nk_rho_z | \rho_\zeta | 0.8765127609 | autocorr | Q | nk |
+| nk_sd_a | \sigma_A | 0.7529114003 | lp100_q | Q | nk |
+| nk_sd_th | \sigma_\theta | 5.913143704 | lp100_q | Q | nk |
+| nk_sd_z | \sigma_\zeta | 1.752730343 | lp100_q | Q | nk |
+| nk_sd_nu | \sigma_\nu | 3.193696705 | pp_y | Q | nk |
+| lsm_theta | \theta | 1.36054055 | none | - | lsm |
 | lsm_s | s | 0.1897639893 | share | Q | lsm |
 | lsm_m | m | 0.8066591204 | none | Q | lsm |
 | lsm_omega | \omega | 0.72 | share | - | lsm |
 | lsm_varsig | \varsigma | 0.72 | share | - | lsm |
-| lsm_b | b | 0.05951305665 | ratio | - | lsm |
-| lsm_kappa | \kappa | 0.07832833728 | ratio | Q | lsm |
+| lsm_b | b | 0.05951398779 | ratio | - | lsm |
+| lsm_kappa | \kappa | 0.07832961003 | ratio | Q | lsm |
 | lsm_mu | \mu | 0 | none | - | lsm |
 
 ## Data targets (US)
@@ -70,7 +70,7 @@ Values are at full precision. unit_code: share (fraction), years, pct_y (percent
 | premium | 7.845282932 |  | pct_y | Q | 0.01961320733 | mean of quarterly excess returns x 4 (arithmetic) | 1950 Q1–2026 Q3 |  |
 | d_y | 3.834970684 |  | pct | - |  | mean of quarterly ratios | 1950 Q1–2026 Q3 |  |
 | g_dividends | 4.121410232 | 3.047044596 | pct_y | Q | 0.01030352558 | mean log growth x 400 | 1950 Q2–2026 Q3 |  |
-| nk_infl | 3.1712 |  | pct_y | Q | 0.007928 | mean | 1954 Q3–2026 Q3 |  |
+| nk_infl | 3.1717 |  | pct_y | Q | 0.00792925 | mean | 1954 Q3–2026 Q3 |  |
 | nk_ff | 4.5939 |  | pct_y | Q | 0.01148475 | mean | 1954 Q3–2026 Q3 |  |
 | s_surv | 97.698 |  | pct_q | Q | 0.97698 | mean over years of (1 - exit)^(1/4) | 1979–2023 | smd |
 | rho_s | 0 |  | autocorr | Q |  | quarterly AR(1), time-aggregated from annual (HP 6.25) | 1979–2023 |  |
@@ -103,32 +103,32 @@ Values are at full precision. unit_code: share (fraction), years, pct_y (percent
 
 | id | value | relation | inputs | valid | used_by |
 |---|---|---|---|---|---|
-| beta_ret | 0.9836375637 | \beta = (1 + g_X)/(1 + r) | ret, g |  | rbc, lag, stock, lsm |
+| beta_ret | 0.9836389579 | \beta = (1 + g_X)/(1 + r) | ret, g |  | rbc, lag, stock, lsm |
 | beta_r_bill | 1.002758561 | \beta = (1 + g_X)/(1 + r) | r_bill, g |  |  |
 | delta | 0.01485545917 | \delta = (I/Y)/(K/Y) - g_X | i_y, k_y, g |  |  |
-| alpha | 0.3200288303 | \alpha = (r + \delta)\,K/Y | ret, delta (implied), k_y, g |  |  |
+| alpha | 0.3200161631 | \alpha = (r + \delta)\,K/Y | ret, delta (implied), k_y, g |  |  |
 | kappa_bds | 0.9832551244 | \kappa = s\,/\,(1 - \varepsilon) | s_surv, eps_bds | yes | smd |
 | m_bds | 3.607025395 | m = (1 - s)\,/\,\varepsilon | s_surv, eps_bds |  | smd |
-| kappa_ipo | 0.9803753241 | \kappa = s\,/\,(1 - \varepsilon) | s_surv, eps_ipo | yes |  |
-| m_ipo | 6.646858912 | m = (1 - s)\,/\,\varepsilon | s_surv, eps_ipo |  |  |
-| kappa_ipo_listed | 0.9801583595 | \kappa = s\,/\,(1 - \varepsilon) | s_surv, eps_ipo_listed | yes |  |
-| m_ipo_listed | 7.09902242 | m = (1 - s)\,/\,\varepsilon | s_surv, eps_ipo_listed |  |  |
-| kappa_iss | 0.9801859432 | \kappa = s\,/\,(1 - \varepsilon) | s_surv, iss_gross | yes |  |
-| kappa_dp | 0.9682658953 | \kappa = s\,(1/\beta - d/p^A)^{-1} | s_surv, dp, beta | no (outside s < kappa < 1) |  |
+| kappa_ipo | 0.9806099828 | \kappa = s\,/\,(1 - \varepsilon) | s_surv, eps_ipo | yes |  |
+| m_ipo | 6.218663555 | m = (1 - s)\,/\,\varepsilon | s_surv, eps_ipo |  |  |
+| kappa_ipo_listed | 0.9804162413 | \kappa = s\,/\,(1 - \varepsilon) | s_surv, eps_ipo_listed | yes |  |
+| m_ipo_listed | 6.567985209 | m = (1 - s)\,/\,\varepsilon | s_surv, eps_ipo_listed |  |  |
+| kappa_iss | 0.9801850188 | \kappa = s\,/\,(1 - \varepsilon) | s_surv, iss_gross | yes |  |
+| kappa_dp | 0.9682672781 | \kappa = s\,(1/\beta - d/p^A)^{-1} | s_surv, dp, beta | no (outside s < kappa < 1) |  |
 | lsm_x | 0.8059489883 | x = p^H/p^J | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
-| lsm_hire_cost | 0.15480716 | (\kappa/p^J)/(wh) | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
-| lsm_hiring_share | 0.01898777936 | \kappa v / Y | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
-| lsm_labour_share | 0.6463523488 | whn/Y | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
-| lsm_z_mpl | 0.6575969242 | z/MPL,\ z = b + \text{leisure} | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
-| lsm_surplus | 0.3424030758 | (MPL - z)/MPL | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
+| lsm_hire_cost | 0.1548072534 | (\kappa/p^J)/(wh) | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
+| lsm_hiring_share | 0.01898779368 | \kappa v / Y | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
+| lsm_labour_share | 0.6463524465 | whn/Y | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
+| lsm_z_mpl | 0.6575969404 | z/MPL,\ z = b + \text{leisure} | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
+| lsm_surplus | 0.3424030596 | (MPL - z)/MPL | U_mean, pH_q, pJ_dfh, h_share_112, repl_ratio_eff, beta, g | yes |  |
 
-Implied with trend growth = TFP trend (1.622135483 percent a year): beta_ret 0.9827066354; beta_r_bill 1.001809536; delta 0.01580661906; alpha 0.3283484072; kappa_bds 0.9832551244; m_bds 3.607025395; kappa_ipo 0.9803753241; m_ipo 6.646858912; kappa_ipo_listed 0.9801583595; m_ipo_listed 7.09902242; kappa_iss 0.9801859432; kappa_dp 0.9682658953; lsm_x 0.8059489883; lsm_hire_cost 0.15480716; lsm_hiring_share 0.01898777936; lsm_labour_share 0.6463523488; lsm_z_mpl 0.6575969242; lsm_surplus 0.3424030758.
+Implied with trend growth = TFP trend (1.622135483 percent a year): beta_ret 0.9827080283; beta_r_bill 1.001809536; delta 0.01580661906; alpha 0.32833574; kappa_bds 0.9832551244; m_bds 3.607025395; kappa_ipo 0.9806099828; m_ipo 6.218663555; kappa_ipo_listed 0.9804162413; m_ipo_listed 6.567985209; kappa_iss 0.9801850188; kappa_dp 0.9682672781; lsm_x 0.8059489883; lsm_hire_cost 0.1548072534; lsm_hiring_share 0.01898779368; lsm_labour_share 0.6463524465; lsm_z_mpl 0.6575969404; lsm_surplus 0.3424030596.
 
 ## Model steady states (model pages, baseline calibration)
 
-- stock: d_y 0.1192; pd_annual 15.03; dp_annual 6.654; return_annual 8.693
-- rbc: hours 0.2; k_y_annual 1.783188; i_y 0.214088; c_y 0.785912; r_annual 8.693108
-- lsm: s 0.1897639893; labour_share 0.6463523488; z_over_MPL 0.6575969242; x 0.8059489883; I_Y 0.2140876921
+- stock: d_y 0.1192; pd_annual 15.03; dp_annual 6.653; return_annual 8.693
+- rbc: hours 0.2; k_y_annual 1.783244; i_y 0.214094; c_y 0.785906; r_annual 8.692529
+- lsm: s 0.1897639893; labour_share 0.6463524465; z_over_MPL 0.6575969404; x 0.8059489883; I_Y 0.2140943266
 
 ## Values in the literature (W42-W43)
 
