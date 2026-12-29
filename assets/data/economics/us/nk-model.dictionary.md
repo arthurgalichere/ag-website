@@ -1,6 +1,6 @@
 # Data dictionary: nk-model.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/nk-model.json (generated 2026-12-29T02:29:48+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/nk-model.json (generated 2026-12-29T02:42:19+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -21,7 +21,7 @@ Values shown for the first version when a block repeats (placeholders as above).
 |---|---|
 | dashboard | str: nk-model |
 | country | values: code = US, name = United States |
-| generated_at_utc | str: 2026-12-29T02:29:48+00:00 |
+| generated_at_utc | str: 2026-12-29T02:42:19+00:00 |
 | data_generated_at_utc | str: 2026-12-24T23:06:53+00:00 |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | means | values: infl = 3.1717, ff = 4.5939 |

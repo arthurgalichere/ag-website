@@ -6,7 +6,7 @@
     "frequency": "annual",
     "growth": "none in the model; data rates are measured minus growth"
   },
-  "generated_at_utc": "2026-12-29T02:28:58+00:00",
+  "generated_at_utc": "2026-12-29T02:41:29+00:00",
   "about": "Per-model calibration file (feedback W37). Parameters: AN Table 2 plus π and ξ of the draft, not yet re-calibrated for bbr. Targets: AN's value and the site's value on each sample; role as decided on 27 Nov 2026 (D6, W48): spread and D/N targeted, ROE a check, the rest reported or external. 'decided' fields are filled by the calibration chat as Arthur decides. Default sample: up to date (W47); 1959–2012 for replication only.",
   "parameters": [
     {
