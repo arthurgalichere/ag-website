@@ -70,12 +70,12 @@ parameter,nk_omega,75.0,,none,-,,,,nk,Price-adjustment cost (Rotemberg),,
 parameter,nk_phi_pi,1.5,,none,Q,,,,nk,Policy response to inflation,,
 parameter,nk_phi_y,0.125,,none,Q,,,,nk,Policy response to the output gap (quarterly rates),,
 parameter,nk_rho_a,0.7383213245344677,,autocorr,Q,,,,nk,Persistence of technology,,
-parameter,nk_rho_th,0.8159373073562595,,autocorr,Q,,,,nk,Persistence of the weight on the disutility of labour,,
-parameter,nk_rho_z,0.8765127608850439,,autocorr,Q,,,,nk,Persistence of the discount factor (demand),,
+parameter,nk_rho_th,0.8158890754762504,,autocorr,Q,,,,nk,Persistence of the weight on the disutility of labour,,
+parameter,nk_rho_z,0.8765073985145366,,autocorr,Q,,,,nk,Persistence of the discount factor (demand),,
 parameter,nk_sd_a,0.7529114003458122,,lp100_q,Q,,,,nk,Technology shock (percent),,
-parameter,nk_sd_th,5.91314370380097,,lp100_q,Q,,,,nk,Labour-preference shock (percent),,
-parameter,nk_sd_z,1.752730342790882,,lp100_q,Q,,,,nk,Demand shock (percent),,
-parameter,nk_sd_nu,3.1936967047844522,,pp_y,Q,,,,nk,"Monetary policy shock (percentage points, annual rate)",,
+parameter,nk_sd_th,5.91366094206003,,lp100_q,Q,,,,nk,Labour-preference shock (percent),,
+parameter,nk_sd_z,1.7528769071937327,,lp100_q,Q,,,,nk,Demand shock (percent),,
+parameter,nk_sd_nu,3.194017639404845,,pp_y,Q,,,,nk,"Monetary policy shock (percentage points, annual rate)",,
 parameter,lsm_theta,1.36054055,,none,-,,,,lsm,Weight of leisure in utility (labour search),,"Galichère, RBC with labour search (draft, 2026) 3.48 (-, set)"
 parameter,lsm_s,0.1897639893,,share,Q,,,,lsm,Separation probability (per quarter),,"Galichère, RBC with labour search (draft, 2026) 0.12 (Q, set)"
 parameter,lsm_m,0.8066591204,,none,Q,,,,lsm,Matching efficiency (scale of the matching function),,"Galichère, RBC with labour search (draft, 2026) 0.66 (Q, set)"

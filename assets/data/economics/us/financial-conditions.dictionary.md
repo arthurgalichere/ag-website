@@ -6,12 +6,12 @@ File: https://arthurgalichere.com/assets/data/economics/us/financial-conditions.
 
 | path | meaning | units | transformation | first | last | n |
 |---|---|---|---|---|---|---|
-| indicators.nfci.observations.value | Chicago Fed National Financial Conditions Index (NFCI) | Index (0 = average financial conditions; positive = tighter than average) | weekly values averaged by month, then by quarter (complete quarters only); the NFCI starts on 8 January 1971, so 1971 Q1 averages 12 of its 13 weeks | 1971-01-01 | 2026-07-01 | 223 |
-| indicators.anfci.observations.value | Chicago Fed Adjusted National Financial Conditions Index (ANFCI) | Index (0 = average financial conditions; positive = tighter than average) | weekly values averaged by month, then by quarter (complete quarters only) | 1971-01-01 | 2026-07-01 | 223 |
-| indicators.nfci_risk.observations.value | NFCI risk subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-01-01 | 2026-07-01 | 223 |
-| indicators.nfci_credit.observations.value | NFCI credit subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-01-01 | 2026-07-01 | 223 |
-| indicators.nfci_leverage.observations.value | NFCI leverage subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-01-01 | 2026-07-01 | 223 |
-| indicators.nfci_nonfin_leverage.observations.value | NFCI nonfinancial leverage subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-01-01 | 2026-07-01 | 223 |
+| indicators.nfci.observations.value | Chicago Fed National Financial Conditions Index (NFCI) | Index (0 = average financial conditions; positive = tighter than average) | weekly values averaged by month, then by quarter (complete quarters only); the NFCI starts on 8 January 1971, so 1971 Q1 averages 12 of its 13 weeks | 1971-04-01 | 2026-07-01 | 222 |
+| indicators.anfci.observations.value | Chicago Fed Adjusted National Financial Conditions Index (ANFCI) | Index (0 = average financial conditions; positive = tighter than average) | weekly values averaged by month, then by quarter (complete quarters only) | 1971-04-01 | 2026-07-01 | 222 |
+| indicators.nfci_risk.observations.value | NFCI risk subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-04-01 | 2026-07-01 | 222 |
+| indicators.nfci_credit.observations.value | NFCI credit subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-04-01 | 2026-07-01 | 222 |
+| indicators.nfci_leverage.observations.value | NFCI leverage subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-04-01 | 2026-07-01 | 222 |
+| indicators.nfci_nonfin_leverage.observations.value | NFCI nonfinancial leverage subindex | Index (0 = average financial conditions; positive = tighter than average) | level as published | 1971-04-01 | 2026-07-01 | 222 |
 | indicators.stlfsi.observations.value | St. Louis Fed Financial Stress Index | Index (0 = normal; positive = above-average stress) | level as published | 1994-01-01 | 2026-07-01 | 131 |
 | indicators.kcfsi.observations.value | Kansas City Financial Stress Index | Index (0 = normal; positive = above-average stress) | level as published | 1990-04-01 | 2026-07-01 | 146 |
 | indicators.vix.observations.value | CBOE Volatility Index (VIX), quarterly average | Percent (annualised implied volatility) | level as published | 1990-01-01 | 2026-07-01 | 147 |

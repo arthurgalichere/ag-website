@@ -1,6 +1,6 @@
 # Calibration data — arthurgalichere.com
 
-Generated: 2026-12-29T02:31:26+00:00 (UTC). Page: https://arthurgalichere.com/dsge/calibration.html. Full file with definitions, sources and notes: https://arthurgalichere.com/assets/data/economics/us/calibration.json. Data dictionary: https://arthurgalichere.com/assets/data/economics/us/calibration.dictionary.md. Site index: https://arthurgalichere.com/llms.txt.
+Generated: 2026-12-29T02:37:02+00:00 (UTC). Page: https://arthurgalichere.com/dsge/calibration.html. Full file with definitions, sources and notes: https://arthurgalichere.com/assets/data/economics/us/calibration.json. Data dictionary: https://arthurgalichere.com/assets/data/economics/us/calibration.dictionary.md. Site index: https://arthurgalichere.com/llms.txt.
 
 Values are at full precision. unit_code: share (fraction), years, pct_y (percent a year, annualised quarterly rate), pp_y (percentage points of an annual rate), pct_q (percent a quarter), pct (percent, not a rate per period), ratio, log (natural-log points), lp100_q (log points x 100 per quarter), autocorr, net_rate_q (net rate per quarter, x - 1), none. q_decimal: the value as a decimal per quarter, the form the models use. used_by: models whose decided calibration uses the row (the page's defaults, e.g. HP-filtered survival dynamics, are shown for all models). Models: rbc = The Canonical RBC Model; lag = RBC Model with an Investment Installation Lag; stock = The RBC Model with a Stock Market; nk = The Canonical New Keynesian Model; smd = Stock-market dynamics model (forthcoming); lsm = RBC model with labour search frictions (exploratory).
 
@@ -28,12 +28,12 @@ Values are at full precision. unit_code: share (fraction), years, pct_y (percent
 | nk_phi_pi | \phi_\pi | 1.5 | none | Q | nk |
 | nk_phi_y | \phi_y | 0.125 | none | Q | nk |
 | nk_rho_a | \rho_A | 0.7383213245 | autocorr | Q | nk |
-| nk_rho_th | \rho_\theta | 0.8159373074 | autocorr | Q | nk |
-| nk_rho_z | \rho_\zeta | 0.8765127609 | autocorr | Q | nk |
+| nk_rho_th | \rho_\theta | 0.8158890755 | autocorr | Q | nk |
+| nk_rho_z | \rho_\zeta | 0.8765073985 | autocorr | Q | nk |
 | nk_sd_a | \sigma_A | 0.7529114003 | lp100_q | Q | nk |
-| nk_sd_th | \sigma_\theta | 5.913143704 | lp100_q | Q | nk |
-| nk_sd_z | \sigma_\zeta | 1.752730343 | lp100_q | Q | nk |
-| nk_sd_nu | \sigma_\nu | 3.193696705 | pp_y | Q | nk |
+| nk_sd_th | \sigma_\theta | 5.913660942 | lp100_q | Q | nk |
+| nk_sd_z | \sigma_\zeta | 1.752876907 | lp100_q | Q | nk |
+| nk_sd_nu | \sigma_\nu | 3.194017639 | pp_y | Q | nk |
 | lsm_theta | \theta | 1.36054055 | none | - | lsm |
 | lsm_s | s | 0.1897639893 | share | Q | lsm |
 | lsm_m | m | 0.8066591204 | none | Q | lsm |
