@@ -1,6 +1,6 @@
 # Data dictionary: nk-model.json
 
-File: https://arthurgalichere.com/assets/data/economics/us/nk-model.json (generated 2026-12-29T02:42:19+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
+File: https://arthurgalichere.com/assets/data/economics/us/nk-model.json (generated 2026-12-29T20:07:28+00:00 UTC). Missing values are JSON null. Dates are the first day of the period (quarter, month or year). When a series exists in several versions, one row covers them, with a placeholder in the path: . First and last dates marked (varies) differ across those versions.
 
 ## Series
 
@@ -21,12 +21,12 @@ Values shown for the first version when a block repeats (placeholders as above).
 |---|---|
 | dashboard | str: nk-model |
 | country | values: code = US, name = United States |
-| generated_at_utc | str: 2026-12-29T02:42:19+00:00 |
-| data_generated_at_utc | str: 2026-12-24T23:06:53+00:00 |
+| generated_at_utc | str: 2026-12-29T20:07:28+00:00 |
+| data_generated_at_utc | str: 2026-12-29T02:33:30+00:00 |
 | recessions | recession dates (peak, trough) used to shade the charts |
 | means | values: infl = 3.1717, ff = 4.5939 |
-| calibration.rho | values: a = 0.7383213245344677, th = 0.8159373073562595, z = 0.8765127608850439, nu = 0.0 |
-| calibration.sd | values: a = 0.7529114003458122, th = 5.91314370380097, z = 1.752730342790882, nu = 3.1936967047844522 |
+| calibration.rho | values: a = 0.7383213245344677, th = 0.8159373073562596, z = 0.8765127608850439, nu = 0.0 |
+| calibration.sd | values: a = 0.7529114003458122, th = 5.91314370380097, z = 1.7527303427908816, nu = 3.1936967047844522 |
 | calibration.pricing | str: calvo |
 | calibration.measure | str: demeaned |
 | calibration.sample | list: 1954-07-01, 2026-07-01 |
