@@ -1,4 +1,4 @@
-/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-29 22:07 UTC (Claude, economics chat) */
 /* =========================================================
    main-indicators.js: /economics/main-indicators.html
    Loads the generated main-indicators JSON for the selected
@@ -33,11 +33,11 @@
     cf: { field: 'cf_trend', label: 'Christiano–Fitzgerald trend', color: '--chart-3', dash: '1.5 3.5' },
   };
   const TREND_NAMES = { none: 'no trend', hp: 'HP trend', cf: 'Christiano–Fitzgerald trend', comparison: 'trend comparison' };
-  /* Several series of equal importance: equal-weight colours (none in the
-     site blue, kept for single-series charts). With a red benchmark, the
-     components use equal-weight colours other than orange-red. */
-  const MULTI = ['--series-1', '--series-2', '--series-3', '--series-4'];
-  const COMPONENTS = ['--series-4', '--series-2', '--series-3', '--series-1'];
+  /* Several series: colours that colour-blind readers can tell apart. The
+     benchmark is orange, so its components never are. Test of 29 Dec 2026; to
+     go back: MULTI = --series-1, -2, -3, -4; COMPONENTS = --series-4, -2, -3, -1. */
+  const MULTI = ['--line-1', '--line-2', '--line-3', '--line-4'];
+  const COMPONENTS = ['--line-1', '--line-3', '--line-4', '--line-5'];
   /* Composition charts: the aggregate is drawn in the site blue, thicker. */
   /* The benchmark of a composition chart (GDP, consumption, investment):
      red and dashed, same thickness as the other lines. */

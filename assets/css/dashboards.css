@@ -1,4 +1,4 @@
-/* Last edited: 2026-12-29 12:45 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-29 22:07 UTC (Claude, economics chat) */
 /* =========================================================
    Economics dashboards: /economics/business-cycles.html,
    /economics/main-indicators.html and later dashboards.
@@ -19,6 +19,14 @@
   --series-2: #009e73;
   --series-3: #cc79a7;
   --series-4: #0072b2;
+  /* Lines that colour-blind readers can tell apart, every pair (as on the
+     growth pages). Test on Main Economic Indicators only (29 Dec 2026). */
+  --line-1: #3b5a75;
+  --line-2: #e07000;
+  --line-3: #3f9fdc;
+  --line-4: #1c1c1e;
+  --line-5: #a24fc8;
+  --line-6: #8a1a1a;
   /* Benchmark series on charts with several series (red, dashed), and its
      muted version when it is only context (light grey). */
   --chart-benchmark: #e07000;
@@ -1276,3 +1284,8 @@ button.button-link { cursor: pointer; font-family: inherit; }
 .text-button { padding: 0; border: 0; background: none; color: var(--accent-strong); font: inherit; font-size: 0.78rem; cursor: pointer; }
 .text-button:hover { text-decoration: underline; }
 [data-table="accounting"] { margin-bottom: 1.6rem; }
+
+/* Two panels of one figure (extreme poverty since 1820). */
+.chart-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem 1.5rem; }
+.chart-pair[hidden] { display: none; }
+.panel-title { margin: 0 0 0.3rem; text-align: center; color: var(--ink-soft); font-size: 0.9rem; }

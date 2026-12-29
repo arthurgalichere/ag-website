@@ -1,4 +1,4 @@
-/* Last edited: 2026-12-29 12:45 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-29 20:22 UTC (Claude, economics chat) */
 /* =========================================================
    dashboards.js: shared tools for the economics dashboards
    (business-cycles, main-indicators, ...). Dependency-free.
@@ -303,7 +303,9 @@ window.AGDashboards = (() => {
         svg('line', {
           x1: x(year), x2: x(year), y1: margin.top + plotH, y2: margin.top + plotH + 4, stroke: zero,
         }, axis);
-        const text = svg('text', { x: x(year), y: margin.top + plotH + 17, 'text-anchor': 'middle' }, axis);
+        // On phones, a label at the right edge ends there instead of sticking out.
+        const atEdge = compact && x(year) > margin.left + plotW - 8;
+        const text = svg('text', { x: atEdge ? margin.left + plotW + 4 : x(year), y: margin.top + plotH + 17, 'text-anchor': atEdge ? 'end' : 'middle' }, axis);
         text.textContent = String(year);
       });
       svg('line', {

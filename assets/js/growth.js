@@ -1,5 +1,5 @@
 /*
-  Last edited: 2026-12-29 12:45 UTC (Claude, economics chat)
+  Last edited: 2026-12-29 21:46 UTC (Claude, economics chat)
   Pages Economic Growth and Development (economic-growth.html) and Growth
   (growth.html). Both read one JSON file made by growth_data.py. The page is
   the one named in data-dashboard; each figure is a function in CHARTS, named
@@ -11,8 +11,15 @@
   if (!body) return;
   const A = window.AGDashboards;
   const { formatNumber, siteUrl, svg, cssVar } = A;
-  const COLOURS = ['#1f4e79', '#b5452c', '#2e7d5b', '#c08a1e', '#6a4c93', '#3f8fa8', '#8c5a3c', '#7a7a7a', '#c2558a', '#5b7f2b'];
-  const MAX_COUNTRIES = COLOURS.length;
+  /* Six colours that readers with a colour-vision deficiency can tell apart,
+     every pair (checked with the simulations of Machado, Oliveira and Fernandes,
+     2009); then the first four again, dashed. */
+  const COLOURS = ['#3b5a75', '#e07000', '#3f9fdc', '#1c1c1e', '#a24fc8', '#8a1a1a'];
+  const STYLES = [...COLOURS.map(color => ({ color })), ...COLOURS.slice(0, 4).map(color => ({ color, dash: '7 5' }))];
+  const MAX_COUNTRIES = STYLES.length;
+  /* The benchmark countries keep the same style on every chart. */
+  const BENCHMARKS = ['USA', 'GBR', 'FRA', 'DEU', 'JPN', 'ARG', 'CHN', 'IND', 'GHA', 'ZAF'];
+  const WORLD = { color: '#2ca02c', dash: '7 5' };
   const state = { data: null, version: '11.0', live: new Map() };
   const base = body.dataset.siteBase;
   const name = code => (code === 'USA' ? 'United States' : state.data.names[code] || code);
@@ -42,6 +49,15 @@
     const field = document.createElement('div');
     field.className = 'country-picker';
     const chosen = codes.filter(code => available().includes(code));
+    /* Each country keeps its style while others are added or removed. */
+    const slots = new Map();
+    const settle = () => {
+      [...slots.keys()].filter(code => !chosen.includes(code)).forEach(code => slots.delete(code));
+      const used = () => [...slots.values()];
+      chosen.filter(code => !slots.has(code) && BENCHMARKS.includes(code) && !used().includes(BENCHMARKS.indexOf(code)))
+        .forEach(code => slots.set(code, BENCHMARKS.indexOf(code)));
+      chosen.filter(code => !slots.has(code)).forEach(code => slots.set(code, STYLES.findIndex((_, i) => !used().includes(i))));
+    };
     const draw = () => {
       field.textContent = '';
       chosen.forEach(code => {
@@ -65,7 +81,11 @@
     };
     draw();
     box.append(field);
-    return { get codes() { return chosen.filter(code => available().includes(code)); }, refresh: draw };
+    return {
+      get codes() { return chosen.filter(code => available().includes(code)); },
+      style(code) { settle(); return STYLES[slots.get(code)]; },
+      refresh: draw,
+    };
   }
 
   function choice(card, label, options, value, onChange) {
@@ -113,7 +133,7 @@
     const xs = [...new Set(series.flatMap(item => item.x))].filter(x => x >= from).sort((a, b) => a - b);
     const items = series.map((item, i) => {
       const map = new Map(item.x.map((x, k) => [x, item.y[k]]));
-      return { label: item.label, color: item.color || COLOURS[i], dash: item.dash, values: xs.map(x => map.get(x) ?? null) };
+      return { label: item.label, color: item.color || STYLES[i].color, dash: item.color ? item.dash : item.dash || STYLES[i].dash, values: xs.map(x => map.get(x) ?? null) };
     });
     part(card, 'chart-subtitle').textContent = options.subtitle;
     legend(card, items);
@@ -122,6 +142,31 @@
       ratio: options.ratio, connect: true, xStep: yearStep(xs, frame), readBy: 'year', yRange: options.ratio ? undefined : options.yRange,
       zeroLine: options.zeroLine, readout: part(card, 'chart-readout'), label: options.label,
     }));
+  }
+
+  /* Panels next to each other (one under the other on phones), one series each. */
+  function pair(card, subtitle, panels) {
+    part(card, 'chart-subtitle').textContent = subtitle;
+    legend(card, []);
+    draw(card, frame => {
+      frame.classList.add('chart-pair');
+      const charts = panels.map(panel => {
+        const box = document.createElement('div');
+        const title = document.createElement('p');
+        title.className = 'panel-title';
+        title.textContent = panel.title;
+        const area = document.createElement('div');
+        area.className = 'chart-frame';
+        box.append(title, area);
+        frame.append(box);
+        const { x: xs, y } = panel.data;
+        return A.lineChart(area, {
+          xValues: xs, xLabel: year => `Year ${year}`, series: [{ label: panel.title, color: COLOURS[0], values: y }], yTitle: panel.yTitle, digits: panel.digits ?? 0,
+          connect: true, xStep: Math.max(50, yearStep(xs, area)), readBy: 'year', yRange: panel.yRange, readout: part(card, 'chart-readout'), label: panel.label,
+        });
+      });
+      return { destroy() { charts.forEach(chart => chart.destroy()); } };
+    });
   }
 
   /* Ticks of a ratio axis inside [min, max]: powers of 2, or 1, 2, 5, 10, 20, 50... */
@@ -316,13 +361,13 @@
   /* ---------- the charts ---------- */
   const maddison = code => ({ label: name(code), ...state.data.maddison.data[code] });
   const pwtLine = (code, key = 'y') => ({ label: name(code), x: pwt().years, y: pwt()[key][code] });
-  const MAIN = ['USA', 'GBR', 'DEU', 'JPN', 'ARG', 'CHN', 'IND', 'GHA'];
-  const MARKED = ['USA', 'CHN', 'IND', 'GBR', 'BRA', 'NGA', 'JPN', 'ZAF', 'ETH', 'QAT', 'DEU', 'KOR', 'ARG', 'GHA', 'BDI', 'NOR', 'RWA', 'VNM'];
+  const MAIN = ['USA', 'GBR', 'FRA', 'DEU', 'JPN', 'ARG', 'CHN', 'IND', 'GHA'];
+  const MARKED = ['USA', 'CHN', 'IND', 'FRA', 'GBR', 'BRA', 'NGA', 'JPN', 'ZAF', 'ETH', 'QAT', 'DEU', 'KOR', 'ARG', 'GHA', 'BDI', 'NOR', 'RWA', 'VNM'];
 
   function longRun(card, codes, from, options) {
     let ratio = 'level';
     const redraw = () => {
-      lines(card, pick.codes.map(maddison), {
+      lines(card, pick.codes.map(code => ({ ...maddison(code), ...pick.style(code) })), {
         from, ratio: ratio === 'ratio', yRange: [0, 0], yTitle: state.data.maddison.unit,
         subtitle: `Real GDP per capita, ${state.data.maddison.unit}${ratio === 'ratio' ? ', ratio scale' : ''}`, label: options.label,
       });
@@ -368,20 +413,21 @@
 
   const plain = (card, series, options) => lines(card, series, options);
   const INCOME = { WLD: 'World', HIC: 'High-income countries', LMY: 'Low- and middle-income countries', LIC: 'Low-income countries' };
-  const income = (data, codes) => codes.map(code => ({ label: INCOME[code], ...data[code] }));
+  const INCOME_STYLES = { WLD: WORLD, HIC: STYLES[0], LMY: STYLES[1], LIC: STYLES[3] };
+  const income = (data, codes) => codes.map(code => ({ label: INCOME[code], ...INCOME_STYLES[code], ...data[code] }));
 
   const accountingYears = () => Object.keys(pwt().accounting);
   let accountingYear = '2019';
   const accounting = () => pwt().accounting[accountingYear] || pwt().accounting[accountingYears().at(-1)];
 
   const CHARTS = {
-    'very-long-run': card => longRun(card, ['USA', 'GBR', 'JPN', 'ARG', 'CHN', 'GHA'], 1, { label: 'GDP per capita over the very long run' }),
+    'very-long-run': card => longRun(card, ['USA', 'GBR', 'FRA', 'JPN', 'ARG', 'CHN', 'GHA'], 1, { label: 'GDP per capita over the very long run' }),
     'united-states': card => lines(card, [maddison('USA')], {
       from: 1870, yRange: [0, 0], yTitle: state.data.maddison.unit, subtitle: `Real GDP per capita, ${state.data.maddison.unit}`, label: 'GDP per capita of the United States since 1870',
     }),
-    'long-run': card => longRun(card, ['USA', 'GBR', 'DEU', 'JPN', 'ARG', 'ZAF', 'CHN'], 1870, { label: 'GDP per capita since 1870' }),
+    'long-run': card => longRun(card, ['USA', 'GBR', 'FRA', 'DEU', 'JPN', 'ARG', 'ZAF', 'CHN'], 1870, { label: 'GDP per capita since 1870' }),
     'post-war': card => {
-      const redraw = () => lines(card, pick.codes.map(code => pwtLine(code)), {
+      const redraw = () => lines(card, pick.codes.map(code => ({ ...pwtLine(code), ...pick.style(code) })), {
         yRange: [0, 0], yTitle: usd(pwt().base), subtitle: `Real GDP per capita, ${usd(pwt().base)}, Penn World Table ${state.version}`, label: 'GDP per capita since 1950',
       });
       const pick = picker(card, MAIN, () => Object.keys(pwt().y), redraw);
@@ -410,18 +456,22 @@
         draw(card, frame => bars(frame, { items, yTitle: usd(pwt().base), label: `GDP per capita in ${select.value}` }));
       };
       select.addEventListener('change', redraw);
-      const pick = picker(card, ['GHA', 'IND', 'CHN', 'ARG', 'GBR', 'USA'], () => Object.keys(pwt().y), redraw);
+      const pick = picker(card, ['GHA', 'IND', 'CHN', 'ARG', 'FRA', 'GBR', 'USA'], () => Object.keys(pwt().y), redraw);
       redraw();
       return () => { fill(); pick.refresh(); redraw(); };
     },
-    'growth-rates': card => plain(card, [['WLD', 'World'], ['ADV', 'Advanced economies'], ['OTH', 'Other economies']].map(([k, label]) => ({ label, ...state.data.growth[k] })), {
+    'growth-rates': card => plain(card, [['WLD', 'World', WORLD], ['ADV', 'Advanced economies', STYLES[0]], ['OTH', 'Other economies', STYLES[1]]].map(([k, label, style]) => ({ label, ...style, ...state.data.growth[k] })), {
       zeroLine: true, digits: 1, yTitle: 'Percent', subtitle: 'Growth of real GDP per capita, percent a year', label: 'Growth of GDP per capita, advanced and other economies',
     }),
     hdi: card => wellbeing(card, 'hdi', 'Human Development Index', 3),
     satisfaction: card => wellbeing(card, 'satisfaction', 'Life Satisfaction (0 to 10)', 1),
-    'poverty-long': card => plain(card, [{ label: 'World', ...state.data.poverty.long_run }], {
-      yRange: [0, 100], digits: 1, yTitle: 'Percent of World Population', subtitle: 'Share of people who cannot afford basic needs, percent', label: 'Extreme poverty in the world since 1820',
-    }),
+    'poverty-long': card => {
+      const { long_run: share, long_run_people: people } = state.data.poverty;
+      pair(card, 'People who cannot afford basic needs', [
+        ...(people ? [{ title: 'Number of people', data: people, yRange: [0, 0], yTitle: 'Millions of People', label: 'Number of people in extreme poverty since 1820' }] : []),
+        { title: 'Share of the world population', data: share, yRange: [0, 100], digits: 1, yTitle: 'Percent of World Population', label: 'Share of the world population in extreme poverty since 1820' },
+      ]);
+    },
     'poverty-lines': card => plain(card, [['300', '$3.00 a day'], ['420', '$4.20 a day'], ['830', '$8.30 a day']].map(([k, label]) => ({ label, ...state.data.poverty.lines[k] })), {
       yRange: [0, 0], digits: 1, yTitle: 'Percent of World Population', subtitle: 'Share of the world population below three poverty lines, percent (2021 PPP)', label: 'Poverty in the world at three poverty lines',
     }),
@@ -441,7 +491,7 @@
     investment: card => averages(card, 1, 'Investment Rate, Percent of GDP', 'Average investment rate'),
     depreciation: card => averages(card, 2, 'Depreciation Rate, Percent', 'Average depreciation rate'),
     labour: card => {
-      const redraw = () => lines(card, pick.codes.map(code => ({ label: name(code), x: pwt().years, y: pwt().labour[code].map(v => (v == null ? null : 100 * v)) })), {
+      const redraw = () => lines(card, pick.codes.map(code => ({ ...pick.style(code), label: name(code), x: pwt().years, y: pwt().labour[code].map(v => (v == null ? null : 100 * v)) })), {
         digits: 1, yTitle: 'Percent of GDP', subtitle: `Labour compensation, percent of GDP, Penn World Table ${state.version}`, label: 'Labour share across countries',
       });
       const pick = picker(card, ['USA', 'SWE', 'CAN', 'JPN', 'FRA'], () => Object.keys(pwt().labour), redraw);
@@ -502,7 +552,7 @@
     return cross(card, () => ({
       points: Object.entries(accounting()).map(([code, v]) => ({ code, x: v[2], y: v[column] })), xTitle: 'Observed Output per Person (US = 1)', yTitle: `${yTitle} (US = 1)`,
       subtitle: `${subtitle}, ${accountingYear}, ratio scales`, log: 2, yLog: 2, format: fraction, yFormat: fraction, diagonal,
-      labels: [...state.data.lecture, 'NOR', 'LUX', 'QAT', 'ETH', 'NGA', 'KOR'],
+      labels: [...state.data.lecture, 'FRA', 'NOR', 'LUX', 'QAT', 'ETH', 'NGA', 'KOR'],
       read: p => `observed output: ${formatNumber(p.x, 3)} · ${yTitle.toLowerCase().replace('tfp', 'TFP')}: ${formatNumber(p.y, 3)}`,
     }));
   }
@@ -561,10 +611,28 @@
   }
 
   /* ---------- picture for slides ---------- */
+  /* The panels of a pair as one drawing, each under its title. */
+  function sideBySide(card, sources) {
+    const titles = [...card.querySelectorAll('.panel-title')].map(p => p.textContent);
+    const sizes = sources.map(s => s.viewBox.baseVal);
+    const [gap, top] = [24, 26];
+    const width = sizes.reduce((sum, b) => sum + b.width, 0) + gap * (sizes.length - 1);
+    const all = svg('svg', { viewBox: `0 0 ${width} ${top + Math.max(...sizes.map(b => b.height))}` });
+    let at = 0;
+    sources.forEach((s, i) => {
+      const g = svg('g', { transform: `translate(${at} ${top})` }, all);
+      svg('text', { x: sizes[i].width / 2, y: -8, 'text-anchor': 'middle', 'font-size': 15, fill: '#3a3a3c' }, g).textContent = titles[i];
+      [...s.childNodes].forEach(node => g.append(node.cloneNode(true)));
+      at += sizes[i].width + gap;
+    });
+    return all;
+  }
+
   let fontRule = null;
   async function picture(card) {
-    const source = part(card, 'chart-frame').querySelector('svg');
-    if (!source) return;
+    const sources = [...part(card, 'chart-frame').querySelectorAll('svg')];
+    if (!sources.length) return;
+    const source = sources.length > 1 ? sideBySide(card, sources) : sources[0];
     if (fontRule === null) {
       try {
         const bytes = new Uint8Array(await (await fetch(siteUrl(base, '/assets/fonts/chart-serif-latin-greek.woff2'))).arrayBuffer());
@@ -588,7 +656,7 @@
     copy.setAttribute('width', w * 3);
     copy.setAttribute('height', height * 3);
     copy.setAttribute('style', 'font-family:ChartPicture,"CMU Serif","Latin Modern Roman",serif');
-    copy.querySelector('.chart-marker')?.remove();
+    copy.querySelectorAll('.chart-marker').forEach(marker => marker.remove());
     const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
     style.textContent = fontRule;
     copy.prepend(style);
