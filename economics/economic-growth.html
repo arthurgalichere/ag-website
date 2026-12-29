@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Economic Growth and Development</title>
+  <meta name="description" content="Facts about economic growth and development: GDP per capita over the very long run, modern economic growth, differences across countries, growth rates of rich and poor countries, GDP and wellbeing, world poverty, life expectancy and child mortality, with data to download." />
+
+  
+
+  <link rel="icon" type="image/png" href="/assets/images/favicon_transparant.png" />
+
+  <!-- Fonts are hosted with the site (assets/fonts, declared in fonts.css). -->
+  <link rel="preload" href="/assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/bitter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+
+  
+  <noscript><style>.is-loading .reveal { animation-play-state: running; }</style></noscript>
+  
+
+  
+  <link rel="stylesheet" href="/assets/css/dashboards.css" />
+  
+</head>
+<body id="top" class="is-loading">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <main id="main-content" class="page">
+    <article class="card">
+      
+<nav class="index-nav" aria-label="Academic Directory">
+  <a href="/"
+     class="index-card"
+     >
+    <span class="idx-label">
+      <i class="fas fa-user" aria-hidden="true"></i>
+      Profile
+    </span>
+  </a>
+
+  <a href="/cv.html"
+     class="index-card"
+     >
+    <span class="idx-label">
+      <i class="fas fa-file" aria-hidden="true"></i>
+      CV
+    </span>
+  </a>
+
+  <a href="/research.html"
+     class="index-card"
+     >
+    <span class="idx-label">
+      <i class="fas fa-chart-line" aria-hidden="true"></i>
+      Research
+    </span>
+  </a>
+
+  <a href="/teaching.html"
+     class="index-card"
+     >
+    <span class="idx-label">
+      <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+      Teaching
+    </span>
+  </a>
+
+  <a href="/economics.html"
+     class="index-card is-current"
+     aria-current="page">
+    <span class="idx-label">
+      <i class="fas fa-chart-pie" aria-hidden="true"></i>
+      Economics
+    </span>
+  </a>
+</nav>
+
+      <section
+  class="page-body dashboard-body"
+  data-dashboard="economic-growth"
+  data-data-url="/assets/data/economics/world/growth-development.json"
+  data-site-base="/"
+>
+  <div class="page-toolbar reveal delay-40">
+  <a href="/economics.html" class="back-link">
+    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    Back to Economics
+  </a>
+</div>
+
+  <header class="reveal delay-80">
+    <p class="eyebrow">Economics · Data and Economic Analysis</p>
+    <h1 class="page-title">Economic Growth and Development</h1>
+    <p class="lead">How living standards have changed over time and across countries: growth over the very long run, modern economic growth since 1870, differences in GDP per capita since 1950, and whether poorer countries are catching up. The last sections look beyond GDP, at wellbeing, poverty and health in the world.</p>
+  </header>
+
+  <div class="dashboard-controls reveal delay-120">
+    <div class="segmented-field" data-control="version">
+      <span class="segmented-label" id="version-label">Penn World Table</span>
+      <div class="segmented" role="group" aria-labelledby="version-label">
+        <button type="button" data-value="11.0" aria-pressed="true">Version 11.0 (to 2023)</button>
+        <button type="button" data-value="10.01" aria-pressed="false">Version 10.01 (to 2019)</button>
+      </div>
+    </div>
+    <div class="dashboard-downloads" data-role="downloads" hidden>
+      <span class="segmented-label">Download data</span>
+      <div class="download-row">
+        <a class="button-link" data-download="pwt" href="#" download>
+          <i class="fas fa-file-csv" aria-hidden="true"></i> GDP per capita since 1950 (CSV)
+        </a>
+        <a class="button-link" data-download="maddison" href="#" download>
+          <i class="fas fa-file-csv" aria-hidden="true"></i> Long run (CSV)
+        </a>
+        <a class="button-link" data-download="indicators" href="#" download>
+          <i class="fas fa-file-csv" aria-hidden="true"></i> Development indicators (CSV)
+        </a>
+        <a class="button-link" data-download="dictionary" href="#" download>
+          <i class="fas fa-file-lines" aria-hidden="true"></i> Dictionary
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout is-quiet dashboard-note">
+    <i class="fas fa-circle-info" aria-hidden="true"></i>
+    <ul class="callout-list">
+      <li>Annual data. Real GDP per capita is adjusted for purchasing power parity (PPP).</li>
+      <li>The version of the Penn World Table applies to the sections Differences across countries and GDP and wellbeing. Version 10.01 is in 2017 USD, version 11.0 in 2021 USD.</li>
+      <li>Venezuela is left out of these two sections: the level of its series in the Penn World Table is set in a year of hyperinflation, which makes its whole history too low.</li>
+    </ul>
+  </div>
+
+  <p class="loading-message" data-role="page-status" role="status">Loading data…</p>
+
+  
+  <section class="content-section reveal delay-160" aria-labelledby="very-long-run-title">
+    <h2 id="very-long-run-title" class="section-title">Growth over the very long run</h2>
+    <p class="section-introduction">For most of human history, incomes hardly changed, and rich and poor countries differed by a factor of two or three only. Sustained growth in living standards is recent, and it started at different times in different places: first in the United Kingdom, then in the United States and other European countries, later in Japan, and only in recent decades in China. Economic historians call the gap that opened up the Great Divergence.</p>
+    
+    <dl class="key-terms">
+      <div class="key-term"><dt>Real GDP per capita</dt><dd>the value of the final goods and services produced in a country in a year, at constant prices, divided by its population.</dd></div>
+      <div class="key-term"><dt>Purchasing power parity (PPP)</dt><dd>one set of international prices used to value the output of every country. Prices are generally higher in rich countries, so market exchange rates would overstate the gaps between countries.</dd></div>
+      <div class="key-term"><dt>Ratio scale</dt><dd>equal distances on the axis are equal ratios. A series that grows at a constant rate is a straight line, and its slope is the growth rate.</dd></div>
+      
+    </dl>
+    
+    <p class="more-link"><a class="text-link" href="#maddison-ribbon" data-open-ribbon>Original sources of the historical estimates <i class="fas fa-arrow-down" aria-hidden="true"></i></a></p>
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-chart="very-long-run">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">GDP per capita over the very long run</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: Maddison Project Database 2023 (Bolt and van Zanden, 2024); original papers listed below.</p>
+        <p class="chart-note">Before 1800, estimates exist for a few years only and are joined by straight lines.</p>
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+    </div>
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="modern-growth-title">
+    <h2 id="modern-growth-title" class="section-title">Modern economic growth</h2>
+    <p class="section-introduction">In the United States, growth has been close to 2 percent a year since 1870. Even large recessions, such as the Great Depression, look small next to this long-run increase. Several European countries followed similar paths, while others changed course: Japan and China after the 1950s, and Argentina, one of the richest countries in 1900, which fell behind.</p>
+    
+    
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-chart="united-states">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">GDP per capita of the United States since 1870</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: Maddison Project Database 2023 (Bolt and van Zanden, 2024); original papers listed below.</p>
+        
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+      <figure class="chart-card" data-chart="long-run">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">GDP per capita since 1870</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: Maddison Project Database 2023 (Bolt and van Zanden, 2024); original papers listed below.</p>
+        <p class="chart-note">With the standard scale, compare income gaps; with the ratio scale, compare growth rates.</p>
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+    </div>
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="differences-title">
+    <h2 id="differences-title" class="section-title">Differences across countries</h2>
+    <p class="section-introduction">Since 1950 the data cover most countries of the world. The gaps in GDP per capita are large, and they change over time: some countries have caught up with the United States, others have not.</p>
+    
+    
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-chart="post-war">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">GDP per capita since 1950</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: Penn World Table (Feenstra, Inklaar and Timmer, 2015); author’s calculations.</p>
+        
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+      <figure class="chart-card" data-chart="one-year">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">GDP per capita in one year</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: Penn World Table (Feenstra, Inklaar and Timmer, 2015); author’s calculations.</p>
+        
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+    </div>
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="catching-up-title">
+    <h2 id="catching-up-title" class="section-title">Are poorer countries catching up?</h2>
+    <p class="section-introduction">Since the beginning of the 2000s, developing economies have grown faster on average than advanced economies. Whether this will continue, and which countries will catch up, is one of the main questions of growth theory.</p>
+    
+    
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-chart="growth-rates">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Growth of GDP per capita: advanced and other economies</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: World Bank, World Development Indicators; author’s calculations.</p>
+        <p class="chart-note">Total GDP over total population of each group. The advanced economies are 27 countries: Western Europe, the United States, Canada, Australia, New Zealand, Japan, South Korea, Singapore, Hong Kong and Israel.</p>
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+    </div>
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="wellbeing-title">
+    <h2 id="wellbeing-title" class="section-title">GDP and wellbeing</h2>
+    <p class="section-introduction">GDP measures what a country can produce. It is not a direct measure of wellbeing: it says nothing about its distribution, working hours or the environment. It is, however, strongly correlated with direct measures of wellbeing, such as human development and the satisfaction that people report with their own life.</p>
+    
+    <dl class="key-terms">
+      <div class="key-term"><dt>Human Development Index</dt><dd>an average of three indices of the United Nations: life expectancy, education, and income per person, from 0 to 1. Income is one of its parts, so some correlation with GDP is by construction.</dd></div>
+      <div class="key-term"><dt>Life satisfaction</dt><dd>the average answer to the question on which step of a ladder, from 0 (the worst possible life) to 10 (the best possible life), people place their own life.</dd></div>
+      
+    </dl>
+    
+    
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-chart="hdi">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Human development and GDP per capita</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Sources: United Nations Development Programme, Human Development Report, via Our World in Data; Penn World Table.</p>
+        
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+      <figure class="chart-card" data-chart="satisfaction">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Life satisfaction and GDP per capita</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Sources: Wellbeing Research Centre, World Happiness Report, based on the Gallup World Poll, via Our World in Data; Penn World Table.</p>
+        <p class="chart-note">Average of three years of surveys, as published in the World Happiness Report.</p>
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+    </div>
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="poverty-title">
+    <h2 id="poverty-title" class="section-title">Poverty in the world</h2>
+    <p class="section-introduction">Growth in living standards has gone with a large fall in poverty. Two centuries ago, most people could not afford basic needs. The share of the world population in extreme poverty has fallen strongly since the 1980s, much of it in Asia. The number of people who are still poor remains very large, and progress depends on where the poverty line is drawn.</p>
+    
+    <dl class="key-terms">
+      <div class="key-term"><dt>Extreme poverty</dt><dd>living on less than $3.00 a day at 2021 purchasing power parities, the international poverty line of the World Bank since 2025. It is typical of the national poverty lines of the poorest countries.</dd></div>
+      <div class="key-term"><dt>Higher poverty lines</dt><dd>$4.20 and $8.30 a day, typical of lower-middle-income and upper-middle-income countries.</dd></div>
+      <div class="key-term"><dt>Cost of basic needs</dt><dd>a poverty line equal to the cost of a minimum of food, heating and housing at local prices, used for the estimates since 1820.</dd></div>
+      
+    </dl>
+    
+    
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-chart="poverty-long">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Extreme poverty in the world since 1820</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: Moatsos (2021), via Our World in Data.</p>
+        <p class="chart-note">Based on the cost of basic needs, so the level is not comparable with the World Bank poverty lines below.</p>
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+      <figure class="chart-card" data-chart="poverty-lines">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Share of the world population living in poverty</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: World Bank, Poverty and Inequality Platform, via the World Development Indicators.</p>
+        
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+      <figure class="chart-card" data-chart="poverty-people">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Number of people living in extreme poverty</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: World Bank; author’s calculation.</p>
+        <p class="chart-note">Poverty rate at $3.00 a day multiplied by world population.</p>
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+    </div>
+  </section>
+  
+  <section class="content-section reveal delay-160" aria-labelledby="health-title">
+    <h2 id="health-title" class="section-title">Health</h2>
+    <p class="section-introduction">People live longer almost everywhere, and far fewer children die before the age of five. Differences between income groups have narrowed, but they are still large.</p>
+    
+    
+    
+    <div class="chart-stack">
+      
+      <figure class="chart-card" data-chart="life">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Life expectancy at birth</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: World Bank, World Development Indicators.</p>
+        
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+      <figure class="chart-card" data-chart="mortality">
+        <figcaption class="chart-header">
+          <div class="chart-heading">
+            <span class="chart-title">Child mortality</span>
+            <span class="chart-subtitle" data-role="chart-subtitle"></span>
+          </div>
+        </figcaption>
+        <div class="growth-controls" data-role="chart-controls"></div>
+        <p class="loading-message" data-role="chart-status">Loading chart…</p>
+        <div class="chart-frame" data-role="chart-frame" hidden></div>
+        <ul class="chart-legend" data-role="chart-legend" aria-label="Chart key" hidden></ul>
+        <p class="chart-readout" data-role="chart-readout" aria-live="polite"></p>
+        <p class="chart-source">Source: World Bank, World Development Indicators.</p>
+        
+        <p class="save-picture"><button type="button" class="text-button" data-role="save-picture" hidden><i class="fas fa-image" aria-hidden="true"></i> Save as picture (PNG)</button></p>
+      </figure>
+      
+    </div>
+  </section>
+  
+
+  <noscript>
+    <p class="render-error">The charts on this page need JavaScript. The data are also in <a href="/downloads/economics/world/world-growth.dictionary.md">CSV files described here</a>.</p>
+  </noscript>
+
+  <section class="content-section reveal delay-220" aria-labelledby="methods-title">
+    <h2 id="methods-title" class="section-title">Definitions and methods</h2>
+
+    <details class="ribbon" id="measure-ribbon">
+      <summary>
+        <span class="ribbon-title">How real GDP per capita is measured</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <p>Real GDP per capita is real GDP at constant national prices divided by population (<em>rgdpna/pop</em> in the Penn World Table). Its level in the base year (2021 in version 11.0, 2017 in version 10.01) is at purchasing power parity, so that countries can be compared, and its growth is that of the national accounts of each country, so that years can be compared.</p>
+        <p>The table also has a measure at chained purchasing power parities (<em>rgdpe</em>), which uses a new set of international prices for each benchmark year. The two are close in recent years, but they can give very different growth rates over long periods. For Argentina, for example, <em>rgdpe</em> per person triples between 1990 and 2014, a growth that the national accounts do not show. The Groningen Growth and Development Centre recommends <em>rgdpna</em> to compare growth over time, and notes that the Maddison Project follows the same approach.</p>
+      </div>
+    </details>
+
+    <details class="ribbon" id="maddison-ribbon">
+      <summary>
+        <span class="ribbon-title">Original sources of the historical estimates</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <p>The Maddison Project Database brings together the work of many economic historians. The original papers behind the countries shown in the two historical figures are listed here; the list changes with the countries that you choose. For recent years, the database uses the Total Economy Database of the Conference Board and, where it has no data, the national accounts of the United Nations.</p>
+        <ul class="reference-list" data-role="maddison-papers"></ul>
+      </div>
+    </details>
+
+    <details class="ribbon" id="references-ribbon">
+      <summary>
+        <span class="ribbon-title">References</span>
+        <i class="fas fa-chevron-down ribbon-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="ribbon-content">
+        <ul class="reference-list">
+          <li>Bolt, J. and van Zanden, J. L. (2024). Maddison style estimates of the evolution of the world economy: A new 2023 update. <em>Journal of Economic Surveys</em>. <a class="text-link" href="https://doi.org/10.1111/joes.12618">doi:10.1111/joes.12618</a></li>
+          <li>Feenstra, R. C., Inklaar, R. and Timmer, M. P. (2015). The next generation of the Penn World Table. <em>American Economic Review</em>, 105(10), 3150–3182.</li>
+          <li>Jones, C. I. (2017). <em>Macroeconomics</em>, 4th edition. W. W. Norton.</li>
+          <li>Moatsos, M. (2021). Global extreme poverty: Present and past since 1820. In OECD, <em>How Was Life? Volume II</em>. OECD Publishing.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  
+<p class="update-note page-dates"><span class="page-created">Page created on 29/12/2026<span class="visually-hidden">. </span></span><span class="data-updated" data-role="update-note" hidden></span></p>
+
+
+  
+
+  <div class="page-note reveal delay-280">
+    <p><strong>© Arthur Galichère.</strong></p>
+    <ul>
+      <li><strong>Errors:</strong> Every effort has been made to ensure the data and calculations are accurate; any remaining errors are mine. If you believe you have found a mistake, or have a comment or suggestion, please <a class="text-link" href="mailto:arthur.galichere@warwick.ac.uk">let me know</a>.</li>
+      <li><strong>Reuse and citation:</strong> GDP per capita from the Penn World Table and the Maddison Project Database, development indicators from the World Bank, human development from the United Nations Development Programme, and life satisfaction from the World Happiness Report (please cite them). The charts, calculations and text are the author’s. When reusing these figures, please cite the original data providers and this website: <strong>Arthur Galichère, <em>Economic Growth and Development</em></strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<script src="/assets/js/dashboards.js" defer></script>
+
+
+      <footer class="foot reveal delay-340">
+  <div class="socials">
+    <a href="mailto:arthur.galichere@warwick.ac.uk" aria-label="Email Arthur Galichère">
+      <i class="fas fa-envelope" aria-hidden="true"></i>
+    </a>
+
+    <a href="https://www.dropbox.com/scl/fi/6gfp5hvfgt76ic6liye70/CV_Arthur_Galichere.pdf?rlkey=g47ostrw9cvmxjdm8t6j2sgbq&amp;st=hik4skpl&amp;dl=1" aria-label="Download Arthur Galichère's CV">
+      <i class="fas fa-file-pdf" aria-hidden="true"></i>
+    </a>
+
+    <a href="https://warwick.ac.uk/fac/soc/economics/staff/agalichere/" target="_blank" rel="noreferrer" aria-label="University profile">
+      <i class="fas fa-university" aria-hidden="true"></i>
+    </a>
+
+    <a href="https://www.linkedin.com/in/arthurgalichere/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+      <i class="fab fa-linkedin" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <a href="#top" class="back-to-top" aria-label="Back to the top of the page" title="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </a>
+
+  <span class="foot-loc">University of Warwick · Coventry, UK</span>
+</footer>
+
+    </article>
+  </main>
+
+  <script src="/assets/js/site.js" defer></script>
+  
+  
+  <script src="/assets/js/growth.js" defer></script>
+  
+</body>
+</html>

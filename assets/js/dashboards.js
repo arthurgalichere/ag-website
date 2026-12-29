@@ -1,4 +1,4 @@
-/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-29 12:45 UTC (Claude, economics chat) */
 /* =========================================================
    dashboards.js: shared tools for the economics dashboards
    (business-cycles, main-indicators, ...). Dependency-free.
@@ -185,7 +185,10 @@ window.AGDashboards = (() => {
       yTitle: 'Percentage Deviation' or the unit (see unitTitle), written
         vertically to the left of the axis, on two lines if it is too long,
       readout: element for the text readout (aria-live),
-      label: accessible description of the chart
+      label: accessible description of the chart,
+      ratio: true for a ratio (logarithmic) y axis; values must be positive,
+      connect: true to join the points on both sides of missing values,
+      readBy: what the arrow keys move by, in the description ("quarter")
     }
   */
   function lineChart(frame, options) {
@@ -206,7 +209,7 @@ window.AGDashboards = (() => {
     frame.setAttribute('tabindex', '0');
     frame.setAttribute('role', 'group');
     frame.setAttribute('aria-roledescription', 'interactive chart');
-    frame.setAttribute('aria-label', `${options.label}. Use the left and right arrow keys to read values by quarter.`);
+    frame.setAttribute('aria-label', `${options.label}. Use the left and right arrow keys to read values by ${options.readBy || 'quarter'}.`);
 
     const root = svg('svg', { class: 'chart-svg', 'aria-hidden': 'true', focusable: 'false' }, frame);
 
@@ -228,10 +231,23 @@ window.AGDashboards = (() => {
         yMax = Math.max(yMax, options.yRange[1]);
       }
       const yStep = niceStep(yMax - yMin || 1, compact ? 5 : 7);
-      yMin = Math.floor(yMin / yStep) * yStep;
-      yMax = Math.ceil(yMax / yStep) * yStep;
+      let yTicks;
+      if (options.ratio) {
+        /* 1, 2, 5, 10, 20, 50...: equal distances are equal ratios. */
+        const steps = [];
+        for (let power = 1e-6; power < 1e12; power *= 10) steps.push(power, 2 * power, 5 * power);
+        const low = steps.filter(value => value <= yMin * 1.0001).pop();
+        const high = steps.find(value => value >= yMax * 0.9999);
+        yTicks = steps.filter(value => value >= low && value <= high);
+        [yMin, yMax] = [low, high === low ? low * 2 : high];
+      } else {
+        yMin = Math.floor(yMin / yStep) * yStep;
+        yMax = Math.ceil(yMax / yStep) * yStep;
+        yTicks = ticks(yMin, yMax, yStep);
+      }
+      const yDigits = options.ratio ? 0 : stepDecimals(yStep);
       /* Width of the y-axis labels, from the labels themselves. */
-      const labelChars = Math.max(...ticks(yMin, yMax, yStep).map(value => formatNumber(value, stepDecimals(yStep)).length));
+      const labelChars = Math.max(...yTicks.map(value => formatNumber(value, yDigits).length));
       const footer = (copyright && !copyrightTop) || options.xTitle ? 15 : 0;
       const fontSize = compact ? 12 : 13;
       const margin = { top: copyrightTop ? 28 : 14, right: compact ? 10 : 18, bottom: 28 + footer, left: 0 };
@@ -248,7 +264,9 @@ window.AGDashboards = (() => {
       const xMin = xs[0];
       const xMax = xs[xs.length - 1] + period || xMin + 1;
       const x = value => margin.left + ((value - xMin) / (xMax - xMin)) * plotW;
-      const y = value => margin.top + ((yMax - value) / (yMax - yMin)) * plotH;
+      const y = options.ratio
+        ? value => margin.top + (Math.log(yMax / value) / Math.log(yMax / yMin)) * plotH
+        : value => margin.top + ((yMax - value) / (yMax - yMin)) * plotH;
 
       const ink = cssVar(frame, '--chart-ink', '#3a3a3c');
       const grid = cssVar(frame, '--chart-grid', 'rgba(28,28,30,0.08)');
@@ -268,14 +286,14 @@ window.AGDashboards = (() => {
 
       /* Horizontal grid and y labels. */
       const axis = svg('g', { class: 'chart-axis', 'font-size': fontSize, fill: ink }, root);
-      ticks(yMin, yMax, yStep).forEach(value => {
+      yTicks.forEach(value => {
         const isZero = value === 0 && Boolean(options.zeroLine);
         svg('line', {
           x1: margin.left, x2: margin.left + plotW, y1: y(value), y2: y(value),
           stroke: isZero ? zero : grid, 'stroke-width': isZero ? 1.2 : 1,
         }, axis);
         const text = svg('text', { x: margin.left - 6, y: y(value) + 4, 'text-anchor': 'end' }, axis);
-        text.textContent = formatNumber(value, stepDecimals(yStep));
+        text.textContent = formatNumber(value, yDigits);
       });
 
       /* Year ticks on the x axis (or quarters after a shock). */
@@ -325,7 +343,7 @@ window.AGDashboards = (() => {
         let path = '';
         let pen = false;
         item.values.forEach((value, i) => {
-          if (!Number.isFinite(value)) { pen = false; return; }
+          if (!Number.isFinite(value)) { if (!options.connect) pen = false; return; }
           path += `${pen ? 'L' : 'M'}${x(xs[i] + half).toFixed(1)},${y(value).toFixed(1)}`;
           pen = true;
         });
@@ -391,7 +409,12 @@ window.AGDashboards = (() => {
       const scale = rect.width / root.viewBox.baseVal.width;
       const px = (event.clientX - rect.left) / scale;
       const fraction = (px - margin.left) / plotW;
-      return numeric ? Math.round(fraction * (xs.length - 1)) : Math.round(fraction * (xs.length - 0.5) - 0.5);
+      if (numeric) {
+        /* Nearest point; the x values need not be evenly spaced. */
+        const target = xs[0] + fraction * (xs[xs.length - 1] - xs[0]);
+        return xs.reduce((best, value, i) => (Math.abs(value - target) < Math.abs(xs[best] - target) ? i : best), 0);
+      }
+      return Math.round(fraction * (xs.length - 0.5) - 0.5);
     }
 
     root.addEventListener('pointermove', event => showIndex(indexFromPointer(event)));
@@ -425,5 +448,5 @@ window.AGDashboards = (() => {
     };
   }
 
-  return { decimalYear, quarterLabel, monthLabel, yearLabel, formatNumber, unitTitle, siteUrl, segmented, lineChart };
+  return { decimalYear, quarterLabel, monthLabel, yearLabel, formatNumber, unitTitle, siteUrl, segmented, svg, cssVar, splitTitle, niceStep, stepDecimals, ticks, lineChart };
 })();

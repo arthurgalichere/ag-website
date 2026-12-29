@@ -1,4 +1,4 @@
-/* Last edited: 2026-12-23 00:59 UTC (Claude, economics chat) */
+/* Last edited: 2026-12-29 12:45 UTC (Claude, economics chat) */
 /* =========================================================
    Economics dashboards: /economics/business-cycles.html,
    /economics/main-indicators.html and later dashboards.
@@ -1254,3 +1254,25 @@ button.button-link { cursor: pointer; font-family: inherit; }
 .literature-table { width: 100%; }
 .literature-table td, .literature-table th { white-space: normal; }
 .literature-table td.source-cell { min-width: 12rem; }
+
+/* Growth pages: country choice, year choice, picture of a chart. */
+.growth-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin: 0.2rem 0 0.9rem; }
+.growth-controls:empty { display: none; }
+.country-picker { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.country-chip, .country-picker select, .year-select {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.year-select { border-radius: 6px; }
+.country-chip:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-strong); }
+.country-chip:disabled { cursor: default; opacity: 0.7; }
+.save-picture { margin-top: 0.6rem; text-align: right; }
+.text-button { padding: 0; border: 0; background: none; color: var(--accent-strong); font: inherit; font-size: 0.78rem; cursor: pointer; }
+.text-button:hover { text-decoration: underline; }
+[data-table="accounting"] { margin-bottom: 1.6rem; }
