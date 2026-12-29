@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T20:09:02+00:00",
+  "generated_at_utc": "2026-12-29T20:14:55+00:00",
   "site": "https://arthurgalichere.com",
   "files": {
     "banks-credit": {
@@ -49,7 +49,7 @@
           "url": "/downloads/economics/us/us-business-cycles-clean.mat"
         }
       ],
-      "generated_at_utc": "2026-12-29T02:33:30+00:00"
+      "generated_at_utc": "2026-12-29T20:11:23+00:00"
     },
     "business-dynamics": {
       "json": "/assets/data/economics/us/business-dynamics.json",
@@ -93,7 +93,7 @@
         }
       ],
       "downloads": [],
-      "generated_at_utc": "2026-12-29T20:09:02+00:00"
+      "generated_at_utc": "2026-12-29T20:14:55+00:00"
     },
     "financial-banking": {
       "json": "/assets/data/economics/us/financial-banking.json",
@@ -256,7 +256,7 @@
           "url": "/downloads/economics/us/us-labour-market.mat"
         }
       ],
-      "generated_at_utc": "2026-12-29T20:07:29+00:00"
+      "generated_at_utc": "2026-12-29T20:13:23+00:00"
     },
     "main-indicators": {
       "json": "/assets/data/economics/us/main-indicators.json",
@@ -294,7 +294,7 @@
           "url": "/downloads/economics/us/us-nipa-nominal-prices.dictionary.md"
         }
       ],
-      "generated_at_utc": "2026-12-29T02:33:30+00:00"
+      "generated_at_utc": "2026-12-29T20:11:23+00:00"
     },
     "nk-model": {
       "json": "/assets/data/economics/us/nk-model.json",
@@ -355,7 +355,7 @@
           "url": "/downloads/economics/us/us-rbc-technology-shocks-hp-filtered.mat"
         }
       ],
-      "generated_at_utc": "2026-12-29T20:07:14+00:00"
+      "generated_at_utc": "2026-12-29T20:11:23+00:00"
     },
     "rbc-model-it-lag": {
       "json": "/assets/data/economics/us/rbc-model-it-lag.json",
@@ -364,7 +364,7 @@
       "dictionary": "/assets/data/economics/us/rbc-model-it-lag.dictionary.md",
       "summaries": [],
       "downloads": [],
-      "generated_at_utc": "2026-12-29T20:07:14+00:00"
+      "generated_at_utc": "2026-12-29T20:11:23+00:00"
     },
     "rbc-model-stock-market": {
       "json": "/assets/data/economics/us/rbc-model-stock-market.json",
@@ -382,7 +382,7 @@
           "url": "/downloads/economics/us/us-rbc-stock-market.mat"
         }
       ],
-      "generated_at_utc": "2026-12-29T20:07:27+00:00"
+      "generated_at_utc": "2026-12-29T20:13:23+00:00"
     }
   },
   "sources_from_kept_copy": {},

@@ -1,6 +1,6 @@
 # Data dictionary: economic growth and development
 
-Generated 2026-12-29T20:10:01+00:00 UTC. Annual data. Country codes: ISO 3166-1 alpha-3.
+Generated 2026-12-29T20:16:00+00:00 UTC. Annual data. Country codes: ISO 3166-1 alpha-3.
 
 **world-gdp-per-capita-pwt.csv** (Penn World Table 11.0 and 10.01, see `pwt_version`)
 - gdp_per_capita_rgdpna: real GDP at constant national prices over population, in 2021 USD (11.0) or 2017 USD (10.01); level at purchasing power parity in the base year, growth of the national accounts. The measure used on the pages.
